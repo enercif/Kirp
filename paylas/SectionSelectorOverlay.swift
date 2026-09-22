@@ -20,13 +20,9 @@ final class SectionSelectorOverlay {
 
         let window = SectionSelectorWindow(screen: screen)
         let view = SectionSelectorView(frame: NSRect(origin: .zero, size: screen.frame.size))
-        view.onSelectionComplete = { [weak self] rect in
+        view.onFinish = { [weak self] rect in
             self?.dismiss()
             completion(rect)
-        }
-        view.onCancel = { [weak self] in
-            self?.dismiss()
-            completion(nil)
         }
         window.contentView = view
 
@@ -49,17 +45,15 @@ final class SectionSelectorWindow: NSWindow {
         backgroundColor = .clear
         hasShadow = false
         level = .screenSaver
-        ignoresMouseEvents = false
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        isReleasedWhenClosed = false
     }
 
     override var canBecomeKey: Bool { true }
 }
 
 final class SectionSelectorView: NSView {
-    var onSelectionComplete: ((CGRect) -> Void)?
-    var onCancel: (() -> Void)?
+    /// Receives the selected rect, or nil if the selection was cancelled.
+    var onFinish: ((CGRect?) -> Void)?
 
     private var startPoint: NSPoint?
     private var currentRect: NSRect?
@@ -88,15 +82,15 @@ final class SectionSelectorView: NSView {
     override func mouseUp(with event: NSEvent) {
         defer { startPoint = nil }
         guard let rect = currentRect, rect.width >= 4, rect.height >= 4 else {
-            onCancel?()
+            onFinish?(nil)
             return
         }
-        onSelectionComplete?(rect)
+        onFinish?(rect)
     }
 
     override func keyDown(with event: NSEvent) {
         if event.keyCode == kVK_Escape {
-            onCancel?()
+            onFinish?(nil)
         } else {
             super.keyDown(with: event)
         }

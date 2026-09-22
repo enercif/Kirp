@@ -21,7 +21,11 @@ enum AppSettings {
     static let excludedAppsKey = "paylas.excludedApps"
 
     static var excludedAppIDs: Set<String> {
-        Set((UserDefaults.standard.string(forKey: excludedAppsKey) ?? "").split(separator: ",").map(String.init))
+        ids(from: UserDefaults.standard.string(forKey: excludedAppsKey) ?? "")
+    }
+
+    static func ids(from rawValue: String) -> Set<String> {
+        Set(rawValue.split(separator: ",").map(String.init))
     }
 }
 

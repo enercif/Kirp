@@ -1,5 +1,5 @@
 //
-//  paylasApp.swift
+//  PaylasApp.swift
 //  paylas
 //
 //  Created by Enis Erdem Ciftci on 15.09.26.
@@ -9,7 +9,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct paylasApp: App {
+struct PaylasApp: App {
     @State private var streamController = StreamController()
 
     var body: some Scene {

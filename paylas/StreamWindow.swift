@@ -12,18 +12,8 @@ import CoreImage.CIFilterBuiltins
 
 final class StreamWindowController: NSWindowController, NSWindowDelegate {
     let displayLayer = AVSampleBufferDisplayLayer()
-    private let contentView: StreamContentView
+    let streamView: StreamContentView
     var onWindowClosed: (() -> Void)?
-
-    var isBlurred: Bool {
-        get { contentView.isBlurred }
-        set { contentView.isBlurred = newValue }
-    }
-
-    var onToggleBlur: (() -> Void)? {
-        get { contentView.onToggleBlur }
-        set { contentView.onToggleBlur = newValue }
-    }
 
     init(contentSize: CGSize) {
         let window = NSWindow(
@@ -45,10 +35,10 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
 
-        contentView = StreamContentView(displayLayer: displayLayer)
+        streamView = StreamContentView(displayLayer: displayLayer)
         super.init(window: window)
 
-        window.contentView = contentView
+        window.contentView = streamView
         window.delegate = self
         for type: NSWindow.ButtonType in [.closeButton, .miniaturizeButton, .zoomButton] {
             window.standardWindowButton(type)?.isHidden = true
@@ -65,7 +55,6 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
 }
 
 final class StreamContentView: NSView {
-    private static let blurRadius = 40.0
     private static let symbolConfig = NSImage.SymbolConfiguration(pointSize: 20, weight: .regular)
         .applying(.init(paletteColors: [.white, NSColor.black.withAlphaComponent(0.6)]))
 
@@ -77,7 +66,7 @@ final class StreamContentView: NSView {
     var isBlurred = false {
         didSet {
             let blur = CIFilter.gaussianBlur()
-            blur.radius = Float(Self.blurRadius)
+            blur.radius = 40
             videoView.layer?.filters = isBlurred ? [blur] : nil
             blurButton.image = Self.symbol(
                 isBlurred ? "eye.circle.fill" : "eye.slash.circle.fill",

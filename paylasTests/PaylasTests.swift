@@ -1,5 +1,5 @@
 //
-//  paylasTests.swift
+//  PaylasTests.swift
 //  paylasTests
 //
 //  Created by Enis Erdem Ciftci on 15.09.26.
@@ -10,7 +10,7 @@ import SwiftUI
 import Testing
 @testable import paylas
 
-struct paylasTests {
+struct PaylasTests {
 
     @Test func flipsRectBetweenBottomLeftAndTopLeftOrigin() {
         let rect = CGRect(x: 10, y: 100, width: 200, height: 50)

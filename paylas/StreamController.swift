@@ -8,12 +8,15 @@
 //
 
 import AppKit
+import AVFoundation
 import KeyboardShortcuts
 import Observation
 import os
+import ScreenCaptureKit
 
-private let logger = Logger(subsystem: "enercif.paylas", category: "stream")
+private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "paylas", category: "stream")
 
+/// Captures `self` strongly throughout: the controller lives as long as the app.
 @Observable
 final class StreamController {
     private var windowController: StreamWindowController?
@@ -25,59 +28,57 @@ final class StreamController {
     var isStreaming: Bool { windowController != nil }
 
     var isBlurred = false {
-        didSet { windowController?.isBlurred = isBlurred }
+        didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
     init() {
-        KeyboardShortcuts.onKeyUp(for: .sectionSelector) { [weak self] in
-            self?.startSectionSelector()
+        KeyboardShortcuts.onKeyUp(for: .sectionSelector) {
+            self.startSectionSelector()
         }
-        KeyboardShortcuts.onKeyUp(for: .toggleBlur) { [weak self] in
-            guard let self, self.isStreaming else { return }
-            self.isBlurred.toggle()
+        KeyboardShortcuts.onKeyUp(for: .toggleBlur) {
+            if self.isStreaming { self.isBlurred.toggle() }
         }
     }
 
     func startSectionSelector() {
         guard let screen = Self.screenUnderCursor() ?? NSScreen.main else { return }
-        overlay.present(on: screen) { [weak self] rect in
-            guard let self, let rect else { return }
-            self.startStream(rect: rect, screen: screen)
+        overlay.present(on: screen) { rect in
+            if let rect { self.startStream(rect: rect, screen: screen) }
         }
     }
 
     func stopStream() {
+        startTask?.cancel()
+        captureManager?.stop()
+        captureManager = nil
+        borderWindow?.close()
+        borderWindow = nil
+        isBlurred = false
+        // Cleared before closing, because closing re-enters here via windowWillClose.
+        let windowController = self.windowController
+        self.windowController = nil
         windowController?.close()
-        // close() normally tears down via onWindowClosed; call it directly in case the window never showed.
-        tearDown()
     }
 
     private func startStream(rect: CGRect, screen: NSScreen) {
         // A newer selection wins; the older start stops its own stream when it notices.
         startTask?.cancel()
-        startTask = Task { [weak self] in
-            guard let self else { return }
+        startTask = Task {
             do {
-                let filter = try await ScreenCaptureManager.contentFilter(for: screen)
+                let filter = try await ScreenCaptureManager.contentFilter(for: screen, excludingAppIDs: AppSettings.excludedAppIDs)
                 try Task.checkCancellation()
 
-                let windowController = self.windowController ?? StreamWindowController(contentSize: rect.size)
+                let windowController = self.windowController ?? makeWindowController(contentSize: rect.size)
                 windowController.window?.setContentSize(rect.size)
-                windowController.isBlurred = self.isBlurred
-                windowController.onToggleBlur = { [weak self] in
-                    self?.isBlurred.toggle()
-                }
-                windowController.onWindowClosed = { [weak self] in
-                    self?.tearDown()
-                }
                 self.windowController = windowController
 
-                let captureManager = self.captureManager ?? ScreenCaptureManager(displayLayer: windowController.displayLayer)
+                let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
                 self.captureManager = captureManager
                 try await captureManager.start(
                     filter: filter,
                     cropRect: rect.flipped(inContainerHeight: screen.frame.height),
-                    scale: screen.backingScaleFactor
+                    scale: screen.backingScaleFactor,
+                    showsCursor: UserDefaults.standard.object(forKey: AppSettings.showsCursorKey) as? Bool ?? AppSettings.showsCursorDefault
                 )
                 windowController.showWindow(nil)
 
@@ -87,24 +88,35 @@ final class StreamController {
                 self.borderWindow = borderWindow
             } catch {
                 guard !Task.isCancelled else { return }
-                logger.error("Stream konnte nicht gestartet werden: \(error.localizedDescription, privacy: .public)")
+                logger.error("Stream could not be started: \(error.localizedDescription, privacy: .public)")
                 self.stopStream()
                 self.presentCaptureError(error)
             }
         }
     }
 
-    private func tearDown() {
-        startTask?.cancel()
-        captureManager?.stop()
-        captureManager = nil
-        windowController = nil
-        isBlurred = false
-        borderWindow?.close()
-        borderWindow = nil
+    private func makeWindowController(contentSize: CGSize) -> StreamWindowController {
+        let windowController = StreamWindowController(contentSize: contentSize)
+        windowController.streamView.onToggleBlur = { self.isBlurred.toggle() }
+        windowController.onWindowClosed = { self.stopStream() }
+        return windowController
+    }
+
+    private func makeCaptureManager(displayLayer: AVSampleBufferDisplayLayer) -> ScreenCaptureManager {
+        let captureManager = ScreenCaptureManager(displayLayer: displayLayer)
+        captureManager.onUnexpectedStop = { error in
+            self.stopStream()
+            // Ended via the system's "Stop sharing" control: nothing failed.
+            if (error as? SCStreamError)?.code != .userStopped {
+                self.presentCaptureError(error)
+            }
+        }
+        return captureManager
     }
 
     private func presentCaptureError(_ error: Error) {
+        // Menu bar apps are not active by default, so the alert would open behind others.
+        NSApp.activate()
         let alert = NSAlert()
         alert.messageText = "Bildschirmfreigabe fehlgeschlagen"
         alert.informativeText = error.localizedDescription

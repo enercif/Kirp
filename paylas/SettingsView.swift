@@ -7,66 +7,14 @@ import SwiftUI
 import KeyboardShortcuts
 
 struct SettingsView: View {
-    @State private var pane: Pane? = .general
-
     var body: some View {
-        NavigationSplitView {
-            List(Pane.allCases, selection: $pane) { pane in
-                Label {
-                    Text(pane.title)
-                } icon: {
-                    Image(systemName: pane.symbol)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 20, height: 20)
-                        .background(pane.color.gradient, in: .rect(cornerRadius: 5))
-                }
-            }
-            .navigationSplitViewColumnWidth(200)
-            .toolbar(removing: .sidebarToggle)
-        } detail: {
-            let pane = pane ?? .general
-            Group {
-                switch pane {
-                case .general: GeneralPane()
-                case .hiddenApps: HiddenAppsPane()
-                case .shortcuts: ShortcutsPane()
-                }
-            }
-            .formStyle(.grouped)
-            .navigationTitle(pane.title)
+        TabView {
+            Tab("Allgemein", systemImage: "gearshape") { GeneralPane() }
+            Tab("Im Stream ausblenden", systemImage: "eye.slash") { HiddenAppsPane() }
+            Tab("Tastenkürzel", systemImage: "keyboard") { ShortcutsPane() }
         }
-        .frame(width: 680, height: 460)
-    }
-}
-
-private enum Pane: CaseIterable, Identifiable {
-    case general, hiddenApps, shortcuts
-
-    var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .general: "Allgemein"
-        case .hiddenApps: "Im Stream ausblenden"
-        case .shortcuts: "Tastenkürzel"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .general: "gearshape"
-        case .hiddenApps: "eye.slash"
-        case .shortcuts: "keyboard"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .general: .gray
-        case .hiddenApps: .blue
-        case .shortcuts: .orange
-        }
+        .formStyle(.grouped)
+        .frame(width: 480, height: 420)
     }
 }
 
@@ -111,14 +59,14 @@ private struct HiddenAppsPane: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .task { installedApps = InstalledApp.all() }
+        .task { installedApps = await InstalledApp.all() }
     }
 
     private func isExcluded(_ app: InstalledApp) -> Binding<Bool> {
         Binding {
-            excludedApps.split(separator: ",").contains(Substring(app.id))
+            AppSettings.ids(from: excludedApps).contains(app.id)
         } set: { excluded in
-            var ids = Set(excludedApps.split(separator: ",").map(String.init))
+            var ids = AppSettings.ids(from: excludedApps)
             if excluded { ids.insert(app.id) } else { ids.remove(app.id) }
             excludedApps = ids.sorted().joined(separator: ",")
         }
@@ -140,13 +88,14 @@ private struct ShortcutsPane: View {
     }
 }
 
-private struct InstalledApp: Identifiable {
+private nonisolated struct InstalledApp: Identifiable {
     let id: String // bundle identifier
     let name: String
     let icon: NSImage
 
     /// Apps in /Applications and /System/Applications, without Paylas itself (always hidden).
-    static func all() -> [InstalledApp] {
+    /// Runs off the main actor, since loading every bundle and icon takes a moment.
+    @concurrent static func all() async -> [InstalledApp] {
         var apps: [String: InstalledApp] = [:]
         for directory in ["/Applications", "/System/Applications"] {
             let enumerator = FileManager.default.enumerator(

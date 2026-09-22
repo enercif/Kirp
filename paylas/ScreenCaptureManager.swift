@@ -12,7 +12,7 @@ import AVFoundation
 import ScreenCaptureKit
 import os
 
-private nonisolated let logger = Logger(subsystem: "enercif.paylas", category: "capture")
+private nonisolated let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "paylas", category: "capture")
 
 enum ScreenCaptureError: LocalizedError {
     case displayNotFound
@@ -28,11 +28,13 @@ enum ScreenCaptureError: LocalizedError {
 /// One manager per stream window: `start` replaces a running stream, so the
 /// display layer stays attached to a single synchronizer.
 final class ScreenCaptureManager: NSObject {
-    private let captureQueue = DispatchQueue(label: "com.paylas.capture")
+    private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "paylas").capture")
     private let synchronizer: AVSampleBufferRenderSynchronizer
     /// Only used on captureQueue after init.
     private nonisolated(unsafe) let receiver: AVSampleBufferVideoRenderer.Receiver
     private var stream: SCStream?
+    /// Called on the main actor when the stream dies on its own (permission revoked, display gone).
+    var onUnexpectedStop: ((Error) -> Void)?
 
     init(displayLayer: AVSampleBufferDisplayLayer) {
         let synchronizer = AVSampleBufferRenderSynchronizer()
@@ -46,14 +48,14 @@ final class ScreenCaptureManager: NSObject {
 
     /// Builds a filter for the display matching the given NSScreen (by CGDirectDisplayID).
     /// Paylas itself (stream window, border, overlay) is always hidden, plus every
-    /// running app the user excluded in the settings.
-    static func contentFilter(for screen: NSScreen) async throws -> SCContentFilter {
+    /// running app with one of the given bundle identifiers.
+    static func contentFilter(for screen: NSScreen, excludingAppIDs appIDs: Set<String>) async throws -> SCContentFilter {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         let screenNumber = (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
         guard let display = content.displays.first(where: { $0.displayID == screenNumber }) else {
             throw ScreenCaptureError.displayNotFound
         }
-        let excludedIDs = AppSettings.excludedAppIDs.union([Bundle.main.bundleIdentifier ?? ""])
+        let excludedIDs = appIDs.union([Bundle.main.bundleIdentifier ?? ""])
         // ponytail: only apps running at stream start are hidden; restart the stream after launching one.
         let excludedApps = content.applications.filter { excludedIDs.contains($0.bundleIdentifier) }
         return SCContentFilter(display: display, excludingApplications: excludedApps, exceptingWindows: [])
@@ -61,14 +63,14 @@ final class ScreenCaptureManager: NSObject {
 
     /// - Parameter cropRect: The capture region in points, in the display's own
     ///   top-left-origin coordinate space (not the global desktop space).
-    func start(filter: SCContentFilter, cropRect: CGRect, scale: CGFloat) async throws {
+    func start(filter: SCContentFilter, cropRect: CGRect, scale: CGFloat, showsCursor: Bool) async throws {
         stop()
 
         let configuration = SCStreamConfiguration()
         configuration.sourceRect = cropRect
         configuration.width = max(2, Int(cropRect.width * scale))
         configuration.height = max(2, Int(cropRect.height * scale))
-        configuration.showsCursor = UserDefaults.standard.object(forKey: AppSettings.showsCursorKey) as? Bool ?? AppSettings.showsCursorDefault
+        configuration.showsCursor = showsCursor
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
         configuration.queueDepth = 5
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: 60)
@@ -107,7 +109,14 @@ nonisolated extension ScreenCaptureManager: SCStreamOutput {
 
 nonisolated extension ScreenCaptureManager: SCStreamDelegate {
     func stream(_ stream: SCStream, didStopWithError error: Error) {
-        logger.error("Stream wurde unerwartet beendet: \(error.localizedDescription, privacy: .public)")
+        logger.error("Stream stopped unexpectedly: \(error.localizedDescription, privacy: .public)")
+        let stoppedStream = ObjectIdentifier(stream)
+        Task { @MainActor in
+            // A replaced stream's late error must not tear down the current one.
+            guard let current = self.stream, ObjectIdentifier(current) == stoppedStream else { return }
+            self.stream = nil
+            onUnexpectedStop?(error)
+        }
     }
 }
 
