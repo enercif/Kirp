@@ -13,7 +13,7 @@ struct PaylasApp: App {
     @State private var streamController = StreamController()
 
     var body: some Scene {
-        MenuBarExtra("Paylas", systemImage: "rectangle.on.rectangle") {
+        MenuBarExtra("Paylas", image: streamController.isStreaming ? "MenuBarIconOn" : "MenuBarIconOff") {
             MenuContent(streamController: streamController)
         }
 
