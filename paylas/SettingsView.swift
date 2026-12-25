@@ -93,11 +93,13 @@ private nonisolated struct InstalledApp: Identifiable {
     let name: String
     let icon: NSImage
 
-    /// Apps in /Applications and /System/Applications, without Paylas itself (always hidden).
+    /// Apps in /Applications, /System/Applications and ~/Applications, without Paylas itself (always hidden).
     /// Runs off the main actor, since loading every bundle and icon takes a moment.
     @concurrent static func all() async -> [InstalledApp] {
+        // NSHomeDirectory() would be the sandbox container.
+        let userHome = getpwuid(getuid()).map { String(cString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
         var apps: [String: InstalledApp] = [:]
-        for directory in ["/Applications", "/System/Applications"] {
+        for directory in ["/Applications", "/System/Applications", userHome + "/Applications"] {
             let enumerator = FileManager.default.enumerator(
                 at: URL(filePath: directory),
                 includingPropertiesForKeys: nil,
