@@ -64,8 +64,13 @@ final class StreamController {
     }
 
     private func selectSection(on screen: NSScreen, startingWith section: CGRect?) {
+        // The running stream's border would only distract from the new selection.
+        borderWindow?.orderOut(nil)
         overlay.present(on: screen, section: section) { rect in
-            guard let rect else { return }
+            guard let rect else {
+                self.borderWindow?.orderFrontRegardless()
+                return
+            }
             if let uuid = screen.displayUUID { self.lastSections[uuid] = NSStringFromRect(rect) }
             self.startStream(rect: rect, screen: screen)
         }
