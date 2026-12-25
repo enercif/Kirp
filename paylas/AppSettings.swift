@@ -17,6 +17,10 @@ enum AppSettings {
     static let borderColorKey = "paylas.borderColor"
     static let borderColorDefault = Color.blue
 
+    static var currentBorderColor: Color {
+        UserDefaults.standard.string(forKey: borderColorKey).flatMap(Color.init(rawValue:)) ?? borderColorDefault
+    }
+
     /// Comma-separated bundle identifiers of apps hidden from the stream.
     static let excludedAppsKey = "paylas.excludedApps"
 

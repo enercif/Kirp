@@ -29,4 +29,67 @@ struct PaylasTests {
         #expect(Color(rawValue: "kaputt") == nil)
     }
 
+    @MainActor @Test func fitsRectToRatioByAdaptingItsWidth() {
+        let fitted = CGRect(x: 100, y: 100, width: 400, height: 360).fitted(toRatio: 16 / 9)
+        // The height is what the user dragged, so only the width moves.
+        #expect(fitted.height == 360)
+        #expect(fitted.width == 640)
+        #expect(fitted.center == CGPoint(x: 300, y: 280))
+    }
+
+    /// 900x600 screen with a 30pt menu bar and a 70pt Dock.
+    @MainActor private func selector() -> SectionSelectorView {
+        let view = SectionSelectorView(frame: CGRect(x: 0, y: 0, width: 900, height: 600))
+        view.visibleArea = CGRect(x: 0, y: 70, width: 900, height: 500)
+        return view
+    }
+
+    @MainActor @Test func movingSnapsToTheAreaAndNeverLeavesIt() {
+        let area = selector().visibleArea
+        let rect = CGRect(x: 300, y: 200, width: 100, height: 100)
+        #expect(rect.moved(into: area, snapping: 12) == rect)
+        #expect(rect.offsetBy(dx: 490, dy: 0).moved(into: area, snapping: 12).maxX == 900)
+        #expect(rect.offsetBy(dx: -999, dy: -999).moved(into: area, snapping: 12).origin == CGPoint(x: 0, y: 70))
+    }
+
+    @MainActor @Test func reshapedSectionShrinksIntoTheAreaKeepingItsRatio() {
+        let area = selector().visibleArea
+        let rect = CGRect(x: 600, y: 70, width: 200, height: 500).fitted(toRatio: 21 / 9).shrunk(into: area)
+        #expect(rect.width == 900)
+        #expect(abs(rect.width / rect.height - 21 / 9) < 0.001)
+        #expect(area.contains(rect))
+    }
+
+    @MainActor @Test func resizingLimitsOnlyTheDraggedEdge() {
+        let view = selector()
+        // Reaches under the menu bar, as placed with Shift.
+        let rect = CGRect(x: 100, y: 300, width: 200, height: 300)
+        let bottom = view.resized(rect, handle: .init(x: 0, y: -1), by: CGSize(width: 0, height: -400), ratio: nil, in: view.visibleArea)
+        #expect(bottom == CGRect(x: 100, y: 70, width: 200, height: 530))
+        let top = view.resized(rect, handle: .init(x: 0, y: 1), by: CGSize(width: 0, height: 0), ratio: nil, in: view.visibleArea)
+        #expect(top.maxY == 570)
+    }
+
+    @MainActor @Test func resizingKeepsTheLockedRatioAtTheEdges() {
+        let view = selector()
+        let rect = CGRect(x: 100, y: 200, width: 200, height: 100)
+        for x in -1...1 {
+            for y in -1...1 where !(x == 0 && y == 0) {
+                let delta = CGSize(width: x * 2000, height: y * 2000)
+                let result = view.resized(rect, handle: .init(x: x, y: y), by: delta, ratio: 2, in: view.visibleArea)
+                #expect(abs(result.width / result.height - 2) < 0.001)
+                #expect(view.visibleArea.insetBy(dx: -0.01, dy: -0.01).contains(result))
+            }
+        }
+    }
+
+    @MainActor @Test func theWholeBorderIsGrabbable() {
+        let view = selector()
+        let rect = CGRect(x: 100, y: 100, width: 400, height: 300)
+        #expect(view.handle(at: CGPoint(x: 100, y: 180), in: rect) == .init(x: -1, y: 0))
+        #expect(view.handle(at: CGPoint(x: 230, y: 400), in: rect) == .init(x: 0, y: 1))
+        #expect(view.handle(at: CGPoint(x: 500, y: 100), in: rect) == .init(x: 1, y: -1))
+        #expect(view.handle(at: CGPoint(x: 300, y: 250), in: rect) == nil)
+        #expect(view.handle(at: CGPoint(x: 50, y: 250), in: rect) == nil)
+    }
 }

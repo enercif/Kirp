@@ -3,23 +3,27 @@
 //  paylas
 //
 //  A borderless, transparent full-screen overlay used to drag out a
-//  rectangular section of the screen, similar to Cmd+Shift+4.
+//  rectangular section of the screen. The section stays editable — move,
+//  resize, aspect lock, 90° rotation — until it is confirmed
+//  with the check mark.
 //
 
 import AppKit
 import Carbon.HIToolbox
+import SwiftUI
 
 final class SectionSelectorOverlay {
     private var window: SectionSelectorWindow?
 
     /// Presents the overlay on the given screen. The completion handler receives
-    /// the selected rect in that screen's local (bottom-left origin) coordinate
+    /// the confirmed rect in that screen's local (bottom-left origin) coordinate
     /// space, or nil if the selection was cancelled.
     func present(on screen: NSScreen, completion: @escaping (CGRect?) -> Void) {
         dismiss()
 
         let window = SectionSelectorWindow(screen: screen)
         let view = SectionSelectorView(frame: NSRect(origin: .zero, size: screen.frame.size))
+        view.visibleArea = screen.visibleFrame.offsetBy(dx: -screen.frame.minX, dy: -screen.frame.minY)
         view.onFinish = { [weak self] rect in
             self?.dismiss()
             completion(rect)
@@ -33,8 +37,10 @@ final class SectionSelectorOverlay {
     }
 
     private func dismiss() {
-        window?.orderOut(nil)
-        window = nil
+        guard let window else { return }
+        window.orderOut(nil)
+        self.window = nil
+        NSCursor.arrow.set()
     }
 }
 
@@ -52,67 +58,270 @@ final class SectionSelectorWindow: NSWindow {
 }
 
 final class SectionSelectorView: NSView {
-    /// Receives the selected rect, or nil if the selection was cancelled.
+    /// Receives the confirmed rect, or nil if the selection was cancelled.
     var onFinish: ((CGRect?) -> Void)?
 
-    private var startPoint: NSPoint?
-    private var currentRect: NSRect?
+    /// The screen without menu bar and Dock. Sections stay inside it unless Shift is held.
+    lazy var visibleArea: NSRect = bounds
+
+    /// Which edges a handle moves: -1 = min edge, 1 = max edge, 0 = fixed.
+    struct Handle: Equatable { let x: Int, y: Int }
+
+    private enum Drag {
+        case creating(NSPoint)
+        case moving(NSRect, from: NSPoint)
+        case resizing(Handle, NSRect, from: NSPoint)
+    }
+
+    private static let handleSize: CGFloat = 10
+    private static let minSize: CGFloat = 20
+    private static let snapDistance: CGFloat = 12
+
+    private var selection: NSRect? { didSet { refresh() } }
+    private var lockedRatio: CGFloat? { didSet { refresh() } }
+    private struct ControlsState: Equatable { let hasSelection: Bool, lockedRatio: CGFloat? }
+
+    private var drag: Drag? { didSet { refresh() } }
+    private var controlsState: ControlsState?
+    private var controls: NSHostingView<SelectionControls>?
+
+    /// False until the mouse is released, so the buttons don't pop up for a stray click.
+    private var hasPlacedSelection: Bool {
+        if case .creating = drag { return false }
+        return selection != nil
+    }
 
     override var acceptsFirstResponder: Bool { true }
 
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        guard controls == nil else { return }
+        let host = NSHostingView(rootView: makeControls())
+        // Fixed frame: if the host followed its content's size, it would resize and
+        // re-centre in one jump while the glass inside is still animating.
+        host.sizingOptions = []
+        host.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(host)
+        NSLayoutConstraint.activate([
+            host.leadingAnchor.constraint(equalTo: leadingAnchor),
+            host.trailingAnchor.constraint(equalTo: trailingAnchor),
+            host.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -40),
+            host.heightAnchor.constraint(equalToConstant: 120)
+        ])
+        controls = host
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseMoved, .activeAlways], owner: self))
+        refresh()
+    }
+
+    private func refresh() {
+        needsDisplay = true
+        // Rebuilding the glass bar on every drag event interrupts its animations, so
+        // it is only rebuilt when something it actually shows has changed.
+        let state = ControlsState(hasSelection: hasPlacedSelection, lockedRatio: lockedRatio)
+        guard state != controlsState else { return }
+        controlsState = state
+        controls?.rootView = makeControls()
+    }
+
+    private func makeControls() -> SelectionControls {
+        SelectionControls(
+            hasSelection: hasPlacedSelection,
+            lockedRatio: lockedRatio,
+            currentRatio: { self.selection.map { $0.width / $0.height } },
+            onRatio: { ratio in
+                self.lockedRatio = ratio
+                if let ratio { self.reshape { $0.fitted(toRatio: ratio) } }
+            },
+            onRotate: {
+                self.reshape { NSRect(x: 0, y: 0, width: $0.height, height: $0.width).centered(on: $0.center) }
+                self.lockedRatio = self.lockedRatio.map { 1 / $0 }
+            },
+            onDelete: {
+                self.selection = nil
+                self.releaseCustomRatio()
+            },
+            onConfirm: { if let rect = self.selection { self.onFinish?(rect) } }
+        )
+    }
+
+    /// Applies a new shape, shrunk and moved as needed to stay where the section is allowed to be.
+    private func reshape(_ transform: (NSRect) -> NSRect) {
+        guard let rect = selection else { return }
+        // Half a point of tolerance: snapped edges carry rounding errors.
+        let area = visibleArea.insetBy(dx: -0.5, dy: -0.5).contains(rect) ? visibleArea : bounds
+        selection = transform(rect).shrunk(into: area)
+    }
+
+    /// A ratio locked via "Aktuell" belongs to that one section; presets outlive it.
+    private func releaseCustomRatio() {
+        if let ratio = lockedRatio, !SelectionControls.isPreset(ratio) { lockedRatio = nil }
+    }
+
+    // MARK: - Mouse
+
     override func mouseDown(with event: NSEvent) {
         let point = convert(event.locationInWindow, from: nil)
-        startPoint = point
-        currentRect = NSRect(origin: point, size: .zero)
-        needsDisplay = true
+        if let rect = selection, let handle = handle(at: point, in: rect) {
+            drag = .resizing(handle, rect, from: point)
+        } else if let rect = selection, rect.contains(point) {
+            drag = .moving(rect, from: point)
+            NSCursor.closedHand.set()
+        } else {
+            drag = .creating(point)
+            selection = NSRect(origin: point, size: .zero)
+            releaseCustomRatio()
+        }
     }
 
     override func mouseDragged(with event: NSEvent) {
-        guard let start = startPoint else { return }
-        let point = convert(event.locationInWindow, from: nil)
-        currentRect = NSRect(
-            x: min(start.x, point.x),
-            y: min(start.y, point.y),
-            width: abs(point.x - start.x),
-            height: abs(point.y - start.y)
-        )
-        needsDisplay = true
+        updateDrag(to: convert(event.locationInWindow, from: nil), ignoringVisibleArea: event.modifierFlags.contains(.shift))
+    }
+
+    /// Pressing or releasing Shift takes effect mid-drag, without waiting for the mouse to move.
+    override func flagsChanged(with event: NSEvent) {
+        super.flagsChanged(with: event)
+        guard drag != nil, let window else { return }
+        updateDrag(to: convert(window.mouseLocationOutsideOfEventStream, from: nil), ignoringVisibleArea: event.modifierFlags.contains(.shift))
+    }
+
+    private func updateDrag(to point: NSPoint, ignoringVisibleArea: Bool) {
+        let area = ignoringVisibleArea ? bounds : visibleArea
+        switch drag {
+        case .creating(let start):
+            selection = created(from: start, to: point, in: area)
+        case .moving(let original, let start):
+            let fits = original.width <= area.width && original.height <= area.height
+            selection = original.offsetBy(dx: point.x - start.x, dy: point.y - start.y)
+                .moved(into: fits ? area : bounds, snapping: Self.snapDistance)
+        case .resizing(let handle, let original, let start):
+            let delta = NSSize(width: point.x - start.x, height: point.y - start.y)
+            selection = resized(original, handle: handle, by: delta, ratio: lockedRatio, in: area)
+        case nil:
+            break
+        }
     }
 
     override func mouseUp(with event: NSEvent) {
-        defer { startPoint = nil }
-        guard let rect = currentRect, rect.width >= 4, rect.height >= 4 else {
-            onFinish?(nil)
-            return
+        // A stray click without a drag clears the selection rather than leaving a dot behind.
+        if case .creating = drag, let rect = selection, rect.width < Self.minSize || rect.height < Self.minSize {
+            selection = nil
         }
-        onFinish?(rect)
+        drag = nil
+        updateCursor(at: event.locationInWindow)
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        updateCursor(at: event.locationInWindow)
+    }
+
+    private func updateCursor(at windowPoint: NSPoint) {
+        let point = convert(windowPoint, from: nil)
+        if hitTest(superview?.convert(windowPoint, from: nil) ?? point) !== self {
+            NSCursor.arrow.set()
+        } else if let rect = selection, let handle = handle(at: point, in: rect) {
+            NSCursor.frameResize(position: handle.cursorPosition, directions: .all).set()
+        } else if let rect = selection, rect.contains(point) {
+            NSCursor.openHand.set()
+        } else {
+            NSCursor.crosshair.set()
+        }
     }
 
     override func keyDown(with event: NSEvent) {
-        if event.keyCode == kVK_Escape {
+        switch Int(event.keyCode) {
+        case kVK_Escape:
             onFinish?(nil)
-        } else {
+        case kVK_Return, kVK_ANSI_KeypadEnter:
+            if drag == nil, let rect = selection { onFinish?(rect) }
+        default:
             super.keyDown(with: event)
         }
     }
 
+    // MARK: - Geometry
+
+    /// The whole border is grabbable, not just the dots: edges resize one axis, corners both.
+    func handle(at point: NSPoint, in rect: NSRect) -> Handle? {
+        let slop = Self.handleSize
+        guard rect.insetBy(dx: -slop, dy: -slop).contains(point) else { return nil }
+        // Reaches less far inwards on small sections, so their middle can still be dragged.
+        func edge(_ value: CGFloat, _ low: CGFloat, _ high: CGFloat) -> Int {
+            let inner = min(slop, (high - low) / 4)
+            return value <= low + inner ? -1 : (value >= high - inner ? 1 : 0)
+        }
+        let handle = Handle(x: edge(point.x, rect.minX, rect.maxX), y: edge(point.y, rect.minY, rect.maxY))
+        return handle == Handle(x: 0, y: 0) ? nil : handle
+    }
+
+    private func created(from start: NSPoint, to point: NSPoint, in area: NSRect) -> NSRect {
+        func pinned(_ point: NSPoint) -> NSPoint {
+            NSRect(origin: point, size: .zero).moved(into: area, snapping: Self.snapDistance).origin
+        }
+        let anchor = pinned(start), end = pinned(point)
+        // Without a direction yet, grow towards the side with more room.
+        func direction(_ from: CGFloat, _ to: CGFloat, _ middle: CGFloat) -> Int {
+            from == to ? (from > middle ? -1 : 1) : (to < from ? -1 : 1)
+        }
+        let handle = Handle(x: direction(anchor.x, end.x, area.midX), y: direction(anchor.y, end.y, area.midY))
+        let delta = NSSize(width: end.x - anchor.x, height: end.y - anchor.y)
+        return resized(NSRect(origin: anchor, size: .zero), handle: handle, by: delta, ratio: lockedRatio, in: area, minSize: 0)
+    }
+
+    /// Only the dragged edges are held inside `area`; the others stay where they were put.
+    func resized(
+        _ original: NSRect, handle: Handle, by delta: NSSize, ratio: CGFloat?, in area: NSRect, minSize: CGFloat = minSize
+    ) -> NSRect {
+        let x = ResizeAxis(low: original.minX, high: original.maxX, direction: handle.x,
+                           area: (area.minX, area.maxX), screen: (bounds.minX, bounds.maxX), minSize: minSize)
+        let y = ResizeAxis(low: original.minY, high: original.maxY, direction: handle.y,
+                           area: (area.minY, area.maxY), screen: (bounds.minY, bounds.maxY), minSize: minSize)
+        var width = x.length(draggedBy: delta.width, snapping: Self.snapDistance)
+        var height = y.length(draggedBy: delta.height, snapping: Self.snapDistance)
+        if let ratio {
+            if handle.y == 0 { height = width / ratio } else if handle.x != 0 { height = max(height, width / ratio) }
+            height = min(max(height, minSize, minSize / ratio), y.maxLength, x.maxLength / ratio)
+            width = height * ratio
+        }
+        return NSRect(x: x.origin(length: width), y: y.origin(length: height), width: width, height: height)
+    }
+
+    // MARK: - Drawing
+
     override func draw(_ dirtyRect: NSRect) {
         guard let context = NSGraphicsContext.current?.cgContext else { return }
+        let tint = NSColor(AppSettings.currentBorderColor)
 
         NSColor.black.withAlphaComponent(0.45).setFill()
         bounds.fill()
 
-        guard let rect = currentRect, rect.width > 0, rect.height > 0 else { return }
+        guard let rect = selection, rect.width > 0, rect.height > 0 else { return }
 
         context.saveGState()
         context.setBlendMode(.clear)
         context.fill(rect)
         context.restoreGState()
 
-        NSColor.white.setStroke()
+        tint.withAlphaComponent(0.15).setFill()
+        rect.fill()
+
+        tint.setStroke()
         let border = NSBezierPath(rect: rect)
-        border.lineWidth = 1.5
+        border.lineWidth = 2
         border.stroke()
+
+        tint.setFill()
+        for x in -1...1 {
+            for y in -1...1 where !(x == 0 && y == 0) {
+                let center = NSPoint(
+                    x: x == 0 ? rect.midX : (x < 0 ? rect.minX : rect.maxX),
+                    y: y == 0 ? rect.midY : (y < 0 ? rect.minY : rect.maxY)
+                )
+                NSBezierPath(ovalIn: NSRect(
+                    x: center.x - Self.handleSize / 2, y: center.y - Self.handleSize / 2,
+                    width: Self.handleSize, height: Self.handleSize
+                )).fill()
+            }
+        }
 
         drawSizeLabel(for: rect)
     }
@@ -133,5 +342,237 @@ final class SectionSelectorView: NSView {
         NSColor.black.withAlphaComponent(0.6).setFill()
         NSBezierPath(roundedRect: labelRect, xRadius: 4, yRadius: 4).fill()
         text.draw(at: NSPoint(x: labelRect.minX + padding, y: labelRect.minY + padding), withAttributes: attributes)
+    }
+}
+
+extension SectionSelectorView.Handle {
+    var cursorPosition: NSCursor.FrameResizePosition {
+        switch (x, y) {
+        case (-1, -1): .bottomLeft
+        case (-1, 1): .topLeft
+        case (-1, _): .left
+        case (1, -1): .bottomRight
+        case (1, 1): .topRight
+        case (1, _): .right
+        case (_, -1): .bottom
+        default: .top
+        }
+    }
+}
+
+/// One axis of a resize: how long the section may get and where it then starts.
+private struct ResizeAxis {
+    let low: CGFloat, high: CGFloat
+    let direction: Int
+    let limits: (low: CGFloat, high: CGFloat)
+    let minSize: CGFloat
+
+    init(
+        low: CGFloat, high: CGFloat, direction: Int,
+        area: (low: CGFloat, high: CGFloat), screen: (low: CGFloat, high: CGFloat), minSize: CGFloat
+    ) {
+        self.low = low
+        self.high = high
+        self.direction = direction
+        self.minSize = minSize
+        // A section placed with Shift can lie beyond the area; then only the screen limits it.
+        let fits = switch direction {
+        case -1: high - area.low >= minSize
+        case 1: area.high - low >= minSize
+        default: low >= area.low - 0.5 && high <= area.high + 0.5
+        }
+        limits = fits ? area : screen
+    }
+
+    var maxLength: CGFloat {
+        switch direction {
+        case -1: high - limits.low
+        case 1: limits.high - low
+        default: limits.high - limits.low
+        }
+    }
+
+    func length(draggedBy delta: CGFloat, snapping distance: CGFloat) -> CGFloat {
+        guard direction != 0 else { return high - low }
+        let length = high - low + CGFloat(direction) * delta
+        return max(length > maxLength - distance ? maxLength : length, minSize)
+    }
+
+    func origin(length: CGFloat) -> CGFloat {
+        switch direction {
+        case -1: high - length
+        case 1: low
+        default: max(limits.low, min((low + high - length) / 2, limits.high - length))
+        }
+    }
+}
+
+// MARK: - Controls
+
+/// The control bar shown at the bottom of the overlay while a section is being set up.
+/// One glass container, so the delete and confirm buttons separate from the bar like
+/// droplets when a section appears and melt back into it when it is gone.
+private struct SelectionControls: View {
+    let hasSelection: Bool
+    let lockedRatio: CGFloat?
+    let currentRatio: () -> CGFloat?
+    let onRatio: (CGFloat?) -> Void
+    let onRotate: () -> Void
+    let onDelete: () -> Void
+    let onConfirm: () -> Void
+
+    /// Inline rather than a menu or popover: menu windows sit below the overlay's window level.
+    @State private var showsRatios = false
+
+    private static let presets: [(String, CGFloat)] = [
+        ("16:9", 16 / 9), ("16:10", 16 / 10), ("4:3", 4 / 3), ("3:2", 3 / 2),
+        ("1:1", 1), ("9:16", 9 / 16), ("21:9", 21 / 9)
+    ]
+
+    static func isPreset(_ ratio: CGFloat) -> Bool {
+        presets.contains { matches($0.1, ratio) }
+    }
+
+    private static func matches(_ a: CGFloat, _ b: CGFloat) -> Bool { abs(a - b) < 0.001 }
+
+    private static let gap: CGFloat = 14
+    private static let barSize = CGSize(width: 84, height: 40)
+    /// From the centre of the bar to the centre of a button beside it.
+    private static let buttonOffset = barSize.width / 2 + gap + 20
+
+    // Buttons and ratios are always there, tucked away inside the bar's own glass while
+    // hidden. Inserting them instead would make the glass fade in or grow from a corner.
+    var body: some View {
+        // Below the gap, so the shapes only merge while animating, not at rest.
+        GlassEffectContainer(spacing: 8) {
+            ZStack(alignment: .bottom) {
+                ratios
+                ZStack {
+                    action("xmark", label: "Löschen", tint: .red, side: -1, action: onDelete)
+                    action("checkmark", label: "Bestätigen", tint: .blue, side: 1, action: onConfirm)
+                    bar
+                }
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        // Swallows clicks between the buttons; falling through they would start a
+        // zero-sized selection and wipe the existing one on mouse up.
+        .background(alignment: .bottom) {
+            Color.clear
+                .frame(width: 2 * Self.buttonOffset + 56, height: Self.barSize.height + 16 + (showsRatios ? Self.barSize.height + Self.gap : 0))
+                .contentShape(.rect)
+                .onTapGesture {}
+        }
+        .animation(.bouncy(duration: 0.45), value: hasSelection)
+        .animation(.bouncy(duration: 0.45), value: showsRatios)
+    }
+
+    private var bar: some View {
+        HStack(spacing: 2) {
+            tool("aspectratio", active: lockedRatio != nil) { showsRatios.toggle() }
+            tool("rotate.right", enabled: hasSelection, action: onRotate)
+        }
+        .frame(width: Self.barSize.width, height: Self.barSize.height)
+        .glassEffect(.regular.interactive(), in: .capsule)
+    }
+
+    private var ratios: some View {
+        HStack(spacing: 4) {
+            chip("Frei", selected: lockedRatio == nil) { onRatio(nil) }
+            ForEach(Self.presets, id: \.0) { title, ratio in
+                let selected = lockedRatio.map { Self.matches($0, ratio) } ?? false
+                chip(title, selected: selected) { onRatio(selected ? nil : ratio) }
+            }
+            let custom = lockedRatio.map { !Self.isPreset($0) } ?? false
+            // Read on click: the bar isn't rebuilt while the section is being resized.
+            chip("Aktuell", selected: custom) { onRatio(custom ? nil : currentRatio()) }
+                .disabled(!hasSelection)
+                .opacity(hasSelection ? 1 : 0.35)
+        }
+        .padding(5)
+        .fixedSize()
+        .opacity(showsRatios ? 1 : 0)
+        .frame(width: showsRatios ? nil : Self.barSize.width, height: Self.barSize.height)
+        .clipShape(.capsule)
+        .contentShape(.capsule)
+        .onTapGesture {}
+        .glassEffect(.regular, in: .capsule)
+        .offset(y: showsRatios ? -(Self.barSize.height + Self.gap) : 0)
+        .allowsHitTesting(showsRatios)
+        .accessibilityHidden(!showsRatios)
+    }
+
+    /// Prominent coloured glass: the two decisions, delete and confirm.
+    private func action(_ symbol: String, label: String, tint: Color, side: CGFloat, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        // Not `.tint` on the glass: animating tinted glass out of the container logs
+        // "glassEffect() tried to update multiple times per frame".
+        .background(tint.opacity(0.75), in: .circle)
+        .opacity(hasSelection ? 1 : 0)
+        .glassEffect(.regular.interactive(), in: .circle)
+        .offset(x: hasSelection ? side * Self.buttonOffset : 0)
+        .allowsHitTesting(hasSelection)
+        .accessibilityHidden(!hasSelection)
+    }
+
+    private func tool(_ symbol: String, active: Bool = false, enabled: Bool = true, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(active ? AnyShapeStyle(.tint) : AnyShapeStyle(.white))
+                .frame(width: 36, height: 30)
+                .background(active ? .white.opacity(0.22) : .clear, in: Capsule())
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.35)
+    }
+
+    private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .buttonStyle(.plain)
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(.white))
+            .padding(.horizontal, 11)
+            .padding(.vertical, 6)
+            .background(selected ? .white.opacity(0.22) : .clear, in: Capsule())
+            .contentShape(.capsule)
+    }
+}
+
+extension NSRect {
+    var center: NSPoint { NSPoint(x: midX, y: midY) }
+
+    func centered(on point: NSPoint) -> NSRect {
+        NSRect(x: point.x - width / 2, y: point.y - height / 2, width: width, height: height)
+    }
+
+    /// Keeps the height and the center, and adapts the width to the given width/height ratio.
+    func fitted(toRatio ratio: CGFloat) -> NSRect {
+        NSRect(x: 0, y: 0, width: height * ratio, height: height).centered(on: center)
+    }
+
+    /// Pushed back inside the area, and onto its edges when closer than `distance`.
+    func moved(into area: NSRect, snapping distance: CGFloat = 0) -> NSRect {
+        var rect = self
+        if minX < area.minX + distance { rect.origin.x = area.minX } else if maxX > area.maxX - distance { rect.origin.x = area.maxX - width }
+        if minY < area.minY + distance { rect.origin.y = area.minY } else if maxY > area.maxY - distance { rect.origin.y = area.maxY - height }
+        return rect
+    }
+
+    /// Scaled down, if necessary, and moved to lie inside the area. Keeps the ratio.
+    func shrunk(into area: NSRect) -> NSRect {
+        let scale = min(1, area.width / width, area.height / height)
+        return NSRect(x: 0, y: 0, width: width * scale, height: height * scale).centered(on: center).moved(into: area)
     }
 }
