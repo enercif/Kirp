@@ -133,4 +133,29 @@ struct PaylasTests {
         controller.fit(to: CGSize(width: 600, height: 400), on: screen)
         #expect(size() == CGSize(width: 300, height: 200))
     }
+
+    @MainActor @Test func selectorStartsWithTheGivenSectionInsideTheScreen() throws {
+        let screen = try #require(NSScreen.main)
+        #expect(screen.displayUUID != nil)
+        let overlay = SectionSelectorOverlay()
+        /// What confirming right away delivers, after a round trip through its stored form.
+        func confirmed(_ section: CGRect) throws -> CGRect? {
+            var result: CGRect?
+            overlay.present(on: screen, section: NSRectFromString(NSStringFromRect(section))) { result = $0 }
+            let view = try #require(overlay.window?.contentView as? SectionSelectorView)
+            view.onFinish?(view.selection)
+            return result
+        }
+        let section = CGRect(x: 50, y: 60, width: 320, height: 180)
+        #expect(try confirmed(section) == section)
+        // Left over from a larger screen.
+        let tooLarge = try #require(try confirmed(CGRect(x: 5000, y: 5000, width: 16000, height: 9000)))
+        #expect(CGRect(origin: .zero, size: screen.frame.size).insetBy(dx: -0.01, dy: -0.01).contains(tooLarge))
+        #expect(abs(tooLarge.width / tooLarge.height - 16.0 / 9) < 0.001)
+
+        overlay.present(on: screen) { _ in }
+        let view = try #require(overlay.window?.contentView as? SectionSelectorView)
+        #expect(view.selection == nil)
+        view.onFinish?(nil)
+    }
 }

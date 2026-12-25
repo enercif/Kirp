@@ -29,6 +29,14 @@ enum AppSettings {
         ids(from: UserDefaults.standard.string(forKey: hiddenAppsKey) ?? "")
     }
 
+    private static let lastSectionsKey = "paylas.lastSections"
+
+    /// The last confirmed section of each display, as display UUID and rect string.
+    static var lastSections: [String: String] {
+        get { UserDefaults.standard.dictionary(forKey: lastSectionsKey) as? [String: String] ?? [:] }
+        set { UserDefaults.standard.set(newValue, forKey: lastSectionsKey) }
+    }
+
     static func ids(from rawValue: String) -> Set<String> {
         Set(rawValue.split(separator: ",").map(String.init))
     }
@@ -50,5 +58,6 @@ extension Color: @retroactive RawRepresentable {
 
 extension KeyboardShortcuts.Name {
     static let sectionSelector = Self("sectionSelector", initial: .init(.two, modifiers: [.control, .option, .shift]))
+    static let lastSection = Self("lastSection", initial: .init(.three, modifiers: [.control, .option, .shift]))
     static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option, .shift]))
 }

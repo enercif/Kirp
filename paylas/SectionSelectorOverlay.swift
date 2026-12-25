@@ -13,17 +13,19 @@ import Carbon.HIToolbox
 import SwiftUI
 
 final class SectionSelectorOverlay {
-    private var window: SectionSelectorWindow?
+    private(set) var window: SectionSelectorWindow?
 
-    /// Presents the overlay on the given screen. The completion handler receives
+    /// Presents the overlay on the given screen, empty or with a section to start from. The completion handler receives
     /// the confirmed rect in that screen's local (bottom-left origin) coordinate
     /// space, or nil if the selection was cancelled.
-    func present(on screen: NSScreen, completion: @escaping (CGRect?) -> Void) {
+    func present(on screen: NSScreen, section: CGRect? = nil, completion: @escaping (CGRect?) -> Void) {
         dismiss()
 
         let window = SectionSelectorWindow(screen: screen)
         let view = SectionSelectorView(frame: NSRect(origin: .zero, size: screen.frame.size))
         view.visibleArea = screen.visibleFrame.offsetBy(dx: -screen.frame.minX, dy: -screen.frame.minY)
+        // The screen may have become smaller since the section was confirmed.
+        view.selection = section?.shrunk(into: view.bounds)
         view.onFinish = { [weak self] rect in
             self?.dismiss()
             completion(rect)
@@ -77,7 +79,7 @@ final class SectionSelectorView: NSView {
     private static let minSize: CGFloat = 20
     private static let snapDistance: CGFloat = 12
 
-    private var selection: NSRect? { didSet { refresh() } }
+    fileprivate(set) var selection: NSRect? { didSet { refresh() } }
     private var lockedRatio: CGFloat? { didSet { refresh() } }
     private struct ControlsState: Equatable { let hasSelection: Bool, lockedRatio: CGFloat? }
 

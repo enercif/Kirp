@@ -32,6 +32,11 @@ private struct MenuContent: View {
             streamController.startSectionSelector()
         }
 
+        Button(streamController.isStreaming ? "Bereich anpassen" : "Letzten Bereich verwenden") {
+            streamController.editLastSection()
+        }
+        .disabled(!streamController.hasLastSection)
+
         if streamController.isStreaming {
             Toggle("Stream unscharf", isOn: $streamController.isBlurred)
 

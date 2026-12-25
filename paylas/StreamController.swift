@@ -22,10 +22,16 @@ final class StreamController {
     private var windowController: StreamWindowController?
     private var captureManager: ScreenCaptureManager?
     private var borderWindow: StreamBorderWindow?
+    private var streamDisplayID: CGDirectDisplayID?
+    private var lastSections = AppSettings.lastSections {
+        didSet { AppSettings.lastSections = lastSections }
+    }
     private var startTask: Task<Void, Never>?
     private let overlay = SectionSelectorOverlay()
 
     var isStreaming: Bool { windowController != nil }
+
+    var hasLastSection: Bool { !lastSections.isEmpty }
 
     var isBlurred = false {
         didSet { windowController?.streamView.isBlurred = isBlurred }
@@ -35,15 +41,33 @@ final class StreamController {
         KeyboardShortcuts.onKeyUp(for: .sectionSelector) {
             self.startSectionSelector()
         }
+        KeyboardShortcuts.onKeyUp(for: .lastSection) {
+            self.editLastSection()
+        }
         KeyboardShortcuts.onKeyUp(for: .toggleBlur) {
             if self.isStreaming { self.isBlurred.toggle() }
         }
     }
 
+    /// Always starts from scratch.
     func startSectionSelector() {
         guard let screen = Self.screenUnderCursor() ?? NSScreen.main else { return }
-        overlay.present(on: screen) { rect in
-            if let rect { self.startStream(rect: rect, screen: screen) }
+        selectSection(on: screen, startingWith: nil)
+    }
+
+    /// Starts from the last section of the streamed screen, or of the one under the cursor if nothing is streaming.
+    func editLastSection() {
+        let streamed = isStreaming ? NSScreen.screens.first { $0.displayID == streamDisplayID } : nil
+        guard let screen = streamed ?? Self.screenUnderCursor() ?? NSScreen.main else { return }
+        let section = screen.displayUUID.flatMap { lastSections[$0] }.map(NSRectFromString)
+        selectSection(on: screen, startingWith: section)
+    }
+
+    private func selectSection(on screen: NSScreen, startingWith section: CGRect?) {
+        overlay.present(on: screen, section: section) { rect in
+            guard let rect else { return }
+            if let uuid = screen.displayUUID { self.lastSections[uuid] = NSStringFromRect(rect) }
+            self.startStream(rect: rect, screen: screen)
         }
     }
 
@@ -73,6 +97,7 @@ final class StreamController {
 
                 let windowController = self.windowController ?? makeWindowController(contentSize: rect.size)
                 self.windowController = windowController
+                self.streamDisplayID = screen.displayID
 
                 let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
                 self.captureManager = captureManager

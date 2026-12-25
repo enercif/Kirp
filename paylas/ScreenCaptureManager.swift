@@ -53,8 +53,7 @@ final class ScreenCaptureManager: NSObject {
     /// window, border, overlay) is always hidden.
     static func contentFilter(for screen: NSScreen, hidingAppIDs appIDs: Set<String>) async throws -> SCContentFilter {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
-        let screenNumber = (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
-        guard let display = content.displays.first(where: { $0.displayID == screenNumber }) else {
+        guard let display = content.displays.first(where: { $0.displayID == screen.displayID }) else {
             throw ScreenCaptureError.displayNotFound
         }
         let shownApps = content.applications.filter {
@@ -145,6 +144,18 @@ nonisolated extension ScreenCaptureManager: SCStreamDelegate {
             filterUpdates?.cancel()
             onUnexpectedStop?(error)
         }
+    }
+}
+
+extension NSScreen {
+    var displayID: CGDirectDisplayID? {
+        (deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
+    }
+
+    /// Unlike the display ID, stays the same across restarts and reconnects.
+    var displayUUID: String? {
+        guard let displayID, let uuid = CGDisplayCreateUUIDFromDisplayID(displayID)?.takeRetainedValue() else { return nil }
+        return CFUUIDCreateString(nil, uuid) as String?
     }
 }
 
