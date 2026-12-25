@@ -83,6 +83,9 @@ private struct ShortcutsPane: View {
                 LabeledContent("Letzten Bereich verwenden / anpassen") {
                     KeyboardShortcuts.Recorder(for: .lastSection)
                 }
+                LabeledContent("Auf dem Stream zeichnen") {
+                    KeyboardShortcuts.Recorder(for: .toggleDrawing)
+                }
                 LabeledContent("Stream unscharf schalten") {
                     KeyboardShortcuts.Recorder(for: .toggleBlur)
                 }

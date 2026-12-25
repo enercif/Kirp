@@ -37,12 +37,19 @@ final class StreamController {
         didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
+    var isDrawing = false {
+        didSet { windowController?.isDrawing = isDrawing }
+    }
+
     init() {
         KeyboardShortcuts.onKeyUp(for: .sectionSelector) {
             self.startSectionSelector()
         }
         KeyboardShortcuts.onKeyUp(for: .lastSection) {
             self.editLastSection()
+        }
+        KeyboardShortcuts.onKeyUp(for: .toggleDrawing) {
+            if self.isStreaming { self.isDrawing.toggle() }
         }
         KeyboardShortcuts.onKeyUp(for: .toggleBlur) {
             if self.isStreaming { self.isBlurred.toggle() }
@@ -83,6 +90,7 @@ final class StreamController {
         borderWindow?.close()
         borderWindow = nil
         isBlurred = false
+        isDrawing = false
         // Cleared before closing, because closing re-enters here via windowWillClose.
         let windowController = self.windowController
         self.windowController = nil
@@ -115,6 +123,7 @@ final class StreamController {
                 )
                 // Only now, so a reused window doesn't show the old section in the new ratio.
                 windowController.fit(to: rect.size, on: screen)
+                windowController.streamView.drawingView.reset()
                 windowController.showWindow(nil)
 
                 self.borderWindow?.close()
@@ -133,6 +142,7 @@ final class StreamController {
     private func makeWindowController(contentSize: CGSize) -> StreamWindowController {
         let windowController = StreamWindowController(contentSize: contentSize)
         windowController.streamView.onToggleBlur = { self.isBlurred.toggle() }
+        windowController.streamView.onToggleDrawing = { self.isDrawing.toggle() }
         windowController.onWindowClosed = { self.stopStream() }
         return windowController
     }

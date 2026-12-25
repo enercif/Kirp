@@ -158,4 +158,76 @@ struct PaylasTests {
         #expect(view.selection == nil)
         view.onFinish?(nil)
     }
+
+    /// Drags through the points (in window coordinates) with real events, as the window would get them.
+    @MainActor private func drag(_ points: [CGPoint], in window: NSWindow) throws {
+        func send(_ type: NSEvent.EventType, _ point: CGPoint) throws {
+            window.sendEvent(try #require(NSEvent.mouseEvent(
+                with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+            )))
+        }
+        try send(.leftMouseDown, points[0])
+        for point in points.dropFirst() { try send(.leftMouseDragged, point) }
+        try send(.leftMouseUp, points[points.count - 1])
+    }
+
+    @MainActor @Test func drawsErasesAndUndoes() throws {
+        let screen = try #require(NSScreen.main)
+        let controller = StreamWindowController(contentSize: CGSize(width: 400, height: 200))
+        controller.fit(to: CGSize(width: 400, height: 200), on: screen)
+        controller.showWindow(nil)
+        let window = try #require(controller.window), view = controller.streamView.drawingView, tools = view.tools
+        defer { window.close() }
+        #expect(view.hitTest(CGPoint(x: 200, y: 100)) == nil)
+
+        controller.isDrawing = true
+        #expect(tools.tool == .pen)
+        // The second one lies in the invisible title bar.
+        try drag([CGPoint(x: 100, y: 50), CGPoint(x: 200, y: 50), CGPoint(x: 300, y: 50)], in: window)
+        try drag([CGPoint(x: 150, y: 190), CGPoint(x: 300, y: 190)], in: window)
+        #expect(view.strokes.map(\.points.count) == [3, 2])
+
+        // Drawings scale with the window.
+        let width = view.strokes[0].layer.lineWidth
+        window.setContentSize(CGSize(width: 800, height: 400))
+        view.layoutSubtreeIfNeeded()
+        #expect(abs(view.strokes[0].layer.lineWidth - 2 * width) < 0.01)
+        #expect(try #require(view.strokes[0].layer.path).boundingBox.minX == 200)
+
+        // Crosses only the first stroke, between two mouse positions.
+        tools.select(.eraser)
+        try drag([CGPoint(x: 500, y: 20), CGPoint(x: 500, y: 200)], in: window)
+        #expect(view.strokes.map(\.points.count) == [2])
+        view.deleteAll()
+        #expect(view.strokes.isEmpty)
+        view.undo()
+        #expect(view.strokes.map(\.points.count) == [2])
+        let commandZ = try #require(NSEvent.keyEvent(
+            with: .keyDown, location: .zero, modifierFlags: .command, timestamp: 0, windowNumber: window.windowNumber,
+            context: nil, characters: "z", charactersIgnoringModifiers: "z", isARepeat: false, keyCode: 6
+        ))
+        #expect(window.performKeyEquivalent(with: commandZ))
+        #expect(view.strokes.map(\.points.count) == [3, 2])
+
+        tools.select(.laser)
+        try drag([CGPoint(x: 100, y: 100), CGPoint(x: 200, y: 100)], in: window)
+        #expect(view.strokes.count == 2)
+
+        // Drawings outlive the toolbar, but not the section.
+        controller.isDrawing = false
+        #expect(tools.tool == nil && view.strokes.count == 2)
+        view.reset()
+        view.undo()
+        #expect(view.strokes.isEmpty)
+    }
+
+    @MainActor @Test func toolbarSitsBelowAboveOrOnTheStreamWindow() {
+        let area = CGRect(x: 0, y: 70, width: 900, height: 500), size = CGSize(width: 300, height: 48)
+        func frame(_ window: CGRect) -> CGRect { DrawingToolbarPanel.frame(size: size, beside: window, in: area) }
+        #expect(frame(CGRect(x: 200, y: 200, width: 400, height: 200)) == CGRect(x: 250, y: 144, width: 300, height: 48))
+        #expect(frame(CGRect(x: 200, y: 80, width: 400, height: 200)).minY == 288)
+        #expect(frame(CGRect(x: 200, y: 80, width: 400, height: 480)).minY == 88)
+        #expect(frame(CGRect(x: 800, y: 200, width: 400, height: 200)).maxX == 900)
+    }
 }

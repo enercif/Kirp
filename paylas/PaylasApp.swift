@@ -38,6 +38,8 @@ private struct MenuContent: View {
         .disabled(!streamController.hasLastSection)
 
         if streamController.isStreaming {
+            Toggle("Zeichnen", isOn: $streamController.isDrawing)
+
             Toggle("Stream unscharf", isOn: $streamController.isBlurred)
 
             Button("Stream beenden") {

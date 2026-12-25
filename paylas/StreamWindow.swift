@@ -17,6 +17,29 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
     /// The last size set by `fit` and the scale it stands for, to notice when the user has resized the window since.
     private var fitted: (size: CGSize, scale: CGFloat)?
 
+    private let tools = DrawingTools()
+    private lazy var toolbar = DrawingToolbarPanel(
+        tools: tools,
+        onUndo: { [unowned self] in self.streamView.drawingView.undo() },
+        onDeleteAll: { [unowned self] in self.streamView.drawingView.deleteAll() }
+    )
+
+    /// Shows the toolbar and starts with the pen. The drawings stay when it is hidden again.
+    var isDrawing = false {
+        didSet {
+            guard isDrawing != oldValue else { return }
+            streamView.isDrawing = isDrawing
+            tools.tool = isDrawing ? .pen : nil
+            if isDrawing {
+                // In front and key, so the cursor, Esc and ⌘Z work right away.
+                NSApp.activate()
+                window?.makeKeyAndOrderFront(nil)
+                window?.makeFirstResponder(streamView.drawingView)
+            }
+            updateToolbar()
+        }
+    }
+
     init(contentSize: CGSize) {
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: contentSize),
@@ -36,7 +59,7 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
 
-        streamView = StreamContentView(displayLayer: displayLayer)
+        streamView = StreamContentView(displayLayer: displayLayer, tools: tools)
         super.init(window: window)
 
         window.contentView = streamView
@@ -44,6 +67,7 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         for type: NSWindow.ButtonType in [.closeButton, .miniaturizeButton, .zoomButton] {
             window.standardWindowButton(type)?.isHidden = true
         }
+        updateMovability()
     }
 
     required init?(coder: NSCoder) {
@@ -74,25 +98,62 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         fitted = (content.size, scale)
     }
 
+    /// With a tool, dragging draws instead of moving the window, even in the invisible title bar.
+    private func updateMovability() {
+        withObservationTracking {
+            window?.isMovable = tools.tool == nil
+        } onChange: { [weak self] in
+            // onChange comes before the change.
+            Task { @MainActor in self?.updateMovability() }
+        }
+        window?.invalidateCursorRects(for: streamView.drawingView)
+    }
+
+    /// The toolbar floats, so it would otherwise stay behind when the stream window is covered or minimized.
+    private func updateToolbar() {
+        guard let window, isDrawing, window.occlusionState.contains(.visible) else {
+            toolbar.orderOut(nil)
+            return
+        }
+        toolbar.move(beside: window)
+        toolbar.orderFrontRegardless()
+    }
+
+    func windowDidMove(_ notification: Notification) { if isDrawing { updateToolbar() } }
+    func windowDidResize(_ notification: Notification) { if isDrawing { updateToolbar() } }
+    func windowDidChangeOcclusionState(_ notification: Notification) { if isDrawing { updateToolbar() } }
+
     func windowWillClose(_ notification: Notification) {
+        isDrawing = false
         onWindowClosed?()
     }
 }
 
 final class StreamContentView: NSView {
-    private static let symbolConfig = NSImage.SymbolConfiguration(pointSize: 20, weight: .regular)
-        .applying(.init(paletteColors: [.white, NSColor.black.withAlphaComponent(0.6)]))
+    private static let circleColor = NSColor.black.withAlphaComponent(0.6)
 
     private let videoView = NSView()
     private let buttons = NSStackView()
     private let blurButton = NSButton()
+    private let drawButton = NSButton()
+    let drawingView: DrawingView
     var onToggleBlur: (() -> Void)?
+    var onToggleDrawing: (() -> Void)?
+
+    var isDrawing = false {
+        didSet {
+            drawButton.image = Self.symbol(
+                "pencil.circle.fill", isDrawing ? "Zeichnen beenden" : "Auf dem Stream zeichnen",
+                circle: isDrawing ? .controlAccentColor : Self.circleColor
+            )
+        }
+    }
 
     var isBlurred = false {
         didSet {
             let blur = CIFilter.gaussianBlur()
             blur.radius = 40
-            videoView.layer?.filters = isBlurred ? [blur] : nil
+            for view in [videoView, drawingView] { view.layer?.filters = isBlurred ? [blur] : nil }
             blurButton.image = Self.symbol(
                 isBlurred ? "eye.circle.fill" : "eye.slash.circle.fill",
                 isBlurred ? "Stream scharf schalten" : "Stream unscharf schalten"
@@ -100,7 +161,8 @@ final class StreamContentView: NSView {
         }
     }
 
-    init(displayLayer: AVSampleBufferDisplayLayer) {
+    init(displayLayer: AVSampleBufferDisplayLayer, tools: DrawingTools) {
+        drawingView = DrawingView(tools: tools)
         super.init(frame: .zero)
         wantsLayer = true
         layer?.backgroundColor = NSColor.black.cgColor
@@ -114,6 +176,12 @@ final class StreamContentView: NSView {
         videoView.layerUsesCoreImageFilters = true
         videoView.autoresizingMask = [.width, .height]
         addSubview(videoView)
+        drawingView.autoresizingMask = [.width, .height]
+        // The buttons would be in the way, and viewers see them too.
+        drawingView.onDrawing = { [unowned self] isDrawing in
+            self.buttons.isHidden = isDrawing || !self.isMouseInside
+        }
+        addSubview(drawingView)
 
         let closeButton = NSButton()
         closeButton.image = Self.symbol("xmark.circle.fill", "Stream schließen")
@@ -122,7 +190,10 @@ final class StreamContentView: NSView {
         blurButton.image = Self.symbol("eye.slash.circle.fill", "Stream unscharf schalten")
         blurButton.target = self
         blurButton.action = #selector(toggleBlur)
-        for button in [closeButton, blurButton] {
+        drawButton.image = Self.symbol("pencil.circle.fill", "Auf dem Stream zeichnen")
+        drawButton.target = self
+        drawButton.action = #selector(toggleDrawing)
+        for button in [closeButton, blurButton, drawButton] {
             button.isBordered = false
             buttons.addArrangedSubview(button)
         }
@@ -144,6 +215,10 @@ final class StreamContentView: NSView {
         fatalError("init(coder:) has not been implemented")
     }
 
+    private var isMouseInside: Bool {
+        window.map { bounds.contains(convert($0.mouseLocationOutsideOfEventStream, from: nil)) } ?? false
+    }
+
     override func mouseEntered(with event: NSEvent) {
         buttons.isHidden = false
     }
@@ -160,7 +235,12 @@ final class StreamContentView: NSView {
         onToggleBlur?()
     }
 
-    private static func symbol(_ name: String, _ description: String) -> NSImage? {
-        NSImage(systemSymbolName: name, accessibilityDescription: description)?.withSymbolConfiguration(symbolConfig)
+    @objc private func toggleDrawing() {
+        onToggleDrawing?()
+    }
+
+    private static func symbol(_ name: String, _ description: String, circle: NSColor = circleColor) -> NSImage? {
+        let config = NSImage.SymbolConfiguration(pointSize: 20, weight: .regular).applying(.init(paletteColors: [.white, circle]))
+        return NSImage(systemSymbolName: name, accessibilityDescription: description)?.withSymbolConfiguration(config)
     }
 }
