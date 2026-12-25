@@ -112,4 +112,25 @@ struct PaylasTests {
             window.close()
         }
     }
+
+    @MainActor @Test func reusedStreamWindowKeepsItsScaleAndTopLeftCorner() throws {
+        let screen = try #require(NSScreen.main)
+        let controller = StreamWindowController(contentSize: CGSize(width: 400, height: 200))
+        let window = try #require(controller.window)
+        func size() -> CGSize { window.contentRect(forFrameRect: window.frame).size }
+        controller.fit(to: CGSize(width: 400, height: 200), on: screen)
+        window.setContentSize(CGSize(width: 200, height: 100))
+        let area = screen.visibleFrame
+        window.setFrameTopLeftPoint(CGPoint(x: area.minX + 50, y: area.maxY - 50))
+
+        controller.fit(to: CGSize(width: 600, height: 400), on: screen)
+        #expect(size() == CGSize(width: 300, height: 200))
+        #expect(CGPoint(x: window.frame.minX, y: window.frame.maxY) == CGPoint(x: area.minX + 50, y: area.maxY - 50))
+
+        // Shrunk to fit the screen, not by the user, so the scale is unaffected.
+        controller.fit(to: CGSize(width: 1000, height: 90000), on: screen)
+        #expect(size().height <= area.height)
+        controller.fit(to: CGSize(width: 600, height: 400), on: screen)
+        #expect(size() == CGSize(width: 300, height: 200))
+    }
 }

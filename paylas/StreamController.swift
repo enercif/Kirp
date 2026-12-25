@@ -72,7 +72,6 @@ final class StreamController {
                 try Task.checkCancellation()
 
                 let windowController = self.windowController ?? makeWindowController(contentSize: rect.size)
-                windowController.fit(to: rect.size, on: screen)
                 self.windowController = windowController
 
                 let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
@@ -84,6 +83,8 @@ final class StreamController {
                     scale: screen.backingScaleFactor,
                     showsCursor: UserDefaults.standard.object(forKey: AppSettings.showsCursorKey) as? Bool ?? AppSettings.showsCursorDefault
                 )
+                // Only now, so a reused window doesn't show the old section in the new ratio.
+                windowController.fit(to: rect.size, on: screen)
                 windowController.showWindow(nil)
 
                 self.borderWindow?.close()

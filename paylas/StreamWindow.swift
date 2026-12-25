@@ -14,6 +14,8 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
     let displayLayer = AVSampleBufferDisplayLayer()
     let streamView: StreamContentView
     var onWindowClosed: (() -> Void)?
+    /// The last size set by `fit` and the scale it stands for, to notice when the user has resized the window since.
+    private var fitted: (size: CGSize, scale: CGFloat)?
 
     init(contentSize: CGSize) {
         let window = NSWindow(
@@ -49,15 +51,27 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
     }
 
     /// Sizes the window to the section and locks its aspect ratio, so no black bars appear.
+    /// A reused window keeps the scale the user gave it and its top left corner.
     func fit(to section: CGSize, on screen: NSScreen) {
         guard let window else { return }
+        let current = window.contentRect(forFrameRect: window.frame)
+        var scale = fitted?.scale ?? 1
+        // A point of tolerance, because macOS rounds window sizes.
+        if let fitted, max(abs(current.width - fitted.size.width), abs(current.height - fitted.size.height)) > 1 {
+            scale = current.width / window.contentAspectRatio.width
+        }
         // macOS would cut an oversized window to the screen height, breaking the ratio.
         let area = (window.screen ?? screen).visibleFrame
         let size = NSRect(origin: .zero, size: section).shrunk(into: area).size
         let minScale = min(1, max(120 / size.width, 80 / size.height))
         window.contentAspectRatio = section
         window.contentMinSize = NSSize(width: size.width * minScale, height: size.height * minScale)
-        window.setContentSize(size)
+        let scaled = max(section.width * scale, size.width * minScale) / section.width
+        let content = NSRect(x: 0, y: 0, width: section.width * scaled, height: section.height * scaled).shrunk(into: area)
+        var frame = window.frameRect(forContentRect: content)
+        frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
+        window.setFrame(frame.moved(into: area), display: true)
+        fitted = (content.size, scale)
     }
 
     func windowWillClose(_ notification: Notification) {
