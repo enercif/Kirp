@@ -65,7 +65,10 @@ final class StreamController {
         startTask?.cancel()
         startTask = Task {
             do {
-                let filter = try await ScreenCaptureManager.contentFilter(for: screen, excludingAppIDs: AppSettings.excludedAppIDs)
+                let currentFilter = {
+                    try await ScreenCaptureManager.contentFilter(for: screen, hidingAppIDs: AppSettings.hiddenAppIDs)
+                }
+                let filter = try await currentFilter()
                 try Task.checkCancellation()
 
                 let windowController = self.windowController ?? makeWindowController(contentSize: rect.size)
@@ -76,6 +79,7 @@ final class StreamController {
                 self.captureManager = captureManager
                 try await captureManager.start(
                     filter: filter,
+                    updatedFilter: currentFilter,
                     cropRect: rect.flipped(inContainerHeight: screen.frame.height),
                     scale: screen.backingScaleFactor,
                     showsCursor: UserDefaults.standard.object(forKey: AppSettings.showsCursorKey) as? Bool ?? AppSettings.showsCursorDefault

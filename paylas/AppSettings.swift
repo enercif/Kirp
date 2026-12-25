@@ -21,11 +21,12 @@ enum AppSettings {
         UserDefaults.standard.string(forKey: borderColorKey).flatMap(Color.init(rawValue:)) ?? borderColorDefault
     }
 
-    /// Comma-separated bundle identifiers of apps hidden from the stream.
-    static let excludedAppsKey = "paylas.excludedApps"
+    /// Comma-separated bundle identifiers of the apps switched off in the settings. Storing
+    /// these, not the shown ones, is what makes every app visible by default.
+    static let hiddenAppsKey = "paylas.excludedApps"
 
-    static var excludedAppIDs: Set<String> {
-        ids(from: UserDefaults.standard.string(forKey: excludedAppsKey) ?? "")
+    static var hiddenAppIDs: Set<String> {
+        ids(from: UserDefaults.standard.string(forKey: hiddenAppsKey) ?? "")
     }
 
     static func ids(from rawValue: String) -> Set<String> {

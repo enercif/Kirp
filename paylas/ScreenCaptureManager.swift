@@ -33,6 +33,7 @@ final class ScreenCaptureManager: NSObject {
     /// Only used on captureQueue after init.
     private nonisolated(unsafe) let receiver: AVSampleBufferVideoRenderer.Receiver
     private var stream: SCStream?
+    private var filterUpdates: Task<Void, Never>?
     /// Called on the main actor when the stream dies on its own (permission revoked, display gone).
     var onUnexpectedStop: ((Error) -> Void)?
 
@@ -47,23 +48,29 @@ final class ScreenCaptureManager: NSObject {
     }
 
     /// Builds a filter for the display matching the given NSScreen (by CGDirectDisplayID).
-    /// Paylas itself (stream window, border, overlay) is always hidden, plus every
-    /// running app with one of the given bundle identifiers.
-    static func contentFilter(for screen: NSScreen, excludingAppIDs appIDs: Set<String>) async throws -> SCContentFilter {
-        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+    /// Lists the apps to show, not the ones to hide: macOS only knows apps that have opened a
+    /// window, so a hidden app opened later would otherwise show up. Paylas itself (stream
+    /// window, border, overlay) is always hidden.
+    static func contentFilter(for screen: NSScreen, hidingAppIDs appIDs: Set<String>) async throws -> SCContentFilter {
+        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
         let screenNumber = (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
         guard let display = content.displays.first(where: { $0.displayID == screenNumber }) else {
             throw ScreenCaptureError.displayNotFound
         }
-        let excludedIDs = appIDs.union([Bundle.main.bundleIdentifier ?? ""])
-        // ponytail: only apps running at stream start are hidden; restart the stream after launching one.
-        let excludedApps = content.applications.filter { excludedIDs.contains($0.bundleIdentifier) }
-        return SCContentFilter(display: display, excludingApplications: excludedApps, exceptingWindows: [])
+        let shownApps = content.applications.filter {
+            !appIDs.contains($0.bundleIdentifier) && $0.processID != ProcessInfo.processInfo.processIdentifier
+        }
+        return SCContentFilter(display: display, including: shownApps, exceptingWindows: [])
     }
 
-    /// - Parameter cropRect: The capture region in points, in the display's own
-    ///   top-left-origin coordinate space (not the global desktop space).
-    func start(filter: SCContentFilter, cropRect: CGRect, scale: CGFloat, showsCursor: Bool) async throws {
+    /// - Parameters:
+    ///   - updatedFilter: Asked every second, to let newly opened apps in and apply changed settings.
+    ///   - cropRect: The capture region in points, in the display's own top-left-origin
+    ///     coordinate space (not the global desktop space).
+    func start(
+        filter: SCContentFilter, updatedFilter: @escaping () async throws -> SCContentFilter,
+        cropRect: CGRect, scale: CGFloat, showsCursor: Bool
+    ) async throws {
         stop()
 
         let configuration = SCStreamConfiguration()
@@ -85,9 +92,29 @@ final class ScreenCaptureManager: NSObject {
             throw CancellationError()
         }
         self.stream = stream
+        filterUpdates = Task {
+            var shown = Self.shownProcesses(filter)
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                // On failure the old filter stays, which keeps unknown apps hidden; the next round retries.
+                guard let filter = try? await updatedFilter(), !Task.isCancelled,
+                      Self.shownProcesses(filter) != shown else { continue }
+                do {
+                    try await stream.updateContentFilter(filter)
+                    shown = Self.shownProcesses(filter)
+                } catch {
+                    logger.error("Filter could not be updated: \(error.localizedDescription, privacy: .public)")
+                }
+            }
+        }
+    }
+
+    private static func shownProcesses(_ filter: SCContentFilter) -> Set<pid_t> {
+        Set(filter.includedApplications.map(\.processID))
     }
 
     func stop() {
+        filterUpdates?.cancel()
         guard let stream else { return }
         self.stream = nil
         Task { try? await stream.stopCapture() }
@@ -115,6 +142,7 @@ nonisolated extension ScreenCaptureManager: SCStreamDelegate {
             // A replaced stream's late error must not tear down the current one.
             guard let current = self.stream, ObjectIdentifier(current) == stoppedStream else { return }
             self.stream = nil
+            filterUpdates?.cancel()
             onUnexpectedStop?(error)
         }
     }

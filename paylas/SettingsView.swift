@@ -10,7 +10,7 @@ struct SettingsView: View {
     var body: some View {
         TabView {
             Tab("Allgemein", systemImage: "gearshape") { GeneralPane() }
-            Tab("Im Stream ausblenden", systemImage: "eye.slash") { HiddenAppsPane() }
+            Tab("Im Stream anzeigen", systemImage: "eye") { ShownAppsPane() }
             Tab("Tastenkürzel", systemImage: "keyboard") { ShortcutsPane() }
         }
         .formStyle(.grouped)
@@ -38,15 +38,15 @@ private struct GeneralPane: View {
     }
 }
 
-private struct HiddenAppsPane: View {
-    @AppStorage(AppSettings.excludedAppsKey) private var excludedApps = ""
+private struct ShownAppsPane: View {
+    @AppStorage(AppSettings.hiddenAppsKey) private var hiddenApps = ""
     @State private var installedApps: [InstalledApp] = []
 
     var body: some View {
         Form {
             Section {
                 ForEach(installedApps) { app in
-                    Toggle(isOn: isExcluded(app)) {
+                    Toggle(isOn: isShown(app)) {
                         Label {
                             Text(app.name)
                         } icon: {
@@ -55,20 +55,20 @@ private struct HiddenAppsPane: View {
                     }
                 }
             } footer: {
-                Text("Fenster der ausgewählten Apps sind im Stream nicht sichtbar.")
+                Text("Fenster ausgeschalteter Apps sind im Stream nicht sichtbar. Neu geöffnete Apps erscheinen dort mit kurzer Verzögerung.")
                     .foregroundStyle(.secondary)
             }
         }
         .task { installedApps = await InstalledApp.all() }
     }
 
-    private func isExcluded(_ app: InstalledApp) -> Binding<Bool> {
+    private func isShown(_ app: InstalledApp) -> Binding<Bool> {
         Binding {
-            AppSettings.ids(from: excludedApps).contains(app.id)
-        } set: { excluded in
-            var ids = AppSettings.ids(from: excludedApps)
-            if excluded { ids.insert(app.id) } else { ids.remove(app.id) }
-            excludedApps = ids.sorted().joined(separator: ",")
+            !AppSettings.ids(from: hiddenApps).contains(app.id)
+        } set: { shown in
+            var ids = AppSettings.ids(from: hiddenApps)
+            if shown { ids.remove(app.id) } else { ids.insert(app.id) }
+            hiddenApps = ids.sorted().joined(separator: ",")
         }
     }
 }
