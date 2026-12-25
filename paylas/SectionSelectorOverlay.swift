@@ -123,24 +123,25 @@ final class SectionSelectorView: NSView {
         controls?.rootView = makeControls()
     }
 
+    /// `unowned`, because the view owns the controls: strong captures would leak both.
     private func makeControls() -> SelectionControls {
         SelectionControls(
             hasSelection: hasPlacedSelection,
             lockedRatio: lockedRatio,
-            currentRatio: { self.selection.map { $0.width / $0.height } },
-            onRatio: { ratio in
+            currentRatio: { [unowned self] in self.selection.map { $0.width / $0.height } },
+            onRatio: { [unowned self] ratio in
                 self.lockedRatio = ratio
                 if let ratio { self.reshape { $0.fitted(toRatio: ratio) } }
             },
-            onRotate: {
+            onRotate: { [unowned self] in
                 self.reshape { NSRect(x: 0, y: 0, width: $0.height, height: $0.width).centered(on: $0.center) }
                 self.lockedRatio = self.lockedRatio.map { 1 / $0 }
             },
-            onDelete: {
+            onDelete: { [unowned self] in
                 self.selection = nil
                 self.releaseCustomRatio()
             },
-            onConfirm: { if let rect = self.selection { self.onFinish?(rect) } }
+            onConfirm: { [unowned self] in if let rect = self.selection { self.onFinish?(rect) } }
         )
     }
 
