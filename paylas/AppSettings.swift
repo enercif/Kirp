@@ -37,6 +37,16 @@ enum AppSettings {
         set { UserDefaults.standard.set(newValue, forKey: lastSectionsKey) }
     }
 
+    private static let penSettingsKey = "paylas.penSettings"
+
+    static var penSettings: PenSettings {
+        get {
+            UserDefaults.standard.data(forKey: penSettingsKey)
+                .flatMap { try? JSONDecoder().decode(PenSettings.self, from: $0) } ?? PenSettings()
+        }
+        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: penSettingsKey) }
+    }
+
     static func ids(from rawValue: String) -> Set<String> {
         Set(rawValue.split(separator: ",").map(String.init))
     }
@@ -59,5 +69,6 @@ extension Color: @retroactive RawRepresentable {
 extension KeyboardShortcuts.Name {
     static let sectionSelector = Self("sectionSelector", initial: .init(.two, modifiers: [.control, .option, .shift]))
     static let lastSection = Self("lastSection", initial: .init(.three, modifiers: [.control, .option, .shift]))
+    static let toggleDrawing = Self("toggleDrawing", initial: .init(.four, modifiers: [.control, .option, .shift]))
     static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option, .shift]))
 }
