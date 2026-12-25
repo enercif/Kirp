@@ -24,7 +24,6 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         )
         window.title = "paylas"
         window.isReleasedWhenClosed = false
-        window.minSize = NSSize(width: 120, height: 80)
         // Normal level on purpose: Discord/Chromium window pickers only list layer-0 windows.
 
         // Keep the native resize/move/close behavior of a titled window, but hide
@@ -47,6 +46,18 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    /// Sizes the window to the section and locks its aspect ratio, so no black bars appear.
+    func fit(to section: CGSize, on screen: NSScreen) {
+        guard let window else { return }
+        // macOS would cut an oversized window to the screen height, breaking the ratio.
+        let area = (window.screen ?? screen).visibleFrame
+        let size = NSRect(origin: .zero, size: section).shrunk(into: area).size
+        let minScale = min(1, max(120 / size.width, 80 / size.height))
+        window.contentAspectRatio = section
+        window.contentMinSize = NSSize(width: size.width * minScale, height: size.height * minScale)
+        window.setContentSize(size)
     }
 
     func windowWillClose(_ notification: Notification) {

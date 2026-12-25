@@ -97,4 +97,19 @@ struct PaylasTests {
         let rect = CGRect(x: 176.4, y: 140.5, width: 337.91, height: 290).roundedToPoints
         #expect(rect == CGRect(x: 176, y: 141, width: 338, height: 290))
     }
+
+    @MainActor @Test func streamWindowKeepsTheRatioOfTheSection() throws {
+        let screen = try #require(NSScreen.main)
+        // A small section, one taller than the screen allows, and a tiny one.
+        for section in [CGSize(width: 320, height: 180), CGSize(width: 1000, height: 9000), CGSize(width: 100, height: 20)] {
+            let controller = StreamWindowController(contentSize: section)
+            controller.fit(to: section, on: screen)
+            controller.showWindow(nil)
+            let window = try #require(controller.window), size = try #require(window.contentView).frame.size
+            #expect(window.contentAspectRatio == section)
+            #expect(abs(size.width - size.height * section.width / section.height) <= 1)
+            #expect(size.height <= screen.visibleFrame.height)
+            window.close()
+        }
+    }
 }

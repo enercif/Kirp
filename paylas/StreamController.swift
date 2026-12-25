@@ -72,7 +72,7 @@ final class StreamController {
                 try Task.checkCancellation()
 
                 let windowController = self.windowController ?? makeWindowController(contentSize: rect.size)
-                windowController.window?.setContentSize(rect.size)
+                windowController.fit(to: rect.size, on: screen)
                 self.windowController = windowController
 
                 let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
