@@ -92,4 +92,9 @@ struct PaylasTests {
         #expect(view.handle(at: CGPoint(x: 300, y: 250), in: rect) == nil)
         #expect(view.handle(at: CGPoint(x: 50, y: 250), in: rect) == nil)
     }
+
+    @MainActor @Test func confirmedSectionHasWholePoints() {
+        let rect = CGRect(x: 176.4, y: 140.5, width: 337.91, height: 290).roundedToPoints
+        #expect(rect == CGRect(x: 176, y: 141, width: 338, height: 290))
+    }
 }

@@ -141,8 +141,13 @@ final class SectionSelectorView: NSView {
                 self.selection = nil
                 self.releaseCustomRatio()
             },
-            onConfirm: { [unowned self] in if let rect = self.selection { self.onFinish?(rect) } }
+            onConfirm: { [unowned self] in self.confirm() }
         )
+    }
+
+    /// Whole points, because the capture can only deliver whole pixels.
+    private func confirm() {
+        if let rect = selection { onFinish?(rect.roundedToPoints.moved(into: bounds)) }
     }
 
     /// Applies a new shape, shrunk and moved as needed to stay where the section is allowed to be.
@@ -233,7 +238,7 @@ final class SectionSelectorView: NSView {
         case kVK_Escape:
             onFinish?(nil)
         case kVK_Return, kVK_ANSI_KeypadEnter:
-            if drag == nil, let rect = selection { onFinish?(rect) }
+            if drag == nil { confirm() }
         default:
             super.keyDown(with: event)
         }
@@ -328,7 +333,7 @@ final class SectionSelectorView: NSView {
     }
 
     private func drawSizeLabel(for rect: NSRect) {
-        let text = "\(Int(rect.width)) × \(Int(rect.height))"
+        let text = "\(Int(rect.width.rounded())) × \(Int(rect.height.rounded()))"
         let attributes: [NSAttributedString.Key: Any] = [
             .font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium),
             .foregroundColor: NSColor.white
@@ -561,6 +566,10 @@ extension NSRect {
     /// Keeps the height and the center, and adapts the width to the given width/height ratio.
     func fitted(toRatio ratio: CGFloat) -> NSRect {
         NSRect(x: 0, y: 0, width: height * ratio, height: height).centered(on: center)
+    }
+
+    var roundedToPoints: NSRect {
+        NSRect(x: minX.rounded(), y: minY.rounded(), width: width.rounded(), height: height.rounded())
     }
 
     /// Pushed back inside the area, and onto its edges when closer than `distance`.
