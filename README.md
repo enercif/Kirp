@@ -1,7 +1,7 @@
 <div align="center">
   <h1>kirp</h1>
-  <p>[pajˈlaʃ] <b>verb, turk.</b></p>
-  <p>to share - just the part of your screen that matters.</p>
+  <p>[kɯɾp] <b>verb, turk.</b></p>
+  <p>to crop - share just the part of your screen that matters.</p>
 </div>
 
 ---
