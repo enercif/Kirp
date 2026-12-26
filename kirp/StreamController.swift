@@ -41,6 +41,11 @@ final class StreamController {
         didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
+    /// Only for the current stream. New ones start with the setting.
+    var isPinned = false {
+        didSet { windowController?.isPinned = isPinned }
+    }
+
     enum Mode { case drawing, zoom }
     /// Only one at a time. Its toolbar is open meanwhile. The drawings stay when it changes.
     private(set) var mode: Mode? {
@@ -81,6 +86,9 @@ final class StreamController {
         KeyboardShortcuts.onKeyUp(for: .toggleBlur) {
             if self.isStreaming { self.isBlurred.toggle() }
         }
+        KeyboardShortcuts.onKeyUp(for: .togglePin) {
+            if self.isStreaming { self.isPinned.toggle() }
+        }
     }
 
     /// Always starts from scratch.
@@ -108,6 +116,8 @@ final class StreamController {
                 return
             }
             if let uuid = screen.displayUUID { self.lastSections[uuid] = NSStringFromRect(rect) }
+            // Adjusting the running stream keeps its pin.
+            if !self.isStreaming || section == nil { self.isPinned = AppSettings.pinsWindow }
             self.startStream(rect: rect, screen: screen)
         }
     }
@@ -121,6 +131,7 @@ final class StreamController {
         overlayWindow?.close()
         overlayWindow = nil
         isBlurred = false
+        isPinned = false
         mode = nil
         // Cleared before closing, because closing re-enters here via windowWillClose.
         let windowController = self.windowController
@@ -187,6 +198,7 @@ final class StreamController {
     private func makeWindowController(contentSize: CGSize) -> StreamWindowController {
         let windowController = StreamWindowController(contentSize: contentSize)
         windowController.onWindowClosed = { self.stopStream() }
+        windowController.isPinned = isPinned
         return windowController
     }
 

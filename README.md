@@ -18,6 +18,7 @@
 - Buttons and tools sit right on the region, only visible to you; drag them to any corner
 - Draw on the region with pen, eraser and laser pointer
 - Magnify the whole stream or just a lens around the mouse
+- Pin the stream window so other windows don't cover it
 - One-click or hotkey blur to hide the stream when something private pops up
 - Hide specific apps from the stream entirely (e.g. your password manager or messenger)
 - Notifications stay out of the stream unless you allow them
@@ -54,7 +55,7 @@ There are no prebuilt releases yet, so build it yourself:
 3. A window mirroring that region appears. Move it wherever you like (another monitor, behind other windows - it keeps streaming).
 4. In your call app, share **that window** instead of your screen.
 
-Move the mouse into the region to reveal the buttons for closing, blurring, drawing and magnifying. Drag them by their grip; they snap to the corners unless you hold `⇧`. While the stream is blurred, the region has a solid orange border.
+Move the mouse into the region to reveal the buttons for closing, blurring, pinning, drawing and magnifying. Drag them by their grip; they snap to the corners unless you hold `⇧`. While the stream is blurred, the region has a solid orange border.
 
 | Shortcut | Action                                 |
 | -------- | -------------------------------------- |
@@ -63,6 +64,7 @@ Move the mouse into the region to reveal the buttons for closing, blurring, draw
 | `⌃⌥⇧4`   | Draw                                   |
 | `⌃⌥⇧5`   | Magnify                                |
 | `⌃⌥⇧B`   | Blur                                   |
+| `⌃⌥⇧P`   | Pin the stream window                  |
 
 While magnifying, hold `⌃⌥` and scroll to change the level, or move the mouse to move the visible part (if it doesn't follow the mouse by itself). Selecting or adjusting a region reuses the same stream window.
 
@@ -70,7 +72,7 @@ While magnifying, hold `⌃⌥` and scroll to change the level, or move the mous
 
 | Pane                     | What you can change                                          |
 | ------------------------ | ------------------------------------------------------------ |
-| **Allgemein**            | Show the mouse cursor in the stream, border on/off and color |
+| **Allgemein**            | Mouse cursor, pinning of new streams, border and its color   |
 | **Im Stream anzeigen**   | Notifications and apps that appear in the stream             |
 | **Tastenkürzel**         | All global shortcuts                                         |
 

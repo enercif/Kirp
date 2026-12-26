@@ -351,7 +351,7 @@ struct BarsView: View {
 
 /// The actions for the stream.
 struct IslandButtons: View {
-    static let length = BarMetrics.length(buttons: 4)
+    static let length = BarMetrics.length(buttons: 5)
 
     let controller: StreamController
     let isVertical: Bool
@@ -363,6 +363,11 @@ struct IslandButtons: View {
             label: controller.isBlurred ? "Stream scharf schalten" : "Stream unscharf schalten",
             isVertical: isVertical, active: controller.isBlurred, tint: .orange
         ) { controller.isBlurred.toggle() }
+        BarButton(
+            controller.isPinned ? "pin.fill" : "pin",
+            label: controller.isPinned ? "Stream-Fenster lösen" : "Stream-Fenster anpinnen",
+            isVertical: isVertical, active: controller.isPinned
+        ) { controller.isPinned.toggle() }
         BarButton(
             "pencil.tip.crop.circle", label: controller.isDrawing ? "Zeichnen beenden" : "Zeichnen",
             isVertical: isVertical, active: controller.isDrawing

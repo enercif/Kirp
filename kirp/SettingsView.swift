@@ -20,6 +20,7 @@ struct SettingsView: View {
 
 private struct GeneralPane: View {
     @AppStorage(AppSettings.showsCursorKey) private var showsCursor = AppSettings.showsCursorDefault
+    @AppStorage(AppSettings.pinsWindowKey) private var pinsWindow = AppSettings.pinsWindowDefault
     @AppStorage(AppSettings.showsBorderKey) private var showsBorder = AppSettings.showsBorderDefault
     @AppStorage(AppSettings.borderColorKey) private var borderColor = AppSettings.borderColorDefault
 
@@ -27,6 +28,15 @@ private struct GeneralPane: View {
         Form {
             Section("Aufnahme") {
                 Toggle("Mauszeiger im Stream anzeigen", isOn: $showsCursor)
+            }
+
+            Section {
+                Toggle("Stream-Fenster anpinnen", isOn: $pinsWindow)
+            } header: {
+                Text("Stream-Fenster")
+            } footer: {
+                Text("Neue Streams starten dann mit dem Fenster im Vordergrund. Für den laufenden Stream gilt der Pin in der Leiste.")
+                    .foregroundStyle(.secondary)
             }
 
             Section("Markierung") {
@@ -99,6 +109,9 @@ private struct ShortcutsPane: View {
                 }
                 LabeledContent("Stream unscharf schalten") {
                     KeyboardShortcuts.Recorder(for: .toggleBlur)
+                }
+                LabeledContent("Stream-Fenster anpinnen") {
+                    KeyboardShortcuts.Recorder(for: .togglePin)
                 }
             } footer: {
                 Text("Bei aktiver Lupe ⌃⌥ halten: Scrollen ändert die Vergrößerung, Bewegen der Maus verschiebt den Ausschnitt.")

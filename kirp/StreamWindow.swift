@@ -13,6 +13,22 @@ import CoreImage.CIFilterBuiltins
 final class StreamWindowController: NSWindowController, NSWindowDelegate {
     let streamView = StreamContentView()
     var onWindowClosed: (() -> Void)?
+    /// Keeps the window in front by raising it whenever another app covers it. A higher
+    /// window level would do that by itself, but hides the window from the pickers (see below).
+    var isPinned = false {
+        didSet {
+            pinTimer?.invalidate()
+            pinTimer = nil
+            guard isPinned else { return }
+            raiseIfCovered()
+            let timer = Timer(timeInterval: 0.05, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.raiseIfCovered() }
+            }
+            RunLoop.main.add(timer, forMode: .common)
+            pinTimer = timer
+        }
+    }
+    private var pinTimer: Timer?
     /// The last size set by `fit` and the scale it stands for, to notice when the user has resized the window since.
     private var fitted: (size: CGSize, scale: CGFloat)?
 
@@ -69,6 +85,30 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
         window.setFrame(frame.moved(into: area), display: true)
         fitted = (content.size, scale)
+    }
+
+    private func raiseIfCovered() {
+        guard let window, window.isVisible, window.isOnActiveSpace,
+              let list = CGWindowListCopyWindowInfo(.optionOnScreenAboveWindow, CGWindowID(window.windowNumber)) as? [[String: Any]]
+        else { return }
+        // Menus, the Dock and Kirp's own bars lie on higher levels and stay above.
+        let above = list.filter { $0[kCGWindowLayer as String] as? Int == 0 }
+        func isOwn(_ info: [String: Any]) -> Bool {
+            info[kCGWindowOwnerPID as String] as? pid_t == ProcessInfo.processInfo.processIdentifier
+        }
+        // Window lists count from the top left of the first screen.
+        let frame = window.frame.flipped(inContainerHeight: NSScreen.screens[0].frame.height)
+        let isCovered = above.contains { info in
+            guard !isOwn(info), let bounds = info[kCGWindowBounds as String] as? NSDictionary,
+                  let rect = CGRect(dictionaryRepresentation: bounds) else { return false }
+            return rect.intersects(frame)
+        }
+        guard isCovered else { return }
+        window.orderFrontRegardless()
+        // The settings stay above the stream. The list starts with the frontmost window.
+        for info in above.reversed() where isOwn(info) {
+            (info[kCGWindowNumber as String] as? Int).flatMap(NSApp.window(withWindowNumber:))?.orderFrontRegardless()
+        }
     }
 
     func windowWillClose(_ notification: Notification) {

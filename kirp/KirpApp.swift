@@ -44,6 +44,8 @@ private struct MenuContent: View {
 
             Toggle("Stream unscharf", isOn: $streamController.isBlurred)
 
+            Toggle("Stream-Fenster anpinnen", isOn: $streamController.isPinned)
+
             Button("Stream beenden") {
                 streamController.stopStream()
             }

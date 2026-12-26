@@ -18,6 +18,14 @@ enum AppSettings {
         UserDefaults.standard.object(forKey: showsNotificationsKey) as? Bool ?? showsNotificationsDefault
     }
 
+    static let pinsWindowKey = "kirp.pinsWindow"
+    static let pinsWindowDefault = false
+
+    /// Whether new streams start pinned.
+    static var pinsWindow: Bool {
+        UserDefaults.standard.object(forKey: pinsWindowKey) as? Bool ?? pinsWindowDefault
+    }
+
     static let showsBorderKey = "kirp.showsBorder"
     static let showsBorderDefault = true
 
@@ -104,4 +112,5 @@ extension KeyboardShortcuts.Name {
     static let toggleDrawing = Self("toggleDrawing", initial: .init(.four, modifiers: [.control, .option, .shift]))
     static let toggleZoom = Self("toggleZoom", initial: .init(.five, modifiers: [.control, .option, .shift]))
     static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option, .shift]))
+    static let togglePin = Self("togglePin", initial: .init(.p, modifiers: [.control, .option, .shift]))
 }
