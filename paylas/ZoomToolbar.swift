@@ -32,7 +32,7 @@ struct ZoomToolbar: View {
                 let size = zoom.settings.lensSizes[index]
                 BarSizeOption(
                     name: "Lupengröße", value: $zoom.settings.lensSizes[index], range: ZoomSettings.lensRange,
-                    text: "\(Int(size)) pt", diameter: 4 + size / 40, isVertical: isVertical,
+                    text: { "\(Int($0)) pt" }, diameter: 4 + size / 40, isVertical: isVertical,
                     selected: zoom.settings.lensIndex == index
                 ) { zoom.settings.lensIndex = index }
             }

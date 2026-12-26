@@ -103,7 +103,7 @@ struct DrawingToolbar: View {
         let millimeters = tools.pen.widths[index]
         return BarSizeOption(
             name: "Dicke", value: $tools.pen.widths[index], range: PenSettings.widthRange,
-            text: Self.formatted(millimeters), diameter: 3 + 1.5 * millimeters, isVertical: isVertical,
+            text: Self.formatted, diameter: 3 + 1.5 * millimeters, isVertical: isVertical,
             selected: tools.pen.widthIndex == index
         ) { tools.pen.widthIndex = index }
     }

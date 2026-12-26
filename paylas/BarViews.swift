@@ -133,38 +133,57 @@ struct BarSizeOption: View {
     let name: String
     @Binding var value: Double
     let range: ClosedRange<Double>
-    let text: String
+    let text: (Double) -> String
     let diameter: CGFloat
     let isVertical: Bool
     let selected: Bool
     let select: () -> Void
-    @State private var isEditing = false
 
     var body: some View {
         BarOption(
             isVertical: isVertical,
-            label: "\(name) \(text)",
-            help: "\(text), Rechtsklick zum Ändern",
+            label: "\(name) \(text(value))",
+            help: "\(text(value)), Rechtsklick zum Ändern",
             selected: selected,
             select: select,
             edit: {
                 select()
-                isEditing = true
+                showSlider()
             }
         ) {
             Circle().fill(.white).frame(width: diameter, height: diameter)
         }
-        .popover(isPresented: $isEditing) {
-            HStack {
-                Slider(value: $value, in: range)
-                    .frame(width: 160)
-                    .accessibilityLabel(name)
-                Text(text)
-                    .monospacedDigit()
-                    .frame(width: 60, alignment: .trailing)
-            }
-            .padding(12)
+    }
+
+    /// In a menu, because a popover opens window transactions during a CA commit, which AppKit warns about.
+    private func showSlider() {
+        let slider = NSHostingView(rootView: BarSlider(name: name, value: $value, range: range, text: text))
+        slider.frame.size = slider.fittingSize
+        let item = NSMenuItem()
+        item.view = slider
+        let menu = NSMenu()
+        menu.addItem(item)
+        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    }
+}
+
+private struct BarSlider: View {
+    let name: String
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+    let text: (Double) -> String
+
+    var body: some View {
+        HStack {
+            Slider(value: $value, in: range)
+                .frame(width: 160)
+                .accessibilityLabel(name)
+            Text(text(value))
+                .monospacedDigit()
+                .frame(width: 60, alignment: .trailing)
         }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
     }
 }
 
