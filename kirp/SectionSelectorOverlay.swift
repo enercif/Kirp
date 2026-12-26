@@ -531,15 +531,18 @@ private struct SelectionControls: View {
     @State private var showsRatios = false
 
     private static let presets: [(String, CGFloat)] = [
-        ("16:9", 16 / 9), ("16:10", 16 / 10), ("4:3", 4 / 3), ("3:2", 3 / 2),
-        ("1:1", 1), ("9:16", 9 / 16), ("21:9", 21 / 9)
+        ("21:9", 21 / 9), ("16:9", 16 / 9), ("16:10", 16 / 10),
+        ("3:2", 3 / 2), ("4:3", 4 / 3), ("1:1", 1)
     ]
 
     static func isPreset(_ ratio: CGFloat) -> Bool {
         presets.contains { matches($0.1, ratio) }
     }
 
-    private static func matches(_ a: CGFloat, _ b: CGFloat) -> Bool { abs(a - b) < 0.001 }
+    /// A rotated preset still counts as that preset.
+    private static func matches(_ preset: CGFloat, _ ratio: CGFloat) -> Bool {
+        abs(preset - ratio) < 0.001 || abs(preset - 1 / ratio) < 0.001
+    }
 
     private static let gap: CGFloat = 14
     private static let barSize = CGSize(width: 84, height: 40)
