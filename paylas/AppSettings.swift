@@ -11,6 +11,13 @@ enum AppSettings {
     static let showsCursorKey = "paylas.showsCursor"
     static let showsCursorDefault = true
 
+    static let showsNotificationsKey = "paylas.showsNotifications"
+    static let showsNotificationsDefault = false
+
+    static var showsNotifications: Bool {
+        UserDefaults.standard.object(forKey: showsNotificationsKey) as? Bool ?? showsNotificationsDefault
+    }
+
     static let showsBorderKey = "paylas.showsBorder"
     static let showsBorderDefault = true
 

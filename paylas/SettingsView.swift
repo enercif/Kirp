@@ -40,10 +40,18 @@ private struct GeneralPane: View {
 
 private struct ShownAppsPane: View {
     @AppStorage(AppSettings.hiddenAppsKey) private var hiddenApps = ""
+    @AppStorage(AppSettings.showsNotificationsKey) private var showsNotifications = AppSettings.showsNotificationsDefault
     @State private var installedApps: [InstalledApp] = []
 
     var body: some View {
         Form {
+            Section {
+                Toggle("Mitteilungen", isOn: $showsNotifications)
+            } footer: {
+                Text("Ausgeschaltet sind Mitteilungen nur für dich sichtbar, nicht im Stream.")
+                    .foregroundStyle(.secondary)
+            }
+
             Section {
                 ForEach(installedApps) { app in
                     Toggle(isOn: isShown(app)) {

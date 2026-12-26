@@ -25,6 +25,15 @@ enum ScreenCaptureError: LocalizedError {
     }
 }
 
+/// A filter along with what went into it, because SCContentFilter doesn't tell its exceptions.
+struct CaptureContent {
+    let filter: SCContentFilter
+    let apps: Set<pid_t>
+    let widgets: Set<CGWindowID>
+
+    func shows(sameAs other: CaptureContent) -> Bool { apps == other.apps && widgets == other.widgets }
+}
+
 /// One manager per stream window: `start` moves a running stream to the new section, or replaces
 /// it on another display, so the display layer stays attached to a single synchronizer.
 final class ScreenCaptureManager: NSObject {
@@ -48,27 +57,41 @@ final class ScreenCaptureManager: NSObject {
         super.init()
     }
 
+    /// Draws both the notification banners and the desktop widgets.
+    private static let notificationCenterID = "com.apple.notificationcenterui"
+
     /// Builds a filter for the display matching the given NSScreen (by CGDirectDisplayID).
     /// Lists the apps to show, not the ones to hide: macOS only knows apps that have opened a
     /// window, so a hidden app opened later would otherwise show up. Paylas itself (stream
     /// window, border, overlay) is always hidden.
-    static func contentFilter(for screen: NSScreen, hidingAppIDs appIDs: Set<String>) async throws -> SCContentFilter {
+    static func content(
+        for screen: NSScreen, hidingAppIDs appIDs: Set<String>, showsNotifications: Bool
+    ) async throws -> CaptureContent {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
         guard let display = content.displays.first(where: { $0.displayID == screen.displayID }) else {
             throw ScreenCaptureError.displayNotFound
         }
+        let hiddenIDs = showsNotifications ? appIDs : appIDs.union([notificationCenterID])
         let shownApps = content.applications.filter {
-            !appIDs.contains($0.bundleIdentifier) && $0.processID != ProcessInfo.processInfo.processIdentifier
+            !hiddenIDs.contains($0.bundleIdentifier) && $0.processID != ProcessInfo.processInfo.processIdentifier
         }
-        return SCContentFilter(display: display, including: shownApps, exceptingWindows: [])
+        // Exceptions of a hidden app are shown. Widgets lie on the desktop, so below the normal level.
+        let widgets = showsNotifications ? [] : content.windows.filter {
+            $0.owningApplication?.bundleIdentifier == notificationCenterID && $0.windowLayer < 0
+        }
+        return CaptureContent(
+            filter: SCContentFilter(display: display, including: shownApps, exceptingWindows: widgets),
+            apps: Set(shownApps.map(\.processID)),
+            widgets: Set(widgets.map(\.windowID))
+        )
     }
 
     /// - Parameters:
-    ///   - updatedFilter: Asked every second, to let newly opened apps in and apply changed settings.
+    ///   - updatedContent: Asked every second, to let newly opened apps in and apply changed settings.
     ///   - cropRect: The capture region in points, in the display's own top-left-origin
     ///     coordinate space (not the global desktop space).
     func start(
-        displayID: CGDirectDisplayID?, filter: SCContentFilter, updatedFilter: @escaping () async throws -> SCContentFilter,
+        displayID: CGDirectDisplayID?, content: CaptureContent, updatedContent: @escaping () async throws -> CaptureContent,
         cropRect: CGRect, scale: CGFloat, showsCursor: Bool
     ) async throws {
         let configuration = SCStreamConfiguration()
@@ -92,7 +115,7 @@ final class ScreenCaptureManager: NSObject {
         }
         stop()
 
-        let stream = SCStream(filter: filter, configuration: configuration, delegate: self)
+        let stream = SCStream(filter: content.filter, configuration: configuration, delegate: self)
         try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: captureQueue)
         try await stream.startCapture()
 
@@ -104,24 +127,20 @@ final class ScreenCaptureManager: NSObject {
         self.stream = stream
         self.displayID = displayID
         filterUpdates = Task {
-            var shown = Self.shownProcesses(filter)
+            var shown = content
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 // On failure the old filter stays, which keeps unknown apps hidden; the next round retries.
-                guard let filter = try? await updatedFilter(), !Task.isCancelled,
-                      Self.shownProcesses(filter) != shown else { continue }
+                guard let content = try? await updatedContent(), !Task.isCancelled,
+                      !content.shows(sameAs: shown) else { continue }
                 do {
-                    try await stream.updateContentFilter(filter)
-                    shown = Self.shownProcesses(filter)
+                    try await stream.updateContentFilter(content.filter)
+                    shown = content
                 } catch {
                     logger.error("Filter could not be updated: \(error.localizedDescription, privacy: .public)")
                 }
             }
         }
-    }
-
-    private static func shownProcesses(_ filter: SCContentFilter) -> Set<pid_t> {
-        Set(filter.includedApplications.map(\.processID))
     }
 
     func stop() {
