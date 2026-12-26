@@ -258,8 +258,9 @@ struct PaylasTests {
         try drag([inSection(100, 100), inSection(200, 100)], in: window)
         #expect(view.strokes.count == 2 && copy.strokes.count == 2)
 
-        // Drawings outlive the toolbar, but not the section.
-        controller.isDrawing = false
+        // Drawings outlive the mode, but not the section.
+        controller.isZooming = true
+        controller.isZooming = false
         #expect(tools.tool == nil && copy.strokes.count == 2)
         _ = DrawingView(tools: tools, streamCopies: [copy])
         #expect(copy.strokes.isEmpty)
@@ -360,17 +361,18 @@ struct PaylasTests {
         #expect(zoom.lens == nil)
     }
 
-    @MainActor @Test func onlyTheToolbarOfTheLastModeIsOpen() {
+    @MainActor @Test func drawingAndZoomReplaceEachOther() {
         let controller = StreamController()
         controller.toggle(.drawing)
+        #expect(controller.isDrawing && controller.tools.tool == .pen)
         controller.toggle(.zoom)
-        #expect(controller.isDrawing && controller.isZooming && controller.toolbar == .zoom)
+        #expect(controller.isZooming && !controller.isDrawing && controller.tools.tool == nil)
+        controller.isDrawing = false
+        #expect(controller.isZooming)
+        controller.isDrawing = true
+        #expect(controller.isDrawing && !controller.isZooming)
         controller.toggle(.drawing)
-        #expect(controller.isDrawing && controller.toolbar == .drawing)
-        controller.toggle(.drawing)
-        #expect(!controller.isDrawing && controller.toolbar == .zoom)
-        controller.toggle(.zoom)
-        #expect(!controller.isZooming && controller.toolbar == nil)
+        #expect(controller.mode == nil)
     }
 
     @MainActor @Test func scrollingZoomsOnlyWithTheKeysInTheSection() throws {

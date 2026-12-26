@@ -40,36 +40,28 @@ final class StreamController {
         didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
-    enum Toolbar { case drawing, zoom }
-    /// Only one at a time: the one of the mode chosen last.
-    private(set) var toolbar: Toolbar?
-
-    /// Starts with the pen. The drawings stay when it is switched off again.
-    var isDrawing = false {
+    enum Mode { case drawing, zoom }
+    /// Only one at a time. Its toolbar is open meanwhile. The drawings stay when it changes.
+    private(set) var mode: Mode? {
         didSet {
-            guard isDrawing != oldValue else { return }
-            tools.tool = isDrawing ? .pen : nil
-            toolbar = isDrawing ? .drawing : (isZooming ? .zoom : nil)
+            guard mode != oldValue else { return }
+            // Starts with the pen.
+            tools.tool = mode == .drawing ? .pen : nil
         }
     }
 
-    var isZooming = false {
-        didSet {
-            guard isZooming != oldValue else { return }
-            toolbar = isZooming ? .zoom : (isDrawing ? .drawing : nil)
-        }
+    var isDrawing: Bool {
+        get { mode == .drawing }
+        set { if newValue != isDrawing { toggle(.drawing) } }
     }
 
-    /// Switches the mode, or only brings back its toolbar if the other one covers it.
-    func toggle(_ mode: Toolbar) {
-        let isOn = mode == .drawing ? isDrawing : isZooming
-        if isOn, toolbar != mode {
-            toolbar = mode
-        } else if mode == .drawing {
-            isDrawing.toggle()
-        } else {
-            isZooming.toggle()
-        }
+    var isZooming: Bool {
+        get { mode == .zoom }
+        set { if newValue != isZooming { toggle(.zoom) } }
+    }
+
+    func toggle(_ mode: Mode) {
+        self.mode = self.mode == mode ? nil : mode
     }
 
     init() {
@@ -128,8 +120,7 @@ final class StreamController {
         overlayWindow?.close()
         overlayWindow = nil
         isBlurred = false
-        isDrawing = false
-        isZooming = false
+        mode = nil
         // Cleared before closing, because closing re-enters here via windowWillClose.
         let windowController = self.windowController
         self.windowController = nil

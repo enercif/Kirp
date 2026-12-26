@@ -286,9 +286,9 @@ struct BarsView: View {
             ZStack(alignment: .topLeading) {
                 Color.clear
                 bar(.island) { IslandButtons(controller: controller, isVertical: $0) }
-                if let toolbar = controller.toolbar {
+                if let mode = controller.mode {
                     bar(.toolbar) { isVertical in
-                        switch toolbar {
+                        switch mode {
                         case .drawing:
                             DrawingToolbar(tools: controller.tools, isVertical: isVertical, onEditColor: onEditColor, onUndo: onUndo, onDeleteAll: onDeleteAll)
                         case .zoom:
@@ -298,6 +298,7 @@ struct BarsView: View {
                     .transition(.opacity)
                 }
             }
+            .animation(.smooth(duration: 0.2), value: controller.mode)
         }
         .coordinateSpace(.named(Self.space))
         .ignoresSafeArea()
@@ -307,7 +308,7 @@ struct BarsView: View {
     }
 
     private var toolbarLength: CGFloat? {
-        switch controller.toolbar {
+        switch controller.mode {
         case .drawing: DrawingToolbar.length
         case .zoom: ZoomToolbar.length(for: controller.zoom.settings)
         case nil: nil
