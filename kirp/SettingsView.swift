@@ -45,6 +45,8 @@ private struct GeneralPane: View {
                     .disabled(!showsBorder)
             }
         }
+        // The settings window floats at level 19, above the color panel's own level.
+        .onAppear { NSColorPanel.shared.level = .mainMenu }
     }
 }
 

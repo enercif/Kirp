@@ -27,8 +27,8 @@ final class PenColorPicker: NSObject {
         // Menu bar apps are not active by default, and the color panel hides while its app is inactive.
         NSApp.activate()
         well.activate(true)
-        // Above the overlay, which would otherwise take the clicks for strokes.
-        NSColorPanel.shared.level = NSWindow.Level(NSWindow.Level.floating.rawValue + 1)
+        // Above the overlay, which would otherwise take the clicks for strokes, and above the settings.
+        NSColorPanel.shared.level = .mainMenu
     }
 
     func close() {

@@ -20,6 +20,7 @@ struct KirpApp: App {
         Settings {
             SettingsView()
         }
+        .windowLevel(.floating)
     }
 }
 
