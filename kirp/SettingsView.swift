@@ -134,7 +134,9 @@ private nonisolated struct InstalledApp: Identifiable {
         // NSHomeDirectory() would be the sandbox container.
         let userHome = getpwuid(getuid()).map { String(cString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
         var apps: [String: InstalledApp] = [:]
-        for directory in ["/Applications", "/System/Applications", userHome + "/Applications"] {
+        // Safari lives in a cryptex, /Applications only has a hidden link to it.
+        let safari = "/System/Cryptexes/App/System/Applications"
+        for directory in ["/Applications", "/System/Applications", safari, userHome + "/Applications"] {
             let enumerator = FileManager.default.enumerator(
                 at: URL(filePath: directory),
                 includingPropertiesForKeys: nil,
@@ -146,7 +148,9 @@ private nonisolated struct InstalledApp: Identifiable {
                       id != Bundle.main.bundleIdentifier else { continue }
                 let icon = NSWorkspace.shared.icon(forFile: url.path)
                 icon.size = NSSize(width: 16, height: 16)
-                apps[id] = InstalledApp(id: id, name: FileManager.default.displayName(atPath: url.path), icon: icon)
+                // The Finder can be set to show all file extensions.
+                let name = FileManager.default.displayName(atPath: url.path).replacing(/\.app$/, with: "")
+                apps[id] = InstalledApp(id: id, name: name, icon: icon)
             }
         }
         return apps.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
