@@ -86,20 +86,23 @@ final class BarsModel {
 final class SectionOverlayWindow: NSPanel {
     let model: BarsModel
     let drawingView: DrawingView
+    private let zoomOutline = ZoomOutlineView()
+    private let streamView: StreamContentView
     private let controller: StreamController
     private let colorPicker: PenColorPicker
     private var mouseTimer: Timer?
     private var lastTool: DrawingTool?
 
     /// - Parameter rect: The captured section in the screen's local (bottom-left origin) coordinates.
-    init(rect: CGRect, screen: NSScreen, controller: StreamController, streamCopy: StrokesView) {
+    init(rect: CGRect, screen: NSScreen, controller: StreamController, streamView: StreamContentView) {
         self.controller = controller
+        self.streamView = streamView
         let height = screen.frame.height
         model = BarsModel(
             section: rect.flipped(inContainerHeight: height),
             area: screen.visibleFrame.offsetBy(dx: -screen.frame.minX, dy: -screen.frame.minY).flipped(inContainerHeight: height)
         )
-        drawingView = DrawingView(tools: controller.tools, streamCopy: streamCopy)
+        drawingView = DrawingView(tools: controller.tools, streamCopies: streamView.strokesViews)
         colorPicker = PenColorPicker(tools: controller.tools)
         super.init(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isOpaque = false
@@ -116,6 +119,8 @@ final class SectionOverlayWindow: NSPanel {
         drawingView.frame = rect
         drawingView.onDrawing = { [unowned self] in self.model.isStroking = $0 }
         content.addSubview(drawingView)
+        zoomOutline.frame = rect
+        content.addSubview(zoomOutline)
         let bars = BarsHostingView(rootView: BarsView(
             controller: controller, model: model,
             onEditColor: { [unowned self] in self.colorPicker.open() },
@@ -147,21 +152,58 @@ final class SectionOverlayWindow: NSPanel {
         super.close()
     }
 
+    /// Exactly these, because the global shortcuts contain them too.
+    private static var areZoomKeysHeld: Bool {
+        NSEvent.modifierFlags.intersection([.control, .option, .shift, .command]) == [.control, .option]
+    }
+
     private func followMouse() {
         guard isVisible else { return }
         if controller.tools.tool != lastTool { toolChanged() }
+        let mouse = CGPoint(x: NSEvent.mouseLocation.x - frame.minX, y: frame.maxY - NSEvent.mouseLocation.y)
+        updateZoom(mouse: mouse, isHeld: Self.areZoomKeysHeld)
         // A drag belongs to the window it started in.
-        guard NSEvent.pressedMouseButtons == 0 else { return }
-        update(mouse: CGPoint(x: NSEvent.mouseLocation.x - frame.minX, y: frame.maxY - NSEvent.mouseLocation.y))
+        if NSEvent.pressedMouseButtons == 0 { update(mouse: mouse, zoomKeysHeld: Self.areZoomKeysHeld) }
     }
 
     /// - Parameter mouse: Relative to the top left of the screen.
-    func update(mouse: CGPoint) {
+    func update(mouse: CGPoint, zoomKeysHeld: Bool = false) {
         let isNear = model.isNear(mouse)
         if model.isMouseNear != isNear { model.isMouseNear = isNear }
-        let isDrawing = controller.tools.tool != nil && model.section.contains(mouse)
-        let ignoresMouse = !isDrawing && !model.isBar(at: mouse)
+        let usesSection = controller.tools.tool != nil || (controller.isZooming && zoomKeysHeld)
+        let ignoresMouse = !(usesSection && model.section.contains(mouse)) && !model.isBar(at: mouse)
         if ignoresMouseEvents != ignoresMouse { ignoresMouseEvents = ignoresMouse }
+    }
+
+    func updateZoom(mouse: CGPoint, isHeld: Bool) {
+        let zoom = controller.zoom
+        zoom.step(isOn: controller.isZooming, mouse: model.section.contains(mouse) ? fraction(mouse) : nil, isHeld: isHeld)
+        streamView.show(visible: zoom.visible, lens: zoom.lens, sectionWidth: model.section.width)
+        zoomOutline.show(visible: zoom.visible, lens: zoom.lens)
+    }
+
+    /// Of the section, from its bottom left.
+    private func fraction(_ point: CGPoint) -> CGPoint {
+        CGPoint(x: (point.x - model.section.minX) / model.section.width, y: (model.section.maxY - point.y) / model.section.height)
+    }
+
+    /// While the zoom keys are held, neither the pen nor the app below gets clicks and scrolling.
+    override func sendEvent(_ event: NSEvent) {
+        let mouse = CGPoint(x: event.locationInWindow.x, y: frame.height - event.locationInWindow.y)
+        let isHeld = event.modifierFlags.intersection([.control, .option, .shift, .command]) == [.control, .option]
+        guard controller.isZooming, isHeld, model.section.contains(mouse), !model.isBar(at: mouse) else { return super.sendEvent(event) }
+        switch event.type {
+        case .scrollWheel:
+            // Stops with the fingers instead of rolling out.
+            guard event.momentumPhase.isEmpty else { return }
+            // Up zooms in, no matter which way content scrolls.
+            let up = event.isDirectionInvertedFromDevice ? -event.scrollingDeltaY : event.scrollingDeltaY
+            controller.zoom.scale(by: exp(up * (event.hasPreciseScrollingDeltas ? 0.005 : 0.1)), around: fraction(mouse))
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown:
+            break
+        default:
+            super.sendEvent(event)
+        }
     }
 
     private func toolChanged() {
@@ -173,6 +215,45 @@ final class SectionOverlayWindow: NSPanel {
         NSApp.activate()
         makeKeyAndOrderFront(nil)
         makeFirstResponder(drawingView)
+    }
+}
+
+/// Shows what the viewers see: a frame around the visible part, or the circle of the lens.
+private final class ZoomOutlineView: NSView {
+    private let outline = CAShapeLayer()
+
+    init() {
+        super.init(frame: .zero)
+        wantsLayer = true
+        outline.fillColor = nil
+        outline.lineWidth = 2
+        layer?.addSublayer(outline)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    func show(visible: CGRect, lens: StreamZoom.Lens?) {
+        let path: CGPath? = if let lens {
+            CGPath(ellipseIn: CGRect(x: 0, y: 0, width: lens.diameter, height: lens.diameter)
+                .centered(on: CGPoint(x: lens.center.x * bounds.width, y: lens.center.y * bounds.height)), transform: nil)
+        } else if visible.width < 1 {
+            CGPath(rect: CGRect(
+                x: visible.minX * bounds.width, y: visible.minY * bounds.height,
+                width: visible.width * bounds.width, height: visible.height * bounds.height
+            ).insetBy(dx: 1, dy: 1), transform: nil)
+        } else {
+            nil
+        }
+        guard path != outline.path else { return }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        outline.strokeColor = NSColor(AppSettings.currentBorderColor).cgColor
+        outline.path = path
+        CATransaction.commit()
     }
 }
 
@@ -205,9 +286,14 @@ struct BarsView: View {
             ZStack(alignment: .topLeading) {
                 Color.clear
                 bar(.island) { IslandButtons(controller: controller, isVertical: $0) }
-                if controller.isDrawing {
-                    bar(.toolbar) {
-                        DrawingToolbar(tools: controller.tools, isVertical: $0, onEditColor: onEditColor, onUndo: onUndo, onDeleteAll: onDeleteAll)
+                if let toolbar = controller.toolbar {
+                    bar(.toolbar) { isVertical in
+                        switch toolbar {
+                        case .drawing:
+                            DrawingToolbar(tools: controller.tools, isVertical: isVertical, onEditColor: onEditColor, onUndo: onUndo, onDeleteAll: onDeleteAll)
+                        case .zoom:
+                            ZoomToolbar(zoom: controller.zoom, isVertical: isVertical)
+                        }
                     }
                     .transition(.opacity)
                 }
@@ -215,8 +301,16 @@ struct BarsView: View {
         }
         .coordinateSpace(.named(Self.space))
         .ignoresSafeArea()
-        .onChange(of: controller.isDrawing, initial: true) {
-            withAnimation(Self.spring) { model.toolbarLength = controller.isDrawing ? DrawingToolbar.length : nil }
+        .onChange(of: toolbarLength, initial: true) {
+            withAnimation(Self.spring) { model.toolbarLength = toolbarLength }
+        }
+    }
+
+    private var toolbarLength: CGFloat? {
+        switch controller.toolbar {
+        case .drawing: DrawingToolbar.length
+        case .zoom: ZoomToolbar.length(for: controller.zoom.settings)
+        case nil: nil
         }
     }
 
@@ -244,7 +338,7 @@ struct BarsView: View {
 
 /// The actions for the stream.
 struct IslandButtons: View {
-    static let length = BarMetrics.length(buttons: 3)
+    static let length = BarMetrics.length(buttons: 4)
 
     let controller: StreamController
     let isVertical: Bool
@@ -259,6 +353,10 @@ struct IslandButtons: View {
         BarButton(
             "pencil.tip.crop.circle", label: controller.isDrawing ? "Zeichnen beenden" : "Zeichnen",
             isVertical: isVertical, active: controller.isDrawing
-        ) { controller.isDrawing.toggle() }
+        ) { controller.toggle(.drawing) }
+        BarButton(
+            "plus.magnifyingglass", label: controller.isZooming ? "Lupe ausschalten" : "Lupe",
+            isVertical: isVertical, active: controller.isZooming
+        ) { controller.toggle(.zoom) }
     }
 }

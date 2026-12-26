@@ -51,6 +51,13 @@ enum AppSettings {
         set { encode(newValue, penSettingsKey) }
     }
 
+    private static let zoomSettingsKey = "paylas.zoomSettings"
+
+    static var zoomSettings: ZoomSettings {
+        get { decoded(zoomSettingsKey) ?? ZoomSettings() }
+        set { encode(newValue, zoomSettingsKey) }
+    }
+
     private static let islandPlacementKey = "paylas.islandPlacement"
     private static let toolbarPlacementKey = "paylas.toolbarPlacement"
 
@@ -95,5 +102,6 @@ extension KeyboardShortcuts.Name {
     static let sectionSelector = Self("sectionSelector", initial: .init(.two, modifiers: [.control, .option, .shift]))
     static let lastSection = Self("lastSection", initial: .init(.three, modifiers: [.control, .option, .shift]))
     static let toggleDrawing = Self("toggleDrawing", initial: .init(.four, modifiers: [.control, .option, .shift]))
+    static let toggleZoom = Self("toggleZoom", initial: .init(.five, modifiers: [.control, .option, .shift]))
     static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option, .shift]))
 }

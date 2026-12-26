@@ -50,7 +50,6 @@ struct DrawingToolbar: View {
     let onEditColor: () -> Void
     let onUndo: () -> Void
     let onDeleteAll: () -> Void
-    @State private var editedWidth: Int?
 
     var body: some View {
         tool("pencil.tip", label: "Stift", .pen)
@@ -102,30 +101,11 @@ struct DrawingToolbar: View {
 
     private func width(_ index: Int) -> some View {
         let millimeters = tools.pen.widths[index]
-        return BarOption(
-            isVertical: isVertical,
-            label: "Dicke \(Self.formatted(millimeters))",
-            help: "\(Self.formatted(millimeters)), Rechtsklick zum Ändern",
-            selected: tools.pen.widthIndex == index,
-            select: { tools.pen.widthIndex = index },
-            edit: {
-                tools.pen.widthIndex = index
-                editedWidth = index
-            }
-        ) {
-            Circle().fill(.white).frame(width: 3 + 1.5 * millimeters, height: 3 + 1.5 * millimeters)
-        }
-        .popover(isPresented: Binding { editedWidth == index } set: { if !$0 { editedWidth = nil } }) {
-            HStack {
-                Slider(value: $tools.pen.widths[index], in: PenSettings.widthRange)
-                    .frame(width: 160)
-                    .accessibilityLabel("Dicke")
-                Text(Self.formatted(tools.pen.widths[index]))
-                    .monospacedDigit()
-                    .frame(width: 60, alignment: .trailing)
-            }
-            .padding(12)
-        }
+        return BarSizeOption(
+            name: "Dicke", value: $tools.pen.widths[index], range: PenSettings.widthRange,
+            text: Self.formatted(millimeters), diameter: 3 + 1.5 * millimeters, isVertical: isVertical,
+            selected: tools.pen.widthIndex == index
+        ) { tools.pen.widthIndex = index }
     }
 
     private static func formatted(_ millimeters: Double) -> String {

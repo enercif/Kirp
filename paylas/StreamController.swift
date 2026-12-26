@@ -24,6 +24,7 @@ final class StreamController {
     private var borderWindow: StreamBorderWindow?
     private var overlayWindow: SectionOverlayWindow?
     let tools = DrawingTools()
+    let zoom = StreamZoom()
     private var streamDisplayID: CGDirectDisplayID?
     private var lastSections = AppSettings.lastSections {
         didSet { AppSettings.lastSections = lastSections }
@@ -39,10 +40,35 @@ final class StreamController {
         didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
-    /// Opens the toolbar and starts with the pen. The drawings stay when it is closed again.
+    enum Toolbar { case drawing, zoom }
+    /// Only one at a time: the one of the mode chosen last.
+    private(set) var toolbar: Toolbar?
+
+    /// Starts with the pen. The drawings stay when it is switched off again.
     var isDrawing = false {
         didSet {
-            if isDrawing != oldValue { tools.tool = isDrawing ? .pen : nil }
+            guard isDrawing != oldValue else { return }
+            tools.tool = isDrawing ? .pen : nil
+            toolbar = isDrawing ? .drawing : (isZooming ? .zoom : nil)
+        }
+    }
+
+    var isZooming = false {
+        didSet {
+            guard isZooming != oldValue else { return }
+            toolbar = isZooming ? .zoom : (isDrawing ? .drawing : nil)
+        }
+    }
+
+    /// Switches the mode, or only brings back its toolbar if the other one covers it.
+    func toggle(_ mode: Toolbar) {
+        let isOn = mode == .drawing ? isDrawing : isZooming
+        if isOn, toolbar != mode {
+            toolbar = mode
+        } else if mode == .drawing {
+            isDrawing.toggle()
+        } else {
+            isZooming.toggle()
         }
     }
 
@@ -54,7 +80,10 @@ final class StreamController {
             self.editLastSection()
         }
         KeyboardShortcuts.onKeyUp(for: .toggleDrawing) {
-            if self.isStreaming { self.isDrawing.toggle() }
+            if self.isStreaming { self.toggle(.drawing) }
+        }
+        KeyboardShortcuts.onKeyUp(for: .toggleZoom) {
+            if self.isStreaming { self.toggle(.zoom) }
         }
         KeyboardShortcuts.onKeyUp(for: .toggleBlur) {
             if self.isStreaming { self.isBlurred.toggle() }
@@ -100,6 +129,7 @@ final class StreamController {
         overlayWindow = nil
         isBlurred = false
         isDrawing = false
+        isZooming = false
         // Cleared before closing, because closing re-enters here via windowWillClose.
         let windowController = self.windowController
         self.windowController = nil
@@ -123,7 +153,7 @@ final class StreamController {
                 self.windowController = windowController
                 self.streamDisplayID = screen.displayID
 
-                let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
+                let captureManager = self.captureManager ?? makeCaptureManager(displayLayers: windowController.streamView.displayLayers)
                 self.captureManager = captureManager
                 try await captureManager.start(
                     displayID: screen.displayID,
@@ -144,10 +174,12 @@ final class StreamController {
                 borderWindow.orderFrontRegardless()
                 self.borderWindow = borderWindow
 
-                // A new one starts without drawings: the old ones belong to the old section.
+                // A new one starts without drawings and zoom: the old ones belong to the old section.
                 self.overlayWindow?.close()
+                self.isZooming = false
+                self.zoom.reset()
                 let overlayWindow = SectionOverlayWindow(
-                    rect: rect, screen: screen, controller: self, streamCopy: windowController.streamView.strokesView
+                    rect: rect, screen: screen, controller: self, streamView: windowController.streamView
                 )
                 overlayWindow.orderFrontRegardless()
                 self.overlayWindow = overlayWindow
@@ -166,8 +198,8 @@ final class StreamController {
         return windowController
     }
 
-    private func makeCaptureManager(displayLayer: AVSampleBufferDisplayLayer) -> ScreenCaptureManager {
-        let captureManager = ScreenCaptureManager(displayLayer: displayLayer)
+    private func makeCaptureManager(displayLayers: [AVSampleBufferDisplayLayer]) -> ScreenCaptureManager {
+        let captureManager = ScreenCaptureManager(displayLayers: displayLayers)
         captureManager.onUnexpectedStop = { error in
             self.stopStream()
             // Ended via the system's "Stop sharing" control: nothing failed.

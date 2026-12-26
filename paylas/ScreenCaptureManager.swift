@@ -3,7 +3,7 @@
 //  paylas
 //
 //  Captures a cropped region of a single display via ScreenCaptureKit and
-//  feeds the resulting sample buffers straight into the AVSampleBufferDisplayLayer
+//  feeds the resulting sample buffers straight into the AVSampleBufferDisplayLayers
 //  owned by a StreamWindow, so the mirrored section updates live.
 //
 
@@ -35,25 +35,25 @@ struct CaptureContent {
 }
 
 /// One manager per stream window: `start` moves a running stream to the new section, or replaces
-/// it on another display, so the display layer stays attached to a single synchronizer.
+/// it on another display, so the display layers stay attached to a single synchronizer.
 final class ScreenCaptureManager: NSObject {
     private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "paylas").capture")
     private let synchronizer: AVSampleBufferRenderSynchronizer
     /// Only used on captureQueue after init.
-    private nonisolated(unsafe) let receiver: AVSampleBufferVideoRenderer.Receiver
+    private nonisolated(unsafe) let receivers: [AVSampleBufferVideoRenderer.Receiver]
     private var stream: SCStream?
     private var displayID: CGDirectDisplayID?
     private var filterUpdates: Task<Void, Never>?
     /// Called on the main actor when the stream dies on its own (permission revoked, display gone).
     var onUnexpectedStop: ((Error) -> Void)?
 
-    init(displayLayer: AVSampleBufferDisplayLayer) {
+    init(displayLayers: [AVSampleBufferDisplayLayer]) {
         let synchronizer = AVSampleBufferRenderSynchronizer()
         // Frames carry host clock timestamps, so let the timebase follow the host clock right away.
         synchronizer.delaysRateChangeUntilHasSufficientMediaData = false
         synchronizer.setRate(1, time: CMClock.hostTimeClock.time)
         self.synchronizer = synchronizer
-        receiver = synchronizer.sampleBufferReceiver(adding: displayLayer.sampleBufferRenderer)
+        receivers = displayLayers.map { synchronizer.sampleBufferReceiver(adding: $0.sampleBufferRenderer) }
         super.init()
     }
 
@@ -158,8 +158,10 @@ nonisolated extension ScreenCaptureManager: SCStreamOutput {
 
         // ScreenCaptureKit hands the buffer over and never touches it again.
         nonisolated(unsafe) let sampleBuffer = sampleBuffer
-        if case .cancelledDueToFlushRequiredToResume = receiver.enqueueImmediately(CMReadySampleBuffer(unsafeBuffer: sampleBuffer)) {
-            receiver.flush()
+        for receiver in receivers {
+            if case .cancelledDueToFlushRequiredToResume = receiver.enqueueImmediately(CMReadySampleBuffer(unsafeBuffer: sampleBuffer)) {
+                receiver.flush()
+            }
         }
     }
 }

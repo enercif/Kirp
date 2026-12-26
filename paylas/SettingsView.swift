@@ -91,12 +91,18 @@ private struct ShortcutsPane: View {
                 LabeledContent("Letzten Bereich verwenden / anpassen") {
                     KeyboardShortcuts.Recorder(for: .lastSection)
                 }
-                LabeledContent("Auf dem Stream zeichnen") {
+                LabeledContent("Zeichnen") {
                     KeyboardShortcuts.Recorder(for: .toggleDrawing)
+                }
+                LabeledContent("Lupe") {
+                    KeyboardShortcuts.Recorder(for: .toggleZoom)
                 }
                 LabeledContent("Stream unscharf schalten") {
                     KeyboardShortcuts.Recorder(for: .toggleBlur)
                 }
+            } footer: {
+                Text("Bei aktiver Lupe ⌃⌥ halten: Scrollen ändert die Vergrößerung, Bewegen der Maus verschiebt den Ausschnitt.")
+                    .foregroundStyle(.secondary)
             }
         }
     }

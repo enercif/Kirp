@@ -40,6 +40,8 @@ private struct MenuContent: View {
         if streamController.isStreaming {
             Toggle("Zeichnen", isOn: $streamController.isDrawing)
 
+            Toggle("Lupe", isOn: $streamController.isZooming)
+
             Toggle("Stream unscharf", isOn: $streamController.isBlurred)
 
             Button("Stream beenden") {

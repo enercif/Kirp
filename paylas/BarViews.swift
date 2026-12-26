@@ -14,13 +14,14 @@ enum BarMetrics {
     static let button: CGFloat = 34
     static let option: CGFloat = 26
     static let separator: CGFloat = 9
+    static let label: CGFloat = 40
     static let spacing: CGFloat = 2
     static let padding: CGFloat = 6
     static let itemThickness: CGFloat = 30
 
-    static func length(buttons: Int, options: Int = 0, separators: Int = 0) -> CGFloat {
-        let items = CGFloat(buttons) * button + CGFloat(options) * option + CGFloat(separators) * separator
-        return grip + items + CGFloat(buttons + options + separators) * spacing + 2 * padding
+    static func length(buttons: Int, options: Int = 0, separators: Int = 0, labels: Int = 0) -> CGFloat {
+        let items = CGFloat(buttons) * button + CGFloat(options) * option + CGFloat(separators) * separator + CGFloat(labels) * label
+        return grip + items + CGFloat(buttons + options + separators + labels) * spacing + 2 * padding
     }
 }
 
@@ -123,6 +124,72 @@ struct BarOption<Content: View>: View {
         .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityAction(named: "Ändern", edit)
+    }
+}
+
+/// A dot for one of several sizes, which a right click lets the user change with a slider.
+struct BarSizeOption: View {
+    let name: String
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+    let text: String
+    let diameter: CGFloat
+    let isVertical: Bool
+    let selected: Bool
+    let select: () -> Void
+    @State private var isEditing = false
+
+    var body: some View {
+        BarOption(
+            isVertical: isVertical,
+            label: "\(name) \(text)",
+            help: "\(text), Rechtsklick zum Ändern",
+            selected: selected,
+            select: select,
+            edit: {
+                select()
+                isEditing = true
+            }
+        ) {
+            Circle().fill(.white).frame(width: diameter, height: diameter)
+        }
+        .popover(isPresented: $isEditing) {
+            HStack {
+                Slider(value: $value, in: range)
+                    .frame(width: 160)
+                    .accessibilityLabel(name)
+                Text(text)
+                    .monospacedDigit()
+                    .frame(width: 60, alignment: .trailing)
+            }
+            .padding(12)
+        }
+    }
+}
+
+/// A button that shows a changing value.
+struct BarLabel: View {
+    let text: String, help: String, isVertical: Bool, action: () -> Void
+
+    init(_ text: String, help: String, isVertical: Bool, action: @escaping () -> Void) {
+        self.text = text
+        self.help = help
+        self.isVertical = isVertical
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Text(text)
+                .font(.system(size: 12, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(.white)
+                .fixedSize()
+                .barItem(length: BarMetrics.label, isVertical: isVertical)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .help(help)
     }
 }
 

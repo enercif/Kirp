@@ -11,8 +11,7 @@ import AVFoundation
 import CoreImage.CIFilterBuiltins
 
 final class StreamWindowController: NSWindowController, NSWindowDelegate {
-    let displayLayer = AVSampleBufferDisplayLayer()
-    let streamView: StreamContentView
+    let streamView = StreamContentView()
     var onWindowClosed: (() -> Void)?
     /// The last size set by `fit` and the scale it stands for, to notice when the user has resized the window since.
     private var fitted: (size: CGSize, scale: CGFloat)?
@@ -35,7 +34,6 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
 
-        streamView = StreamContentView(displayLayer: displayLayer)
         super.init(window: window)
 
         window.contentView = streamView
@@ -80,28 +78,83 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
 
 /// Nothing but what the viewers should see.
 final class StreamContentView: NSView {
-    private let videoView = NSView()
-    let strokesView = StrokesView()
+    private let content = StreamPictureView()
+    /// The picture once more, because a layer can only be in one place.
+    private let lensContent = StreamPictureView()
+    private let lensView = NSView()
+
+    var displayLayers: [AVSampleBufferDisplayLayer] { [content.displayLayer, lensContent.displayLayer] }
+    var strokesViews: [StrokesView] { [content.strokesView, lensContent.strokesView] }
 
     var isBlurred = false {
         didSet {
             let blur = CIFilter.gaussianBlur()
             blur.radius = 40
-            for view in [videoView, strokesView] { view.layer?.filters = isBlurred ? [blur] : nil }
+            for view in [content, lensView] { view.layer?.filters = isBlurred ? [blur] : nil }
         }
     }
 
-    init(displayLayer: AVSampleBufferDisplayLayer) {
+    init() {
         super.init(frame: .zero)
         wantsLayer = true
         layer?.backgroundColor = NSColor.black.cgColor
+        layer?.masksToBounds = true
+
+        content.autoresizingMask = [.width, .height]
+        addSubview(content)
+
+        lensView.wantsLayer = true
+        lensView.layerUsesCoreImageFilters = true
+        lensView.layer?.masksToBounds = true
+        lensView.layer?.borderColor = NSColor.white.cgColor
+        lensView.layer?.borderWidth = 2
+        lensView.isHidden = true
+        lensView.addSubview(lensContent)
+        addSubview(lensView)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    /// - Parameters:
+    ///   - visible: The part of the picture that fills the view, as fractions of it.
+    ///   - sectionWidth: In points on the screen, like the diameter of the lens.
+    func show(visible: CGRect, lens: StreamZoom.Lens?, sectionWidth: CGFloat) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+
+        let size = bounds.size, scale = 1 / visible.width
+        content.magnify(by: scale, offset: CGPoint(x: -visible.minX * size.width * scale, y: -visible.minY * size.height * scale))
+
+        lensView.isHidden = lens == nil
+        guard let lens else { return }
+        let diameter = lens.diameter / sectionWidth * size.width
+        let center = CGPoint(x: lens.center.x * size.width, y: lens.center.y * size.height)
+        lensView.frame = NSRect(x: 0, y: 0, width: diameter, height: diameter).centered(on: center)
+        lensView.layer?.cornerRadius = diameter / 2
+        if lensContent.frame.size != size { lensContent.frame = CGRect(origin: .zero, size: size) }
+        lensContent.magnify(by: lens.level, offset: CGPoint(x: diameter / 2 - center.x * lens.level, y: diameter / 2 - center.y * lens.level))
+    }
+}
+
+/// The mirrored section with the drawings.
+private final class StreamPictureView: NSView {
+    let displayLayer = AVSampleBufferDisplayLayer()
+    let strokesView = StrokesView()
+
+    init() {
+        super.init(frame: .zero)
+        wantsLayer = true
+        layerUsesCoreImageFilters = true
         displayLayer.videoGravity = .resizeAspect
         displayLayer.backgroundColor = NSColor.black.cgColor
 
         // Layer-hosting view (layer set before wantsLayer).
+        let videoView = NSView()
         videoView.layer = displayLayer
         videoView.wantsLayer = true
-        videoView.layerUsesCoreImageFilters = true
         for view in [videoView, strokesView] {
             view.autoresizingMask = [.width, .height]
             addSubview(view)
@@ -110,5 +163,16 @@ final class StreamContentView: NSView {
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    /// Transforms only the layers, which is cheap enough for every frame.
+    func magnify(by scale: CGFloat, offset: CGPoint) {
+        guard let layer else { return }
+        // Layers are transformed around their anchor point instead of their origin.
+        let anchor = CGPoint(x: layer.anchorPoint.x * bounds.width, y: layer.anchorPoint.y * bounds.height)
+        let transform = CGAffineTransform(
+            a: scale, b: 0, c: 0, d: scale, tx: offset.x + anchor.x * (scale - 1), ty: offset.y + anchor.y * (scale - 1)
+        )
+        layer.sublayerTransform = CATransform3DMakeAffineTransform(transform)
     }
 }

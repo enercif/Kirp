@@ -204,10 +204,12 @@ struct PaylasTests {
 
     @MainActor @Test func drawsErasesAndUndoes() throws {
         let screen = try #require(NSScreen.main)
-        let controller = StreamController(), tools = controller.tools, copy = StrokesView()
-        copy.frame = CGRect(x: 0, y: 0, width: 200, height: 100)
+        let controller = StreamController(), tools = controller.tools
+        let streamView = StreamContentView(), copy = streamView.strokesViews[0]
+        streamView.setFrameSize(CGSize(width: 200, height: 100))
+        streamView.layoutSubtreeIfNeeded()
         let window = SectionOverlayWindow(
-            rect: CGRect(x: 100, y: 100, width: 400, height: 200), screen: screen, controller: controller, streamCopy: copy
+            rect: CGRect(x: 100, y: 100, width: 400, height: 200), screen: screen, controller: controller, streamView: streamView
         )
         window.orderFrontRegardless()
         defer { window.close() }
@@ -259,7 +261,7 @@ struct PaylasTests {
         // Drawings outlive the toolbar, but not the section.
         controller.isDrawing = false
         #expect(tools.tool == nil && copy.strokes.count == 2)
-        _ = DrawingView(tools: tools, streamCopy: copy)
+        _ = DrawingView(tools: tools, streamCopies: [copy])
         #expect(copy.strokes.isEmpty)
     }
 
@@ -298,5 +300,107 @@ struct PaylasTests {
         // Both fit in the upper row of a wide section, but not of a narrow one.
         let narrow = CGRect(x: 100, y: 100, width: 520, height: 300)
         #expect(avoiding(BarPlacement(corner: .topRight), topLeft, in: narrow) == BarPlacement(corner: .bottomRight))
+    }
+
+    /// Runs until the smoothing has settled.
+    @MainActor private func settle(_ zoom: StreamZoom, mouse: CGPoint?, isHeld: Bool = false, isOn: Bool = true) {
+        for _ in 0..<120 { zoom.step(isOn: isOn, mouse: mouse, isHeld: isHeld) }
+    }
+
+    @MainActor @Test func zoomFollowsTheMouseOnlyNearTheEdge() {
+        let zoom = StreamZoom(), saved = zoom.settings
+        defer { zoom.settings = saved }
+        zoom.settings = ZoomSettings()
+        settle(zoom, mouse: CGPoint(x: 0.5, y: 0.5))
+        let start = CGRect(x: 0.25, y: 0.25, width: 0.5, height: 0.5)
+        #expect(zoom.visible == start)
+        settle(zoom, mouse: CGPoint(x: 0.6, y: 0.5))
+        #expect(zoom.visible == start)
+        // The outer fifth is 0.1 wide.
+        settle(zoom, mouse: CGPoint(x: 0.7, y: 0.5))
+        #expect(abs(zoom.visible.maxX - 0.8) < 0.001 && zoom.visible.minY == 0.25)
+        settle(zoom, mouse: CGPoint(x: 1, y: 1))
+        #expect(zoom.visible == CGRect(x: 0.5, y: 0.5, width: 0.5, height: 0.5))
+        settle(zoom, mouse: nil)
+        #expect(zoom.visible.minX == 0.5)
+        settle(zoom, mouse: nil, isOn: false)
+        #expect(zoom.visible == CGRect(x: 0, y: 0, width: 1, height: 1))
+    }
+
+    @MainActor @Test func zoomMovesByHandOnlyWhileTheKeysAreHeld() {
+        let zoom = StreamZoom(), saved = zoom.settings
+        defer { zoom.settings = saved }
+        zoom.settings = ZoomSettings(followsMouse: false)
+        settle(zoom, mouse: CGPoint(x: 0.5, y: 0.5))
+        settle(zoom, mouse: CGPoint(x: 0.9, y: 0.5))
+        #expect(zoom.visible.minX == 0.25)
+        settle(zoom, mouse: CGPoint(x: 0.8, y: 0.5), isHeld: true)
+        #expect(abs(zoom.visible.minX - 0.15) < 0.001)
+    }
+
+    @MainActor @Test func zoomKeepsWhatIsBelowTheMouseAndItsLimits() {
+        let zoom = StreamZoom(), mouse = CGPoint(x: 0.4, y: 0.6), saved = zoom.settings
+        defer { zoom.settings = saved }
+        zoom.settings = ZoomSettings(followsMouse: false)
+        settle(zoom, mouse: CGPoint(x: 0.5, y: 0.5))
+        func place() -> CGPoint { CGPoint(x: (mouse.x - zoom.visible.minX) / zoom.visible.width, y: (mouse.y - zoom.visible.minY) / zoom.visible.height) }
+        let before = place()
+        zoom.scale(by: 1.5, around: mouse)
+        settle(zoom, mouse: mouse)
+        #expect(abs(place().x - before.x) < 0.01 && abs(place().y - before.y) < 0.01)
+        zoom.scale(by: 100, around: mouse)
+        #expect(zoom.level == 5)
+        zoom.scale(by: 0.001, around: mouse)
+        settle(zoom, mouse: mouse)
+        #expect(zoom.level == 1 && zoom.visible == CGRect(x: 0, y: 0, width: 1, height: 1))
+        zoom.settings.mode = .lens
+        zoom.step(isOn: true, mouse: mouse, isHeld: false)
+        #expect(zoom.lens?.center == mouse)
+        zoom.step(isOn: true, mouse: nil, isHeld: false)
+        #expect(zoom.lens == nil)
+    }
+
+    @MainActor @Test func onlyTheToolbarOfTheLastModeIsOpen() {
+        let controller = StreamController()
+        controller.toggle(.drawing)
+        controller.toggle(.zoom)
+        #expect(controller.isDrawing && controller.isZooming && controller.toolbar == .zoom)
+        controller.toggle(.drawing)
+        #expect(controller.isDrawing && controller.toolbar == .drawing)
+        controller.toggle(.drawing)
+        #expect(!controller.isDrawing && controller.toolbar == .zoom)
+        controller.toggle(.zoom)
+        #expect(!controller.isZooming && controller.toolbar == nil)
+    }
+
+    @MainActor @Test func scrollingZoomsOnlyWithTheKeysInTheSection() throws {
+        let screen = try #require(NSScreen.screens.first)
+        let controller = StreamController(), zoom = controller.zoom
+        let window = SectionOverlayWindow(
+            rect: CGRect(x: 100, y: 100, width: 800, height: 400), screen: screen, controller: controller, streamView: StreamContentView()
+        )
+        defer { window.close() }
+        controller.isZooming = true
+        // Coordinates of CGEvent start at the top left.
+        let center = CGPoint(x: 500, y: screen.frame.height - 300)
+        func scroll(_ lines: Int32, _ flags: CGEventFlags, at point: CGPoint) throws {
+            let event = try #require(CGEvent(scrollWheelEvent2Source: nil, units: .line, wheelCount: 1, wheel1: lines, wheel2: 0, wheel3: 0))
+            event.flags = flags
+            event.location = point
+            window.sendEvent(try #require(NSEvent(cgEvent: event)))
+        }
+        let keys: CGEventFlags = [.maskControl, .maskAlternate], start = zoom.level
+        try scroll(3, [], at: center)
+        try scroll(3, keys.union(.maskShift), at: center)
+        try scroll(3, keys, at: .zero)
+        #expect(zoom.level == start)
+        try scroll(3, keys, at: center)
+        #expect(zoom.level != start)
+
+        // The app below only loses the mouse while the keys are held.
+        window.update(mouse: center, zoomKeysHeld: true)
+        #expect(!window.ignoresMouseEvents)
+        window.update(mouse: center, zoomKeysHeld: false)
+        #expect(window.ignoresMouseEvents)
     }
 }

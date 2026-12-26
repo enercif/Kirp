@@ -162,7 +162,7 @@ final class DrawingView: NSView {
     /// Called with true when the mouse goes down to draw and with false when it is released.
     var onDrawing: ((Bool) -> Void)?
 
-    /// Its own and the one in the stream window.
+    /// Its own and those in the stream window.
     private let copies: [StrokesView]
     private(set) var strokes: [Stroke] = [] { didSet { updateCopies() } }
     private var laser: Stroke? { didSet { updateCopies() } }
@@ -174,14 +174,14 @@ final class DrawingView: NSView {
     private var dragPoint = CGPoint.zero
     private var hasErased = false
 
-    init(tools: DrawingTools, streamCopy: StrokesView) {
+    init(tools: DrawingTools, streamCopies: [StrokesView]) {
         self.tools = tools
         let own = StrokesView()
-        copies = [own, streamCopy]
+        copies = [own] + streamCopies
         super.init(frame: .zero)
         own.autoresizingMask = [.width, .height]
         addSubview(own)
-        streamCopy.strokes = []
+        for copy in streamCopies { copy.strokes = [] }
     }
 
     required init?(coder: NSCoder) {
