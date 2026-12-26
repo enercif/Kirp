@@ -43,9 +43,10 @@ final class PenColorPicker: NSObject {
 }
 
 struct DrawingToolbar: View {
-    static let length = BarMetrics.length(buttons: 5, options: 9, separators: 3)
+    static let length = BarMetrics.length(buttons: 5, options: 9, separators: 3, labels: 1)
 
     @Bindable var tools: DrawingTools
+    @Binding var isEditingSize: Bool
     let isVertical: Bool
     let onEditColor: () -> Void
     let onUndo: () -> Void
@@ -61,7 +62,10 @@ struct DrawingToolbar: View {
         BarSeparator(isVertical: isVertical)
         ForEach(tools.pen.colors.indices, id: \.self, content: color)
         BarSeparator(isVertical: isVertical)
-        ForEach(tools.pen.widths.indices, id: \.self, content: width)
+        BarSizes(
+            name: "Dicke", sizes: $tools.pen.widths, selection: $tools.pen.widthIndex, isEditing: $isEditingSize,
+            range: PenSettings.widthRange, text: Self.formatted, diameter: { 3 + 1.5 * $0 }, isVertical: isVertical
+        )
         BarSeparator(isVertical: isVertical)
         BarButton("arrow.uturn.backward", label: "Rückgängig", isVertical: isVertical, action: onUndo)
         BarButton("trash", label: "Alles löschen", isVertical: isVertical, action: onDeleteAll)
@@ -97,15 +101,6 @@ struct DrawingToolbar: View {
                     }
                 }
         }
-    }
-
-    private func width(_ index: Int) -> some View {
-        let millimeters = tools.pen.widths[index]
-        return BarSizeOption(
-            name: "Dicke", value: $tools.pen.widths[index], range: PenSettings.widthRange,
-            text: Self.formatted, diameter: 3 + 1.5 * millimeters, isVertical: isVertical,
-            selected: tools.pen.widthIndex == index
-        ) { tools.pen.widthIndex = index }
     }
 
     private static func formatted(_ millimeters: Double) -> String {

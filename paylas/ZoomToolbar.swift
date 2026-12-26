@@ -11,10 +11,11 @@ struct ZoomToolbar: View {
     static func length(for settings: ZoomSettings) -> CGFloat {
         settings.mode == .screen
             ? BarMetrics.length(buttons: 3, separators: 2, labels: 1)
-            : BarMetrics.length(buttons: 2, options: 3, separators: 2, labels: 1)
+            : BarMetrics.length(buttons: 2, options: 3, separators: 2, labels: 2)
     }
 
     @Bindable var zoom: StreamZoom
+    @Binding var isEditingSize: Bool
     let isVertical: Bool
 
     var body: some View {
@@ -28,14 +29,10 @@ struct ZoomToolbar: View {
                 isVertical: isVertical, active: zoom.settings.followsMouse
             ) { zoom.settings.followsMouse.toggle() }
         } else {
-            ForEach(zoom.settings.lensSizes.indices, id: \.self) { index in
-                let size = zoom.settings.lensSizes[index]
-                BarSizeOption(
-                    name: "Lupengröße", value: $zoom.settings.lensSizes[index], range: ZoomSettings.lensRange,
-                    text: { "\(Int($0)) pt" }, diameter: 4 + size / 40, isVertical: isVertical,
-                    selected: zoom.settings.lensIndex == index
-                ) { zoom.settings.lensIndex = index }
-            }
+            BarSizes(
+                name: "Lupengröße", sizes: $zoom.settings.lensSizes, selection: $zoom.settings.lensIndex, isEditing: $isEditingSize,
+                range: ZoomSettings.lensRange, text: { "\(Int($0)) pt" }, diameter: { 4 + $0 / 40 }, isVertical: isVertical
+            )
         }
         BarSeparator(isVertical: isVertical)
         BarLabel(

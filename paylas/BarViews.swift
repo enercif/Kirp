@@ -128,62 +128,105 @@ struct BarOption<Content: View>: View {
     }
 }
 
-/// A dot for one of several sizes, which a right click lets the user change with a slider.
-struct BarSizeOption: View {
+/// Dots for several sizes. The selected one is changed with a slider that takes their place,
+/// so the bar keeps its length and nothing has to be closed.
+struct BarSizes: View {
     let name: String
-    @Binding var value: Double
+    @Binding var sizes: [Double]
+    @Binding var selection: Int
+    @Binding var isEditing: Bool
     let range: ClosedRange<Double>
+    /// Number and unit, separated by a space.
     let text: (Double) -> String
-    let diameter: CGFloat
+    let diameter: (Double) -> CGFloat
     let isVertical: Bool
-    let selected: Bool
-    let select: () -> Void
 
     var body: some View {
-        BarOption(
-            isVertical: isVertical,
-            label: "\(name) \(text(value))",
-            help: "\(text(value)), Rechtsklick zum Ändern",
-            selected: selected,
-            select: select,
-            edit: {
-                select()
-                showSlider()
+        if isEditing {
+            BarSlider(
+                name: name, value: $sizes[selection], range: range, text: text, diameter: diameter,
+                length: CGFloat(sizes.count) * (BarMetrics.option + BarMetrics.spacing) - BarMetrics.spacing, isVertical: isVertical
+            )
+        } else {
+            ForEach(sizes.indices, id: \.self) { index in
+                let edit = {
+                    selection = index
+                    withAnimation(BarsView.fade) { isEditing = true }
+                }
+                BarOption(
+                    isVertical: isVertical,
+                    label: "\(name) \(text(sizes[index]))",
+                    help: "\(text(sizes[index])), " + (selection == index ? "Klick zum Ändern" : "Rechtsklick zum Ändern"),
+                    selected: selection == index,
+                    select: { if selection == index { edit() } else { selection = index } },
+                    edit: edit
+                ) {
+                    Circle().fill(.white).frame(width: diameter(sizes[index]), height: diameter(sizes[index]))
+                }
             }
-        ) {
-            Circle().fill(.white).frame(width: diameter, height: diameter)
         }
+        // Always there, so the bar keeps its length when the slider opens.
+        value
     }
 
-    /// In a menu, because a popover opens window transactions during a CA commit, which AppKit warns about.
-    private func showSlider() {
-        let slider = NSHostingView(rootView: BarSlider(name: name, value: $value, range: range, text: text))
-        slider.frame.size = slider.fittingSize
-        let item = NSMenuItem()
-        item.view = slider
-        let menu = NSMenu()
-        menu.addItem(item)
-        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    /// The unit is below the number, which fits into a vertical bar too.
+    private var value: some View {
+        let parts = text(sizes[selection]).split(separator: " ")
+        return VStack(spacing: -1) {
+            Text(parts[0]).font(.system(size: 12, weight: .medium)).monospacedDigit()
+            Text(parts[1]).font(.system(size: 9)).opacity(0.7)
+        }
+        .foregroundStyle(.white)
+        .fixedSize()
+        .barItem(length: BarMetrics.label, isVertical: isVertical)
+        .accessibilityHidden(true)
     }
 }
 
-private struct BarSlider: View {
+struct BarSlider: View {
     let name: String
     @Binding var value: Double
     let range: ClosedRange<Double>
     let text: (Double) -> String
+    let diameter: (Double) -> CGFloat
+    let length: CGFloat
+    let isVertical: Bool
+
+    /// The knob's center stays this far from the ends.
+    private static let inset: CGFloat = 10
+
+    /// - Parameter position: From the end with the smallest value.
+    static func value(at position: CGFloat, length: CGFloat, in range: ClosedRange<Double>) -> Double {
+        let fraction = min(max((position - inset) / (length - 2 * inset), 0), 1)
+        return range.lowerBound + Double(fraction) * (range.upperBound - range.lowerBound)
+    }
 
     var body: some View {
-        HStack {
-            Slider(value: $value, in: range)
-                .frame(width: 160)
-                .accessibilityLabel(name)
-            Text(text(value))
-                .monospacedDigit()
-                .frame(width: 60, alignment: .trailing)
+        let fraction = CGFloat((value - range.lowerBound) / (range.upperBound - range.lowerBound))
+        let offset = (fraction - 0.5) * (length - 2 * Self.inset)
+        ZStack {
+            Capsule()
+                .fill(.white.opacity(0.3))
+                .frame(width: isVertical ? 3 : length - 2 * Self.inset, height: isVertical ? length - 2 * Self.inset : 3)
+            Circle()
+                .fill(.white)
+                .frame(width: max(diameter(value), 10), height: max(diameter(value), 10))
+                .shadow(radius: 1)
+                .offset(x: isVertical ? 0 : offset, y: isVertical ? -offset : 0)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
+        .barItem(length: length, isVertical: isVertical)
+        .contentShape(.rect)
+        .gesture(DragGesture(minimumDistance: 0).onChanged {
+            value = Self.value(at: isVertical ? length - $0.location.y : $0.location.x, length: length, in: range)
+        })
+        .help(text(value))
+        .accessibilityElement()
+        .accessibilityLabel(name)
+        .accessibilityValue(text(value))
+        .accessibilityAdjustableAction { direction in
+            let step = (range.upperBound - range.lowerBound) / 20 * (direction == .increment ? 1 : -1)
+            value = min(max(value + step, range.lowerBound), range.upperBound)
+        }
     }
 }
 

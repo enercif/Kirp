@@ -375,6 +375,23 @@ struct PaylasTests {
         #expect(controller.mode == nil)
     }
 
+    @MainActor @Test func sizeSliderCoversItsRangeAndClosesWhenTheMouseLeaves() throws {
+        func value(_ position: CGFloat) -> Double { BarSlider.value(at: position, length: 80, in: 100...600) }
+        #expect([value(-5), value(40), value(200)] == [100, 350, 600])
+
+        let screen = try #require(NSScreen.main), controller = StreamController()
+        let window = SectionOverlayWindow(
+            rect: CGRect(x: 100, y: 100, width: 800, height: 400), screen: screen, controller: controller, streamView: StreamContentView()
+        )
+        defer { window.close() }
+        window.model.toolbarLength = 200
+        window.model.isEditingSize = true
+        window.update(mouse: window.model.frame(of: .toolbar).center)
+        #expect(window.model.isEditingSize)
+        window.update(mouse: .zero)
+        #expect(!window.model.isEditingSize)
+    }
+
     @MainActor @Test func scrollingZoomsOnlyWithTheKeysInTheSection() throws {
         let screen = try #require(NSScreen.screens.first)
         let controller = StreamController(), zoom = controller.zoom

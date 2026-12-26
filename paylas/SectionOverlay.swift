@@ -21,6 +21,8 @@ final class BarsModel {
 
     var isMouseNear = false
     var isStroking = false
+    /// Whether the open toolbar shows the slider for a size. Until the mouse leaves the bar.
+    var isEditingSize = false
     /// Nil while no toolbar is open.
     var toolbarLength: CGFloat?
     private(set) var drag: (bar: Bar, offset: CGSize)?
@@ -170,6 +172,7 @@ final class SectionOverlayWindow: NSPanel {
     func update(mouse: CGPoint, zoomKeysHeld: Bool = false) {
         let isNear = model.isNear(mouse)
         if model.isMouseNear != isNear { withAnimation(BarsView.fade) { model.isMouseNear = isNear } }
+        if model.isEditingSize, !model.isBar(at: mouse) { withAnimation(BarsView.fade) { model.isEditingSize = false } }
         let usesSection = controller.tools.tool != nil || (controller.isZooming && zoomKeysHeld)
         let ignoresMouse = !(usesSection && model.section.contains(mouse)) && !model.isBar(at: mouse)
         if ignoresMouseEvents != ignoresMouse { ignoresMouseEvents = ignoresMouse }
@@ -284,7 +287,7 @@ struct BarsView: View {
     static let space = "bars"
 
     let controller: StreamController
-    let model: BarsModel
+    @Bindable var model: BarsModel
     let onEditColor: () -> Void
     let onUndo: () -> Void
     let onDeleteAll: () -> Void
@@ -303,9 +306,9 @@ struct BarsView: View {
                     bar(.toolbar) { isVertical in
                         switch mode {
                         case .drawing:
-                            DrawingToolbar(tools: controller.tools, isVertical: isVertical, onEditColor: onEditColor, onUndo: onUndo, onDeleteAll: onDeleteAll)
+                            DrawingToolbar(tools: controller.tools, isEditingSize: $model.isEditingSize, isVertical: isVertical, onEditColor: onEditColor, onUndo: onUndo, onDeleteAll: onDeleteAll)
                         case .zoom:
-                            ZoomToolbar(zoom: controller.zoom, isVertical: isVertical)
+                            ZoomToolbar(zoom: controller.zoom, isEditingSize: $model.isEditingSize, isVertical: isVertical)
                         }
                     }
                     .transition(.opacity)
@@ -314,6 +317,7 @@ struct BarsView: View {
         }
         .coordinateSpace(.named(Self.space))
         .ignoresSafeArea()
+        .onChange(of: controller.mode) { model.isEditingSize = false }
         .onChange(of: toolbarLength, initial: true) {
             withAnimation(Self.spring) { model.toolbarLength = toolbarLength }
         }
