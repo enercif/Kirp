@@ -1,14 +1,14 @@
 <div align="center">
-  <h1>paylas</h1>
+  <h1>kirp</h1>
   <p>[pajˈlaʃ] <b>verb, turk.</b></p>
   <p>to share - just the part of your screen that matters.</p>
 </div>
 
 ---
 
-## What is paylas?
+## What is kirp?
 
-**paylas** is a tiny macOS menu bar app for sharing a section of your screen instead of the whole thing. Drag out a rectangle, and paylas mirrors it live into a regular window, which you can then pick in Discord, Teams, Zoom or any other screen share dialog. Perfect for ultrawide monitors, where sharing the full display leaves everyone squinting.
+**kirp** is a tiny macOS menu bar app for sharing a section of your screen instead of the whole thing. Drag out a rectangle, and kirp mirrors it live into a regular window, which you can then pick in Discord, Teams, Zoom or any other screen share dialog. Perfect for ultrawide monitors, where sharing the full display leaves everyone squinting.
 
 - Select any region like with `⌘⇧4` and get a live 60 fps mirror of it
 - Stream window is a normal window, so every screen share picker can find it
@@ -38,18 +38,18 @@ There are no prebuilt releases yet, so build it yourself:
 1. Clone the repository
 
     ```bash
-    git clone https://github.com/enercif/paylas.git
-    cd paylas
+    git clone https://github.com/enercif/kirp.git
+    cd kirp
     ```
 
-2. Open `paylas.xcodeproj` in Xcode, let it resolve the Swift packages, and hit **Run** (`⌘R`).
+2. Open `kirp.xcodeproj` in Xcode, let it resolve the Swift packages, and hit **Run** (`⌘R`).
 
 3. On the first stream, macOS asks for **Screen Recording** permission. Grant it under
-   _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart paylas.
+   _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
 
 ### Usage
 
-1. Click the paylas icon in the menu bar and choose **Bereich auswählen**, or press `⌃⌥⇧2`.
+1. Click the kirp icon in the menu bar and choose **Bereich auswählen**, or press `⌃⌥⇧2`.
 2. Drag out the region you want to share. `Esc` cancels.
 3. A window mirroring that region appears. Move it wherever you like (another monitor, behind other windows - it keeps streaming).
 4. In your call app, share **that window** instead of your screen.
@@ -87,7 +87,7 @@ The following features are planned before the `v1.0` release:
 
 ## Support
 
-If you find paylas useful, consider buying me a coffee ☕
+If you find kirp useful, consider buying me a coffee ☕
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/enercif)
 
