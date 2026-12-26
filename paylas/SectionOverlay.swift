@@ -318,21 +318,24 @@ struct BarsView: View {
 
     private func bar(_ bar: BarsModel.Bar, @ViewBuilder content: (Bool) -> some View) -> some View {
         let isVertical = model.placement(of: bar).isVertical, frame = model.frame(of: bar), isVisible = model.isVisible(bar)
-        return Bar(isVertical: isVertical) { value in
-            model.drag(bar, by: value.translation)
-        } onDrop: { value in
-            withAnimation(Self.spring) {
-                model.drop(bar, at: value.location, freely: NSEvent.modifierFlags.contains(.shift))
+        return ZStack {
+            // Removed instead of transparent: glass ignores the opacity.
+            if isVisible {
+                Bar(isVertical: isVertical) { value in
+                    model.drag(bar, by: value.translation)
+                } onDrop: { value in
+                    withAnimation(Self.spring) {
+                        model.drop(bar, at: value.location, freely: NSEvent.modifierFlags.contains(.shift))
+                    }
+                } content: {
+                    content(isVertical)
+                }
+                .transition(.opacity)
             }
-        } content: {
-            content(isVertical)
         }
         .frame(width: frame.width, height: frame.height)
-        .scaleEffect(isVisible ? 1 : 0.9)
-        .opacity(isVisible ? 1 : 0)
         .animation(.smooth(duration: 0.2), value: isVisible)
         .position(frame.center)
-        .accessibilityHidden(!isVisible)
     }
 }
 

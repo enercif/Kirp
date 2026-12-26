@@ -42,6 +42,7 @@ struct Bar<Content: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(.capsule)
         .glassEffect(.regular, in: .capsule)
+        .glassEffectTransition(.materialize)
         .environment(\.colorScheme, .dark)
     }
 
