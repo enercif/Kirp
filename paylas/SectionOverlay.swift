@@ -221,7 +221,8 @@ final class SectionOverlayWindow: NSPanel {
     }
 }
 
-/// Shows what the viewers see: a frame around the visible part, or the circle of the lens.
+/// Shows what the viewers see: a frame around the visible part, or the circle of the lens
+/// and in it the smaller one around what it magnifies.
 private final class ZoomOutlineView: NSView {
     private let outline = CAShapeLayer()
 
@@ -240,16 +241,21 @@ private final class ZoomOutlineView: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
     func show(visible: CGRect, lens: StreamZoom.Lens?) {
-        let path: CGPath? = if let lens {
-            CGPath(ellipseIn: CGRect(x: 0, y: 0, width: lens.diameter, height: lens.diameter)
-                .centered(on: CGPoint(x: lens.center.x * bounds.width, y: lens.center.y * bounds.height)), transform: nil)
+        let path: CGPath?
+        if let lens {
+            let center = CGPoint(x: lens.center.x * bounds.width, y: lens.center.y * bounds.height)
+            let circles = CGMutablePath()
+            for diameter in lens.level > 1 ? [lens.diameter, lens.diameter / lens.level] : [lens.diameter] {
+                circles.addEllipse(in: CGRect(x: 0, y: 0, width: diameter, height: diameter).centered(on: center))
+            }
+            path = circles
         } else if visible.width < 1 {
-            CGPath(rect: CGRect(
+            path = CGPath(rect: CGRect(
                 x: visible.minX * bounds.width, y: visible.minY * bounds.height,
                 width: visible.width * bounds.width, height: visible.height * bounds.height
             ).insetBy(dx: 1, dy: 1), transform: nil)
         } else {
-            nil
+            path = nil
         }
         guard path != outline.path else { return }
         CATransaction.begin()
