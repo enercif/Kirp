@@ -13,6 +13,7 @@ import KeyboardShortcuts
 import Observation
 import os
 import ScreenCaptureKit
+import SwiftUI
 
 private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "paylas", category: "stream")
 
@@ -61,7 +62,7 @@ final class StreamController {
     }
 
     func toggle(_ mode: Mode) {
-        self.mode = self.mode == mode ? nil : mode
+        withAnimation(BarsView.fade) { self.mode = self.mode == mode ? nil : mode }
     }
 
     init() {

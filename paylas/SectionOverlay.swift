@@ -117,7 +117,7 @@ final class SectionOverlayWindow: NSPanel {
 
         let content = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
         drawingView.frame = rect
-        drawingView.onDrawing = { [unowned self] in self.model.isStroking = $0 }
+        drawingView.onDrawing = { [unowned self] isDrawing in withAnimation(BarsView.fade) { self.model.isStroking = isDrawing } }
         content.addSubview(drawingView)
         zoomOutline.frame = rect
         content.addSubview(zoomOutline)
@@ -169,7 +169,7 @@ final class SectionOverlayWindow: NSPanel {
     /// - Parameter mouse: Relative to the top left of the screen.
     func update(mouse: CGPoint, zoomKeysHeld: Bool = false) {
         let isNear = model.isNear(mouse)
-        if model.isMouseNear != isNear { model.isMouseNear = isNear }
+        if model.isMouseNear != isNear { withAnimation(BarsView.fade) { model.isMouseNear = isNear } }
         let usesSection = controller.tools.tool != nil || (controller.isZooming && zoomKeysHeld)
         let ignoresMouse = !(usesSection && model.section.contains(mouse)) && !model.isBar(at: mouse)
         if ignoresMouseEvents != ignoresMouse { ignoresMouseEvents = ignoresMouse }
@@ -294,8 +294,12 @@ struct BarsView: View {
         GlassEffectContainer(spacing: 4) {
             ZStack(alignment: .topLeading) {
                 Color.clear
-                bar(.island) { IslandButtons(controller: controller, isVertical: $0) }
-                if let mode = controller.mode {
+                // Removed instead of transparent: glass ignores the opacity.
+                if model.isVisible(.island) {
+                    bar(.island) { IslandButtons(controller: controller, isVertical: $0) }
+                        .transition(.opacity)
+                }
+                if let mode = controller.mode, model.isVisible(.toolbar) {
                     bar(.toolbar) { isVertical in
                         switch mode {
                         case .drawing:
@@ -307,7 +311,6 @@ struct BarsView: View {
                     .transition(.opacity)
                 }
             }
-            .animation(.smooth(duration: 0.2), value: controller.mode)
         }
         .coordinateSpace(.named(Self.space))
         .ignoresSafeArea()
@@ -324,27 +327,22 @@ struct BarsView: View {
         }
     }
 
+    /// For `withAnimation`: glass ignores the animation modifier.
+    static let fade = Animation.smooth(duration: 0.25)
     private static let spring = Animation.bouncy(duration: 0.45, extraBounce: 0.05)
 
     private func bar(_ bar: BarsModel.Bar, @ViewBuilder content: (Bool) -> some View) -> some View {
-        let isVertical = model.placement(of: bar).isVertical, frame = model.frame(of: bar), isVisible = model.isVisible(bar)
-        return ZStack {
-            // Removed instead of transparent: glass ignores the opacity.
-            if isVisible {
-                Bar(isVertical: isVertical) { value in
-                    model.drag(bar, by: value.translation)
-                } onDrop: { value in
-                    withAnimation(Self.spring) {
-                        model.drop(bar, at: value.location, freely: NSEvent.modifierFlags.contains(.shift))
-                    }
-                } content: {
-                    content(isVertical)
-                }
-                .transition(.opacity)
+        let isVertical = model.placement(of: bar).isVertical, frame = model.frame(of: bar)
+        return Bar(isVertical: isVertical) { value in
+            model.drag(bar, by: value.translation)
+        } onDrop: { value in
+            withAnimation(Self.spring) {
+                model.drop(bar, at: value.location, freely: NSEvent.modifierFlags.contains(.shift))
             }
+        } content: {
+            content(isVertical)
         }
         .frame(width: frame.width, height: frame.height)
-        .animation(.smooth(duration: 0.2), value: isVisible)
         .position(frame.center)
     }
 }
