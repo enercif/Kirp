@@ -27,26 +27,17 @@
 
 ## Getting Started
 
-### Prerequisites
+### Installation
 
-- macOS 27 or later
-- Xcode 27 (to build)
+kirp needs macOS 27 or later. Its interface is currently in German.
 
-### Building
+1. Download the latest version from [Releases](https://github.com/enercif/kirp/releases/latest), unzip it and move `kirp.app` to your **Applications** folder.
 
-There are no prebuilt releases yet, so build it yourself:
+2. Open kirp. The app is not notarized by Apple yet, so macOS blocks the first launch. Go to
+   _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
 
-1. Clone the repository
-
-    ```bash
-    git clone https://github.com/enercif/kirp.git
-    cd kirp
-    ```
-
-2. Open `kirp.xcodeproj` in Xcode, let it resolve the Swift packages, and hit **Run** (`⌘R`).
-
-3. On the first launch, a window helps you grant the **Screen Recording** permission. If you declined it before,
-   turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
+3. On the first launch, a window helps you grant the **Screen Recording** permission, the only one kirp needs. If you
+   declined it before, turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
 
 ### Usage
 
@@ -73,15 +64,26 @@ While magnifying, hold `⌃⌥` and scroll to change the level, or move the mous
 | Pane                     | What you can change                                          |
 | ------------------------ | ------------------------------------------------------------ |
 | **Allgemein**            | Mouse cursor, pinning of new streams, border and its color   |
-| **Im Stream anzeigen**   | Notifications and apps that appear in the stream             |
+| **Im Stream anzeigen**   | Notifications and apps that appear in the stream, searchable |
 | **Tastenkürzel**         | All global shortcuts                                         |
 
-## Version 1.0 Roadmap
+## Building from Source
 
-The following features are planned before the `v1.0` release:
+You need Xcode 27.
 
-- [ ] **Prebuilt releases**: signed and notarized builds on GitHub Releases, maybe a Homebrew cask
-- [ ] **i18n**: English UI next to the current German one
+1. Clone the repository
+
+    ```bash
+    git clone https://github.com/enercif/kirp.git
+    cd kirp
+    ```
+
+2. Open `kirp.xcodeproj` in Xcode, choose your own team under _Signing & Capabilities_, let it resolve the Swift packages, and hit **Run** (`⌘R`).
+
+## Roadmap
+
+- [ ] **Notarized builds**, maybe with a Homebrew cask
+- [ ] **English interface** next to the current German one
 
 ## Acknowledgements
 
