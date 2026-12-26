@@ -413,8 +413,8 @@ struct PaylasTests {
         try scroll(3, keys.union(.maskShift), at: center)
         try scroll(3, keys, at: .zero)
         #expect(zoom.level == start)
-        try scroll(3, keys, at: center)
-        #expect(zoom.level != start)
+        try scroll(-3, keys, at: center)
+        #expect(zoom.level > start)
 
         // The app below only loses the mouse while the keys are held.
         window.update(mouse: center, zoomKeysHeld: true)

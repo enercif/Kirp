@@ -202,9 +202,7 @@ final class SectionOverlayWindow: NSPanel {
             guard event.modifierFlags.intersection([.control, .option, .shift, .command]) == [.control, .option] else { return }
             // Stops with the fingers instead of rolling out.
             guard event.momentumPhase.isEmpty else { return }
-            // Up zooms in, no matter which way content scrolls.
-            let up = event.isDirectionInvertedFromDevice ? -event.scrollingDeltaY : event.scrollingDeltaY
-            controller.zoom.scale(by: exp(up * (event.hasPreciseScrollingDeltas ? 0.005 : 0.1)), around: fraction(mouse))
+            controller.zoom.scale(by: exp(event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.005 : 0.1)), around: fraction(mouse))
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
             break
         default:
