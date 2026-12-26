@@ -24,6 +24,7 @@ final class SectionSelectorOverlay {
         let window = SectionSelectorWindow(screen: screen)
         let view = SectionSelectorView(frame: NSRect(origin: .zero, size: screen.frame.size))
         view.visibleArea = screen.visibleFrame.offsetBy(dx: -screen.frame.minX, dy: -screen.frame.minY)
+        view.windowFrames = Self.windowFrames(on: screen)
         // The screen may have become smaller since the section was confirmed.
         view.selection = section?.shrunk(into: view.bounds)
         view.onFinish = { [weak self] rect in
@@ -36,6 +37,23 @@ final class SectionSelectorOverlay {
         window.makeKeyAndOrderFront(nil)
         window.makeFirstResponder(view)
         NSApp.activate(ignoringOtherApps: true)
+    }
+
+    /// Frames of the other apps' windows from front to back, in the screen's local coordinates.
+    private static func windowFrames(on screen: NSScreen) -> [NSRect] {
+        // Window server coordinates start at the top left of the primary screen.
+        guard let primary = NSScreen.screens.first,
+              let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[CFString: Any]]
+        else { return [] }
+        return list.compactMap { window in
+            guard window[kCGWindowLayer] as? Int == 0,
+                  window[kCGWindowAlpha] as? Double ?? 1 > 0,
+                  window[kCGWindowOwnerPID] as? pid_t != ProcessInfo.processInfo.processIdentifier,
+                  let bounds = window[kCGWindowBounds] as? NSDictionary,
+                  let frame = CGRect(dictionaryRepresentation: bounds) else { return nil }
+            return frame.flipped(inContainerHeight: primary.frame.height)
+                .offsetBy(dx: -screen.frame.minX, dy: -screen.frame.minY)
+        }
     }
 
     private func dismiss() {
@@ -66,6 +84,16 @@ final class SectionSelectorView: NSView {
     /// The screen without menu bar and Dock. Sections stay inside it unless Shift is held.
     lazy var visibleArea: NSRect = bounds
 
+    /// From front to back. Their visible edges attract the section unless Shift is held.
+    var windowFrames: [NSRect] = [] {
+        didSet {
+            verticalEdges = SnapEdge.visible(of: windowFrames)
+            horizontalEdges = SnapEdge.visible(of: windowFrames.map(\.transposed))
+        }
+    }
+    private var verticalEdges: [SnapEdge] = []
+    private var horizontalEdges: [SnapEdge] = []
+
     /// Which edges a handle moves: -1 = min edge, 1 = max edge, 0 = fixed.
     struct Handle: Equatable { let x: Int, y: Int }
 
@@ -83,6 +111,8 @@ final class SectionSelectorView: NSView {
     private var lockedRatio: CGFloat? { didSet { refresh() } }
     private struct ControlsState: Equatable { let hasSelection: Bool, lockedRatio: CGFloat? }
 
+    /// Whether the running drag replaces an earlier section, so that a click only clears it.
+    private var hadSelection = false
     private var drag: Drag? { didSet { refresh() } }
     private var controlsState: ControlsState?
     private var controls: NSHostingView<SelectionControls>?
@@ -175,6 +205,7 @@ final class SectionSelectorView: NSView {
             drag = .moving(rect, from: point)
             NSCursor.closedHand.set()
         } else {
+            hadSelection = selection != nil
             drag = .creating(point)
             selection = NSRect(origin: point, size: .zero)
             releaseCustomRatio()
@@ -182,37 +213,36 @@ final class SectionSelectorView: NSView {
     }
 
     override func mouseDragged(with event: NSEvent) {
-        updateDrag(to: convert(event.locationInWindow, from: nil), ignoringVisibleArea: event.modifierFlags.contains(.shift))
+        updateDrag(to: convert(event.locationInWindow, from: nil), freely: event.modifierFlags.contains(.shift))
     }
 
     /// Pressing or releasing Shift takes effect mid-drag, without waiting for the mouse to move.
     override func flagsChanged(with event: NSEvent) {
         super.flagsChanged(with: event)
         guard drag != nil, let window else { return }
-        updateDrag(to: convert(window.mouseLocationOutsideOfEventStream, from: nil), ignoringVisibleArea: event.modifierFlags.contains(.shift))
+        updateDrag(to: convert(window.mouseLocationOutsideOfEventStream, from: nil), freely: event.modifierFlags.contains(.shift))
     }
 
-    private func updateDrag(to point: NSPoint, ignoringVisibleArea: Bool) {
-        let area = ignoringVisibleArea ? bounds : visibleArea
+    /// - Parameter freely: Without any magnets, and also across the menu bar and Dock.
+    private func updateDrag(to point: NSPoint, freely: Bool) {
+        let area = freely ? bounds : visibleArea
         switch drag {
         case .creating(let start):
-            selection = created(from: start, to: point, in: area)
+            selection = created(from: start, to: point, in: area, snapping: !freely)
         case .moving(let original, let start):
-            let fits = original.width <= area.width && original.height <= area.height
-            selection = original.offsetBy(dx: point.x - start.x, dy: point.y - start.y)
-                .moved(into: fits ? area : bounds, snapping: Self.snapDistance)
+            selection = moved(original, by: NSSize(width: point.x - start.x, height: point.y - start.y), in: area, snapping: !freely)
         case .resizing(let handle, let original, let start):
             let delta = NSSize(width: point.x - start.x, height: point.y - start.y)
-            selection = resized(original, handle: handle, by: delta, ratio: lockedRatio, in: area)
+            selection = resized(original, handle: handle, by: delta, ratio: lockedRatio, in: area, snapping: !freely)
         case nil:
             break
         }
     }
 
     override func mouseUp(with event: NSEvent) {
-        // A stray click without a drag clears the selection rather than leaving a dot behind.
-        if case .creating = drag, let rect = selection, rect.width < Self.minSize || rect.height < Self.minSize {
-            selection = nil
+        // A click takes the window below it, or clears the selection rather than leaving a dot behind.
+        if case .creating(let point) = drag, let rect = selection, rect.width < Self.minSize || rect.height < Self.minSize {
+            selection = hadSelection ? nil : windowSection(at: point)
         }
         drag = nil
         updateCursor(at: event.locationInWindow)
@@ -261,30 +291,65 @@ final class SectionSelectorView: NSView {
         return handle == Handle(x: 0, y: 0) ? nil : handle
     }
 
-    private func created(from start: NSPoint, to point: NSPoint, in area: NSRect) -> NSRect {
-        func pinned(_ point: NSPoint) -> NSPoint {
-            NSRect(origin: point, size: .zero).moved(into: area, snapping: Self.snapDistance).origin
-        }
-        let anchor = pinned(start), end = pinned(point)
+    /// The visible part of the frontmost window at the point, cut down to a locked ratio.
+    func windowSection(at point: NSPoint) -> NSRect? {
+        guard let window = windowFrames.first(where: { $0.contains(point) })?.intersection(visibleArea),
+              window.width >= Self.minSize, window.height >= Self.minSize else { return nil }
+        return lockedRatio.map { window.fitted(toRatio: $0).shrunk(into: window) } ?? window
+    }
+
+    func moved(_ original: NSRect, by delta: NSSize, in area: NSRect, snapping: Bool = true) -> NSRect {
+        let fits = original.width <= area.width && original.height <= area.height
+        let area = fits ? area : bounds
+        let rect = original.offsetBy(dx: delta.width, dy: delta.height).moved(into: area)
+        guard snapping else { return rect }
+        return rect.offsetBy(
+            dx: SnapEdge.offset(from: [rect.minX, rect.maxX], along: rect.minY...rect.maxY,
+                                to: verticalEdges, limits: [area.minX, area.maxX], within: Self.snapDistance),
+            dy: SnapEdge.offset(from: [rect.minY, rect.maxY], along: rect.minX...rect.maxX,
+                                to: horizontalEdges, limits: [area.minY, area.maxY], within: Self.snapDistance)
+        ).moved(into: area)
+    }
+
+    private func created(from start: NSPoint, to point: NSPoint, in area: NSRect, snapping: Bool) -> NSRect {
+        // The dragged corner snaps in `resized`.
+        let anchor = moved(NSRect(origin: start, size: .zero), by: .zero, in: area, snapping: snapping).origin
+        let end = NSRect(origin: point, size: .zero).moved(into: area).origin
         // Without a direction yet, grow towards the side with more room.
         func direction(_ from: CGFloat, _ to: CGFloat, _ middle: CGFloat) -> Int {
             from == to ? (from > middle ? -1 : 1) : (to < from ? -1 : 1)
         }
         let handle = Handle(x: direction(anchor.x, end.x, area.midX), y: direction(anchor.y, end.y, area.midY))
         let delta = NSSize(width: end.x - anchor.x, height: end.y - anchor.y)
-        return resized(NSRect(origin: anchor, size: .zero), handle: handle, by: delta, ratio: lockedRatio, in: area, minSize: 0)
+        return resized(NSRect(origin: anchor, size: .zero), handle: handle, by: delta, ratio: lockedRatio, in: area, snapping: snapping, minSize: 0)
     }
 
     /// Only the dragged edges are held inside `area`; the others stay where they were put.
     func resized(
-        _ original: NSRect, handle: Handle, by delta: NSSize, ratio: CGFloat?, in area: NSRect, minSize: CGFloat = minSize
+        _ original: NSRect, handle: Handle, by delta: NSSize, ratio: CGFloat?, in area: NSRect,
+        snapping: Bool = true, minSize: CGFloat = minSize
     ) -> NSRect {
+        let distance = snapping ? Self.snapDistance : 0
+        var delta = delta
+        if snapping {
+            // Where the dragged edges would end up, to only snap to windows beside the section.
+            let left = original.minX + (handle.x < 0 ? delta.width : 0), right = original.maxX + (handle.x > 0 ? delta.width : 0)
+            let bottom = original.minY + (handle.y < 0 ? delta.height : 0), top = original.maxY + (handle.y > 0 ? delta.height : 0)
+            if handle.x != 0 {
+                delta.width += SnapEdge.offset(from: [handle.x < 0 ? left : right], along: min(bottom, top)...max(bottom, top),
+                                               to: verticalEdges, within: distance)
+            }
+            if handle.y != 0 {
+                delta.height += SnapEdge.offset(from: [handle.y < 0 ? bottom : top], along: min(left, right)...max(left, right),
+                                                to: horizontalEdges, within: distance)
+            }
+        }
         let x = ResizeAxis(low: original.minX, high: original.maxX, direction: handle.x,
                            area: (area.minX, area.maxX), screen: (bounds.minX, bounds.maxX), minSize: minSize)
         let y = ResizeAxis(low: original.minY, high: original.maxY, direction: handle.y,
                            area: (area.minY, area.maxY), screen: (bounds.minY, bounds.maxY), minSize: minSize)
-        var width = x.length(draggedBy: delta.width, snapping: Self.snapDistance)
-        var height = y.length(draggedBy: delta.height, snapping: Self.snapDistance)
+        var width = x.length(draggedBy: delta.width, snapping: distance)
+        var height = y.length(draggedBy: delta.height, snapping: distance)
         if let ratio {
             if handle.y == 0 { height = width / ratio } else if handle.x != 0 { height = max(height, width / ratio) }
             height = min(max(height, minSize, minSize / ratio), y.maxLength, x.maxLength / ratio)
@@ -365,6 +430,39 @@ extension SectionSelectorView.Handle {
         case (_, -1): .bottom
         default: .top
         }
+    }
+}
+
+/// A visible piece of a vertical window edge. Horizontal ones are treated as vertical edges of transposed windows.
+struct SnapEdge: Equatable {
+    let position: CGFloat
+    let span: ClosedRange<CGFloat>
+
+    /// Shorter pieces peeking out between other windows are not worth snapping to.
+    private static let minLength: CGFloat = 20
+
+    /// The left and right edges of the windows, listed from front to back, without the covered parts.
+    static func visible(of windows: [NSRect]) -> [SnapEdge] {
+        windows.enumerated().flatMap { index, window in
+            [window.minX, window.maxX].flatMap { x in
+                var pieces = [(window.minY, window.maxY)]
+                for cover in windows[..<index] where cover.minX < x && x < cover.maxX {
+                    pieces = pieces.flatMap { [($0.0, min($0.1, cover.minY)), (max($0.0, cover.maxY), $0.1)] }
+                        .filter { $0.0 < $0.1 }
+                }
+                return pieces.filter { $0.1 - $0.0 >= minLength }.map { SnapEdge(position: x, span: $0.0...$0.1) }
+            }
+        }
+    }
+
+    /// The shortest way from one of the positions to an edge beside the section or to one of the limits, 0 if none is close.
+    static func offset(
+        from positions: [CGFloat], along span: ClosedRange<CGFloat>, to edges: [SnapEdge], limits: [CGFloat] = [], within distance: CGFloat
+    ) -> CGFloat {
+        let targets = edges.filter { $0.span.overlaps(span) }.map(\.position) + limits
+        return targets.flatMap { target in positions.map { target - $0 } }
+            .filter { abs($0) < distance }
+            .min { abs($0) < abs($1) } ?? 0
     }
 }
 
@@ -559,6 +657,7 @@ private struct SelectionControls: View {
 }
 
 extension NSRect {
+    var transposed: NSRect { NSRect(x: minY, y: minX, width: height, height: width) }
     var center: NSPoint { NSPoint(x: midX, y: midY) }
 
     func centered(on point: NSPoint) -> NSRect {
@@ -574,11 +673,11 @@ extension NSRect {
         NSRect(x: minX.rounded(), y: minY.rounded(), width: width.rounded(), height: height.rounded())
     }
 
-    /// Pushed back inside the area, and onto its edges when closer than `distance`.
-    func moved(into area: NSRect, snapping distance: CGFloat = 0) -> NSRect {
+    /// Pushed back inside the area.
+    func moved(into area: NSRect) -> NSRect {
         var rect = self
-        if minX < area.minX + distance { rect.origin.x = area.minX } else if maxX > area.maxX - distance { rect.origin.x = area.maxX - width }
-        if minY < area.minY + distance { rect.origin.y = area.minY } else if maxY > area.maxY - distance { rect.origin.y = area.maxY - height }
+        if minX < area.minX { rect.origin.x = area.minX } else if maxX > area.maxX { rect.origin.x = area.maxX - width }
+        if minY < area.minY { rect.origin.y = area.minY } else if maxY > area.maxY { rect.origin.y = area.maxY - height }
         return rect
     }
 

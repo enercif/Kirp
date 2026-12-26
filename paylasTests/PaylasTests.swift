@@ -45,11 +45,41 @@ struct PaylasTests {
     }
 
     @MainActor @Test func movingSnapsToTheAreaAndNeverLeavesIt() {
-        let area = selector().visibleArea
+        let view = selector(), area = view.visibleArea
         let rect = CGRect(x: 300, y: 200, width: 100, height: 100)
-        #expect(rect.moved(into: area, snapping: 12) == rect)
-        #expect(rect.offsetBy(dx: 490, dy: 0).moved(into: area, snapping: 12).maxX == 900)
-        #expect(rect.offsetBy(dx: -999, dy: -999).moved(into: area, snapping: 12).origin == CGPoint(x: 0, y: 70))
+        func moved(_ x: CGFloat, _ y: CGFloat, snapping: Bool = true) -> CGRect {
+            view.moved(rect, by: CGSize(width: x, height: y), in: area, snapping: snapping)
+        }
+        #expect(moved(0, 0) == rect)
+        #expect(moved(490, 0).maxX == 900)
+        #expect(moved(490, 0, snapping: false).maxX == 890)
+        #expect(moved(-999, -999).origin == CGPoint(x: 0, y: 70))
+    }
+
+    @MainActor @Test func snapsToVisibleWindowEdgesOnly() {
+        let view = selector(), area = view.visibleArea
+        // The front window covers the right edge of the other one from y 100 to 300.
+        view.windowFrames = [CGRect(x: 350, y: 100, width: 300, height: 200), CGRect(x: 100, y: 100, width: 400, height: 400)]
+        let rect = CGRect(x: 200, y: 320, width: 100, height: 100)
+        func right(_ rect: CGRect, _ delta: CGFloat, snapping: Bool = true) -> CGFloat {
+            view.resized(rect, handle: .init(x: 1, y: 0), by: CGSize(width: delta, height: 0), ratio: nil, in: area, snapping: snapping).maxX
+        }
+        #expect(right(rect, 192) == 500)
+        #expect(right(rect, 180) == 480)
+        #expect(right(rect, 192, snapping: false) == 492)
+        #expect(right(rect.offsetBy(dx: 0, dy: -200), 192) == 492)
+        // Moving: the left edge onto the window's, and the top onto the one of the front window.
+        let small = CGRect(x: 400, y: 200, width: 50, height: 50)
+        #expect(view.moved(small, by: CGSize(width: -45, height: 45), in: area) == CGRect(x: 350, y: 250, width: 50, height: 50))
+    }
+
+    @MainActor @Test func clickTakesTheFrontmostWindow() {
+        let view = selector()
+        view.windowFrames = [CGRect(x: 350, y: 100, width: 300, height: 200), CGRect(x: 100, y: 0, width: 400, height: 400)]
+        #expect(view.windowSection(at: CGPoint(x: 400, y: 200)) == CGRect(x: 350, y: 100, width: 300, height: 200))
+        // Without the part below the Dock.
+        #expect(view.windowSection(at: CGPoint(x: 200, y: 200)) == CGRect(x: 100, y: 70, width: 400, height: 330))
+        #expect(view.windowSection(at: CGPoint(x: 800, y: 200)) == nil)
     }
 
     @MainActor @Test func reshapedSectionShrinksIntoTheAreaKeepingItsRatio() {
