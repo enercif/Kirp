@@ -54,6 +54,11 @@ private struct ShownAppsPane: View {
     @AppStorage(AppSettings.hiddenAppsKey) private var hiddenApps = ""
     @AppStorage(AppSettings.showsNotificationsKey) private var showsNotifications = AppSettings.showsNotificationsDefault
     @State private var installedApps: [InstalledApp] = []
+    @State private var search = ""
+
+    private var foundApps: [InstalledApp] {
+        search.isEmpty ? installedApps : installedApps.filter { $0.name.localizedStandardContains(search) }
+    }
 
     var body: some View {
         Form {
@@ -65,7 +70,18 @@ private struct ShownAppsPane: View {
             }
 
             Section {
-                ForEach(installedApps) { app in
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundStyle(.secondary)
+                    TextField("Apps suchen", text: $search, prompt: Text("Apps suchen"))
+                        .labelsHidden()
+                        .multilineTextAlignment(.leading)
+                }
+                if foundApps.isEmpty, !installedApps.isEmpty {
+                    Text("Keine App gefunden")
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(foundApps) { app in
                     Toggle(isOn: isShown(app)) {
                         Label {
                             Text(app.name)
