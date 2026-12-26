@@ -1,6 +1,6 @@
 //
 //  StreamZoom.swift
-//  paylas
+//  kirp
 //
 //  Magnifies the stream, either as a whole or in a round lens at the mouse. Your own
 //  screen stays as it is. All positions are fractions of the section from its bottom left.

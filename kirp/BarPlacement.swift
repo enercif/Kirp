@@ -1,6 +1,6 @@
 //
 //  BarPlacement.swift
-//  paylas
+//  kirp
 //
 //  Where the bars with the buttons and tools sit: in a corner of the section,
 //  or anywhere inside when placed with Shift. All coordinates start at the top left.

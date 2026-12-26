@@ -1,6 +1,6 @@
 //
 //  StreamController.swift
-//  paylas
+//  kirp
 //
 //  Orchestrates the single section stream: selection overlay, stream window,
 //  capture and border. A new selection replaces the running stream and
@@ -15,7 +15,7 @@ import os
 import ScreenCaptureKit
 import SwiftUI
 
-private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "paylas", category: "stream")
+private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "kirp", category: "stream")
 
 /// Captures `self` strongly throughout: the controller lives as long as the app.
 @Observable

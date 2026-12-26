@@ -1,8 +1,8 @@
 //
 //  DrawingView.swift
-//  paylas
+//  kirp
 //
-//  Pen, eraser and laser pointer on top of the captured section. Paylas' own
+//  Pen, eraser and laser pointer on top of the captured section. Kirp's own
 //  windows are never captured, so the stream window shows a copy of the strokes.
 //
 

@@ -1,6 +1,6 @@
 //
 //  SectionSelectorOverlay.swift
-//  paylas
+//  kirp
 //
 //  A borderless, transparent full-screen overlay used to drag out a
 //  rectangular section of the screen. The section stays editable — move,

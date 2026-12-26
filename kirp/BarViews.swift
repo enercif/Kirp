@@ -1,6 +1,6 @@
 //
 //  BarViews.swift
-//  paylas
+//  kirp
 //
 //  The building blocks of the bars on the section. They have fixed lengths, so
 //  that a bar's frame is known before it is laid out.

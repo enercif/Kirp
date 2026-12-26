@@ -1,9 +1,9 @@
 //
 //  SectionOverlay.swift
-//  paylas
+//  kirp
 //
 //  Lies over the streamed section: the drawings, and the bars with the buttons
-//  and tools. Like all windows of Paylas it is never captured, so viewers only
+//  and tools. Like all windows of Kirp it is never captured, so viewers only
 //  see the copy of the drawings in the stream window.
 //
 

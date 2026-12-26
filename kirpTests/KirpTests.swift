@@ -1,6 +1,6 @@
 //
-//  PaylasTests.swift
-//  paylasTests
+//  KirpTests.swift
+//  kirpTests
 //
 //  Created by Enis Erdem Ciftci on 15.09.26.
 //
@@ -8,9 +8,9 @@
 import CoreGraphics
 import SwiftUI
 import Testing
-@testable import paylas
+@testable import kirp
 
-struct PaylasTests {
+struct KirpTests {
 
     @Test func flipsRectBetweenBottomLeftAndTopLeftOrigin() {
         let rect = CGRect(x: 10, y: 100, width: 200, height: 50)

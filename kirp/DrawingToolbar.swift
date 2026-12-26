@@ -1,6 +1,6 @@
 //
 //  DrawingToolbar.swift
-//  paylas
+//  kirp
 //
 //  Tools for drawing on the section, in the bar that opens with the drawing mode.
 //

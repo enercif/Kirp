@@ -1,6 +1,6 @@
 //
 //  ZoomToolbar.swift
-//  paylas
+//  kirp
 //
 //  The options of the zoom, in the bar that opens with it.
 //

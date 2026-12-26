@@ -16,37 +16,37 @@
 			containerPortal = 8CBF8CC73059F60300041D71 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CBF8CCE3059F60300041D71;
-			remoteInfo = paylas;
+			remoteInfo = kirp;
 		};
 		8CBF8CE73059F60600041D71 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 8CBF8CC73059F60300041D71 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CBF8CCE3059F60300041D71;
-			remoteInfo = paylas;
+			remoteInfo = kirp;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		8CBF8CCF3059F60300041D71 /* paylas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = paylas.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		8CBF8CDC3059F60600041D71 /* paylasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = paylasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8CBF8CE63059F60600041D71 /* paylasUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = paylasUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CBF8CCF3059F60300041D71 /* kirp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = kirp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CBF8CDC3059F60600041D71 /* kirpTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kirpTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CBF8CE63059F60600041D71 /* kirpUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kirpUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8CBF8CD13059F60300041D71 /* paylas */ = {
+		8CBF8CD13059F60300041D71 /* kirp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = paylas;
+			path = kirp;
 			sourceTree = "<group>";
 		};
-		8CBF8CDF3059F60600041D71 /* paylasTests */ = {
+		8CBF8CDF3059F60600041D71 /* kirpTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = paylasTests;
+			path = kirpTests;
 			sourceTree = "<group>";
 		};
-		8CBF8CE93059F60600041D71 /* paylasUITests */ = {
+		8CBF8CE93059F60600041D71 /* kirpUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = paylasUITests;
+			path = kirpUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -74,9 +74,9 @@
 		8CBF8CC63059F60300041D71 = {
 			isa = PBXGroup;
 			children = (
-				8CBF8CD13059F60300041D71 /* paylas */,
-				8CBF8CDF3059F60600041D71 /* paylasTests */,
-				8CBF8CE93059F60600041D71 /* paylasUITests */,
+				8CBF8CD13059F60300041D71 /* kirp */,
+				8CBF8CDF3059F60600041D71 /* kirpTests */,
+				8CBF8CE93059F60600041D71 /* kirpUITests */,
 				8CBF8CD03059F60300041D71 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,9 +84,9 @@
 		8CBF8CD03059F60300041D71 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8CBF8CCF3059F60300041D71 /* paylas.app */,
-				8CBF8CDC3059F60600041D71 /* paylasTests.xctest */,
-				8CBF8CE63059F60600041D71 /* paylasUITests.xctest */,
+				8CBF8CCF3059F60300041D71 /* kirp.app */,
+				8CBF8CDC3059F60600041D71 /* kirpTests.xctest */,
+				8CBF8CE63059F60600041D71 /* kirpUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -94,9 +94,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8CBF8CCE3059F60300041D71 /* paylas */ = {
+		8CBF8CCE3059F60300041D71 /* kirp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CBF8CEE3059F60600041D71 /* Build configuration list for PBXNativeTarget "paylas" */;
+			buildConfigurationList = 8CBF8CEE3059F60600041D71 /* Build configuration list for PBXNativeTarget "kirp" */;
 			buildPhases = (
 				8CBF8CCB3059F60300041D71 /* Sources */,
 				8CBF8CCC3059F60300041D71 /* Frameworks */,
@@ -105,19 +105,19 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				8CBF8CD13059F60300041D71 /* paylas */,
+				8CBF8CD13059F60300041D71 /* kirp */,
 			);
-			name = paylas;
+			name = kirp;
 			packageProductDependencies = (
 				8CDCA4C2305AB136002E87F2 /* KeyboardShortcuts */,
 			);
-			productName = paylas;
-			productReference = 8CBF8CCF3059F60300041D71 /* paylas.app */;
+			productName = kirp;
+			productReference = 8CBF8CCF3059F60300041D71 /* kirp.app */;
 			productType = "com.apple.product-type.application";
 		};
-		8CBF8CDB3059F60600041D71 /* paylasTests */ = {
+		8CBF8CDB3059F60600041D71 /* kirpTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CBF8CF13059F60600041D71 /* Build configuration list for PBXNativeTarget "paylasTests" */;
+			buildConfigurationList = 8CBF8CF13059F60600041D71 /* Build configuration list for PBXNativeTarget "kirpTests" */;
 			buildPhases = (
 				8CBF8CD83059F60600041D71 /* Sources */,
 				8CBF8CD93059F60600041D71 /* Frameworks */,
@@ -129,16 +129,16 @@
 				8CBF8CDE3059F60600041D71 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				8CBF8CDF3059F60600041D71 /* paylasTests */,
+				8CBF8CDF3059F60600041D71 /* kirpTests */,
 			);
-			name = paylasTests;
-			productName = paylasTests;
-			productReference = 8CBF8CDC3059F60600041D71 /* paylasTests.xctest */;
+			name = kirpTests;
+			productName = kirpTests;
+			productReference = 8CBF8CDC3059F60600041D71 /* kirpTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		8CBF8CE53059F60600041D71 /* paylasUITests */ = {
+		8CBF8CE53059F60600041D71 /* kirpUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CBF8CF43059F60600041D71 /* Build configuration list for PBXNativeTarget "paylasUITests" */;
+			buildConfigurationList = 8CBF8CF43059F60600041D71 /* Build configuration list for PBXNativeTarget "kirpUITests" */;
 			buildPhases = (
 				8CBF8CE23059F60600041D71 /* Sources */,
 				8CBF8CE33059F60600041D71 /* Frameworks */,
@@ -150,11 +150,11 @@
 				8CBF8CE83059F60600041D71 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				8CBF8CE93059F60600041D71 /* paylasUITests */,
+				8CBF8CE93059F60600041D71 /* kirpUITests */,
 			);
-			name = paylasUITests;
-			productName = paylasUITests;
-			productReference = 8CBF8CE63059F60600041D71 /* paylasUITests.xctest */;
+			name = kirpUITests;
+			productName = kirpUITests;
+			productReference = 8CBF8CE63059F60600041D71 /* kirpUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -180,7 +180,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 8CBF8CCA3059F60300041D71 /* Build configuration list for PBXProject "paylas" */;
+			buildConfigurationList = 8CBF8CCA3059F60300041D71 /* Build configuration list for PBXProject "kirp" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -197,9 +197,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8CBF8CCE3059F60300041D71 /* paylas */,
-				8CBF8CDB3059F60600041D71 /* paylasTests */,
-				8CBF8CE53059F60600041D71 /* paylasUITests */,
+				8CBF8CCE3059F60300041D71 /* kirp */,
+				8CBF8CDB3059F60600041D71 /* kirpTests */,
+				8CBF8CE53059F60600041D71 /* kirpUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -243,18 +243,18 @@
 /* Begin PBXTargetDependency section */
 		8CBF8CDE3059F60600041D71 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CBF8CCE3059F60300041D71 /* paylas */;
+			target = 8CBF8CCE3059F60300041D71 /* kirp */;
 			targetProxy = 8CBF8CDD3059F60600041D71 /* PBXContainerItemProxy */;
 		};
 		8CBF8CE83059F60600041D71 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CBF8CCE3059F60300041D71 /* paylas */;
+			target = 8CBF8CCE3059F60300041D71 /* kirp */;
 			targetProxy = 8CBF8CE73059F60600041D71 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		8CBF8CEC3059F60600041D71 /* Debug configuration for PBXProject "paylas" */ = {
+		8CBF8CEC3059F60600041D71 /* Debug configuration for PBXProject "kirp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -318,7 +318,7 @@
 			};
 			name = Debug;
 		};
-		8CBF8CED3059F60600041D71 /* Release configuration for PBXProject "paylas" */ = {
+		8CBF8CED3059F60600041D71 /* Release configuration for PBXProject "kirp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -374,7 +374,7 @@
 			};
 			name = Release;
 		};
-		8CBF8CEF3059F60600041D71 /* Debug configuration for PBXNativeTarget "paylas" */ = {
+		8CBF8CEF3059F60600041D71 /* Debug configuration for PBXNativeTarget "kirp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -395,7 +395,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylas;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -407,7 +407,7 @@
 			};
 			name = Debug;
 		};
-		8CBF8CF03059F60600041D71 /* Release configuration for PBXNativeTarget "paylas" */ = {
+		8CBF8CF03059F60600041D71 /* Release configuration for PBXNativeTarget "kirp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -428,7 +428,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylas;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -440,7 +440,7 @@
 			};
 			name = Release;
 		};
-		8CBF8CF23059F60600041D71 /* Debug configuration for PBXNativeTarget "paylasTests" */ = {
+		8CBF8CF23059F60600041D71 /* Debug configuration for PBXNativeTarget "kirpTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -450,18 +450,18 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylasTests;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirpTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/paylas.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/paylas";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/kirp";
 			};
 			name = Debug;
 		};
-		8CBF8CF33059F60600041D71 /* Release configuration for PBXNativeTarget "paylasTests" */ = {
+		8CBF8CF33059F60600041D71 /* Release configuration for PBXNativeTarget "kirpTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -471,18 +471,18 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylasTests;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirpTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/paylas.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/paylas";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/kirp";
 			};
 			name = Release;
 		};
-		8CBF8CF53059F60600041D71 /* Debug configuration for PBXNativeTarget "paylasUITests" */ = {
+		8CBF8CF53059F60600041D71 /* Debug configuration for PBXNativeTarget "kirpUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -490,18 +490,18 @@
 				DEVELOPMENT_TEAM = W2XAP5LUSS;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylasUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirpUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_TARGET_NAME = paylas;
+				TEST_TARGET_NAME = kirp;
 			};
 			name = Debug;
 		};
-		8CBF8CF63059F60600041D71 /* Release configuration for PBXNativeTarget "paylasUITests" */ = {
+		8CBF8CF63059F60600041D71 /* Release configuration for PBXNativeTarget "kirpUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -509,49 +509,49 @@
 				DEVELOPMENT_TEAM = W2XAP5LUSS;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enercif.paylasUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirpUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_TARGET_NAME = paylas;
+				TEST_TARGET_NAME = kirp;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		8CBF8CCA3059F60300041D71 /* Build configuration list for PBXProject "paylas" */ = {
+		8CBF8CCA3059F60300041D71 /* Build configuration list for PBXProject "kirp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8CBF8CEC3059F60600041D71 /* Debug configuration for PBXProject "paylas" */,
-				8CBF8CED3059F60600041D71 /* Release configuration for PBXProject "paylas" */,
+				8CBF8CEC3059F60600041D71 /* Debug configuration for PBXProject "kirp" */,
+				8CBF8CED3059F60600041D71 /* Release configuration for PBXProject "kirp" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		8CBF8CEE3059F60600041D71 /* Build configuration list for PBXNativeTarget "paylas" */ = {
+		8CBF8CEE3059F60600041D71 /* Build configuration list for PBXNativeTarget "kirp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8CBF8CEF3059F60600041D71 /* Debug configuration for PBXNativeTarget "paylas" */,
-				8CBF8CF03059F60600041D71 /* Release configuration for PBXNativeTarget "paylas" */,
+				8CBF8CEF3059F60600041D71 /* Debug configuration for PBXNativeTarget "kirp" */,
+				8CBF8CF03059F60600041D71 /* Release configuration for PBXNativeTarget "kirp" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		8CBF8CF13059F60600041D71 /* Build configuration list for PBXNativeTarget "paylasTests" */ = {
+		8CBF8CF13059F60600041D71 /* Build configuration list for PBXNativeTarget "kirpTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8CBF8CF23059F60600041D71 /* Debug configuration for PBXNativeTarget "paylasTests" */,
-				8CBF8CF33059F60600041D71 /* Release configuration for PBXNativeTarget "paylasTests" */,
+				8CBF8CF23059F60600041D71 /* Debug configuration for PBXNativeTarget "kirpTests" */,
+				8CBF8CF33059F60600041D71 /* Release configuration for PBXNativeTarget "kirpTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		8CBF8CF43059F60600041D71 /* Build configuration list for PBXNativeTarget "paylasUITests" */ = {
+		8CBF8CF43059F60600041D71 /* Build configuration list for PBXNativeTarget "kirpUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8CBF8CF53059F60600041D71 /* Debug configuration for PBXNativeTarget "paylasUITests" */,
-				8CBF8CF63059F60600041D71 /* Release configuration for PBXNativeTarget "paylasUITests" */,
+				8CBF8CF53059F60600041D71 /* Debug configuration for PBXNativeTarget "kirpUITests" */,
+				8CBF8CF63059F60600041D71 /* Release configuration for PBXNativeTarget "kirpUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};

@@ -1,6 +1,6 @@
 //
 //  AppSettings.swift
-//  paylas
+//  kirp
 //
 
 import AppKit
@@ -8,20 +8,20 @@ import SwiftUI
 import KeyboardShortcuts
 
 enum AppSettings {
-    static let showsCursorKey = "paylas.showsCursor"
+    static let showsCursorKey = "kirp.showsCursor"
     static let showsCursorDefault = true
 
-    static let showsNotificationsKey = "paylas.showsNotifications"
+    static let showsNotificationsKey = "kirp.showsNotifications"
     static let showsNotificationsDefault = false
 
     static var showsNotifications: Bool {
         UserDefaults.standard.object(forKey: showsNotificationsKey) as? Bool ?? showsNotificationsDefault
     }
 
-    static let showsBorderKey = "paylas.showsBorder"
+    static let showsBorderKey = "kirp.showsBorder"
     static let showsBorderDefault = true
 
-    static let borderColorKey = "paylas.borderColor"
+    static let borderColorKey = "kirp.borderColor"
     static let borderColorDefault = Color.blue
 
     static var currentBorderColor: Color {
@@ -30,13 +30,13 @@ enum AppSettings {
 
     /// Comma-separated bundle identifiers of the apps switched off in the settings. Storing
     /// these, not the shown ones, is what makes every app visible by default.
-    static let hiddenAppsKey = "paylas.excludedApps"
+    static let hiddenAppsKey = "kirp.excludedApps"
 
     static var hiddenAppIDs: Set<String> {
         ids(from: UserDefaults.standard.string(forKey: hiddenAppsKey) ?? "")
     }
 
-    private static let lastSectionsKey = "paylas.lastSections"
+    private static let lastSectionsKey = "kirp.lastSections"
 
     /// The last confirmed section of each display, as display UUID and rect string.
     static var lastSections: [String: String] {
@@ -44,22 +44,22 @@ enum AppSettings {
         set { UserDefaults.standard.set(newValue, forKey: lastSectionsKey) }
     }
 
-    private static let penSettingsKey = "paylas.penSettings"
+    private static let penSettingsKey = "kirp.penSettings"
 
     static var penSettings: PenSettings {
         get { decoded(penSettingsKey) ?? PenSettings() }
         set { encode(newValue, penSettingsKey) }
     }
 
-    private static let zoomSettingsKey = "paylas.zoomSettings"
+    private static let zoomSettingsKey = "kirp.zoomSettings"
 
     static var zoomSettings: ZoomSettings {
         get { decoded(zoomSettingsKey) ?? ZoomSettings() }
         set { encode(newValue, zoomSettingsKey) }
     }
 
-    private static let islandPlacementKey = "paylas.islandPlacement"
-    private static let toolbarPlacementKey = "paylas.toolbarPlacement"
+    private static let islandPlacementKey = "kirp.islandPlacement"
+    private static let toolbarPlacementKey = "kirp.toolbarPlacement"
 
     static var islandPlacement: BarPlacement {
         get { decoded(islandPlacementKey) ?? BarPlacement(corner: .topLeft) }

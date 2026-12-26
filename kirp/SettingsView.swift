@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  paylas
+//  kirp
 //
 
 import SwiftUI
@@ -113,7 +113,7 @@ private nonisolated struct InstalledApp: Identifiable {
     let name: String
     let icon: NSImage
 
-    /// Apps in /Applications, /System/Applications and ~/Applications, without Paylas itself (always hidden).
+    /// Apps in /Applications, /System/Applications and ~/Applications, without Kirp itself (always hidden).
     /// Runs off the main actor, since loading every bundle and icon takes a moment.
     @concurrent static func all() async -> [InstalledApp] {
         // NSHomeDirectory() would be the sandbox container.

@@ -1,6 +1,6 @@
 //
-//  PaylasApp.swift
-//  paylas
+//  KirpApp.swift
+//  kirp
 //
 //  Created by Enis Erdem Ciftci on 15.09.26.
 //
@@ -9,11 +9,11 @@ import AppKit
 import SwiftUI
 
 @main
-struct PaylasApp: App {
+struct KirpApp: App {
     @State private var streamController = StreamController()
 
     var body: some Scene {
-        MenuBarExtra("Paylas", image: streamController.isStreaming ? "MenuBarIconOn" : "MenuBarIconOff") {
+        MenuBarExtra("Kirp", image: streamController.isStreaming ? "MenuBarIconOn" : "MenuBarIconOff") {
             MenuContent(streamController: streamController)
         }
 

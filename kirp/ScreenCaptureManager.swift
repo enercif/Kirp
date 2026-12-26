@@ -1,6 +1,6 @@
 //
 //  ScreenCaptureManager.swift
-//  paylas
+//  kirp
 //
 //  Captures a cropped region of a single display via ScreenCaptureKit and
 //  feeds the resulting sample buffers straight into the AVSampleBufferDisplayLayers
@@ -12,7 +12,7 @@ import AVFoundation
 import ScreenCaptureKit
 import os
 
-private nonisolated let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "paylas", category: "capture")
+private nonisolated let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "kirp", category: "capture")
 
 enum ScreenCaptureError: LocalizedError {
     case displayNotFound
@@ -37,7 +37,7 @@ struct CaptureContent {
 /// One manager per stream window: `start` moves a running stream to the new section, or replaces
 /// it on another display, so the display layers stay attached to a single synchronizer.
 final class ScreenCaptureManager: NSObject {
-    private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "paylas").capture")
+    private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "kirp").capture")
     private let synchronizer: AVSampleBufferRenderSynchronizer
     /// Only used on captureQueue after init.
     private nonisolated(unsafe) let receivers: [AVSampleBufferVideoRenderer.Receiver]
@@ -62,7 +62,7 @@ final class ScreenCaptureManager: NSObject {
 
     /// Builds a filter for the display matching the given NSScreen (by CGDirectDisplayID).
     /// Lists the apps to show, not the ones to hide: macOS only knows apps that have opened a
-    /// window, so a hidden app opened later would otherwise show up. Paylas itself (stream
+    /// window, so a hidden app opened later would otherwise show up. Kirp itself (stream
     /// window, border, overlay) is always hidden.
     static func content(
         for screen: NSScreen, hidingAppIDs appIDs: Set<String>, showsNotifications: Bool

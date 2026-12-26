@@ -1,6 +1,6 @@
 //
 //  StreamBorderWindow.swift
-//  paylas
+//  kirp
 //
 //  Click-through window that draws a dashed border around the captured
 //  section. The border sits just outside the capture rect so it never shows

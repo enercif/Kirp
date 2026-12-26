@@ -1,6 +1,6 @@
 //
 //  StreamWindow.swift
-//  paylas
+//  kirp
 //
 //  The floating window that mirrors a captured screen section live, meant to
 //  be dragged onto an ultrawide monitor.
@@ -23,7 +23,7 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "paylas"
+        window.title = "kirp"
         window.isReleasedWhenClosed = false
         // Normal level on purpose: Discord/Chromium window pickers only list layer-0 windows.
 
