@@ -8,6 +8,20 @@ import SwiftUI
 import KeyboardShortcuts
 
 enum AppSettings {
+    private static let finishedOnboardingKey = "kirp.finishedOnboarding"
+    private static let askedForAccessKey = "kirp.askedForAccess"
+
+    static var finishedOnboarding: Bool {
+        get { UserDefaults.standard.bool(forKey: finishedOnboardingKey) }
+        set { UserDefaults.standard.set(newValue, forKey: finishedOnboardingKey) }
+    }
+
+    /// Whether macOS has already shown its own question for the screen recording permission.
+    static var askedForAccess: Bool {
+        get { UserDefaults.standard.bool(forKey: askedForAccessKey) }
+        set { UserDefaults.standard.set(newValue, forKey: askedForAccessKey) }
+    }
+
     static let showsCursorKey = "kirp.showsCursor"
     static let showsCursorDefault = true
 

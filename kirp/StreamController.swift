@@ -32,6 +32,7 @@ final class StreamController {
     }
     private var startTask: Task<Void, Never>?
     private let selector = SectionSelectorOverlay()
+    private let onboarding = Onboarding()
 
     var isStreaming: Bool { windowController != nil }
 
@@ -71,6 +72,10 @@ final class StreamController {
     }
 
     init() {
+        onboarding.onSelectSection = { self.startSectionSelector() }
+        // The app is still launching here, too early for a window.
+        DispatchQueue.main.async { self.onboarding.showIfNeeded() }
+
         KeyboardShortcuts.onKeyUp(for: .sectionSelector) {
             self.startSectionSelector()
         }
@@ -106,6 +111,7 @@ final class StreamController {
     }
 
     private func selectSection(on screen: NSScreen, startingWith section: CGRect?) {
+        guard Onboarding.hasAccess else { return onboarding.show() }
         // The running stream's border and bars would only distract from the new selection.
         borderWindow?.orderOut(nil)
         overlayWindow?.orderOut(nil)

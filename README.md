@@ -45,8 +45,8 @@ There are no prebuilt releases yet, so build it yourself:
 
 2. Open `kirp.xcodeproj` in Xcode, let it resolve the Swift packages, and hit **Run** (`⌘R`).
 
-3. On the first stream, macOS asks for **Screen Recording** permission. Grant it under
-   _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
+3. On the first launch, a window helps you grant the **Screen Recording** permission. If you declined it before,
+   turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
 
 ### Usage
 
