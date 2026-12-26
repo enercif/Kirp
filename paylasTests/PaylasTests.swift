@@ -204,33 +204,45 @@ struct PaylasTests {
 
     @MainActor @Test func drawsErasesAndUndoes() throws {
         let screen = try #require(NSScreen.main)
-        let controller = StreamWindowController(contentSize: CGSize(width: 400, height: 200))
-        controller.fit(to: CGSize(width: 400, height: 200), on: screen)
-        controller.showWindow(nil)
-        let window = try #require(controller.window), view = controller.streamView.drawingView, tools = view.tools
+        let controller = StreamController(), tools = controller.tools, copy = StrokesView()
+        copy.frame = CGRect(x: 0, y: 0, width: 200, height: 100)
+        let window = SectionOverlayWindow(
+            rect: CGRect(x: 100, y: 100, width: 400, height: 200), screen: screen, controller: controller, streamCopy: copy
+        )
+        window.orderFrontRegardless()
         defer { window.close() }
-        #expect(view.hitTest(CGPoint(x: 200, y: 100)) == nil)
+        let view = window.drawingView
+        func inSection(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: 100 + x, y: 100 + y) }
+        let center = CGPoint(x: 300, y: screen.frame.height - 200)
+        window.update(mouse: center)
+        #expect(window.ignoresMouseEvents && window.model.isMouseNear)
 
         controller.isDrawing = true
         #expect(tools.tool == .pen)
-        // The second one lies in the invisible title bar.
-        try drag([CGPoint(x: 100, y: 50), CGPoint(x: 200, y: 50), CGPoint(x: 300, y: 50)], in: window)
-        try drag([CGPoint(x: 150, y: 190), CGPoint(x: 300, y: 190)], in: window)
+        window.update(mouse: center)
+        #expect(!window.ignoresMouseEvents)
+        window.update(mouse: .zero)
+        #expect(window.ignoresMouseEvents)
+
+        try drag([inSection(100, 100), inSection(200, 100), inSection(300, 100)], in: window)
+        try drag([inSection(150, 150), inSection(300, 150)], in: window)
         #expect(view.strokes.map(\.points.count) == [3, 2])
 
-        // Drawings scale with the window.
-        let width = view.strokes[0].layer.lineWidth
-        window.setContentSize(CGSize(width: 800, height: 400))
-        view.layoutSubtreeIfNeeded()
-        #expect(abs(view.strokes[0].layer.lineWidth - 2 * width) < 0.01)
-        #expect(try #require(view.strokes[0].layer.path).boundingBox.minX == 200)
+        // The stream window shows the same, at its own size.
+        #expect(copy.strokes == view.strokes)
+        let shape = try #require(copy.shapes[view.strokes[0].id])
+        #expect(try #require(shape.path).boundingBox.minX == 50)
+        let width = shape.lineWidth
+        copy.setFrameSize(CGSize(width: 400, height: 200))
+        copy.layout()
+        #expect(abs(shape.lineWidth - 2 * width) < 0.01)
 
         // Crosses only the first stroke, between two mouse positions.
         tools.select(.eraser)
-        try drag([CGPoint(x: 500, y: 20), CGPoint(x: 500, y: 200)], in: window)
+        try drag([inSection(250, 60), inSection(250, 130)], in: window)
         #expect(view.strokes.map(\.points.count) == [2])
         view.deleteAll()
-        #expect(view.strokes.isEmpty)
+        #expect(view.strokes.isEmpty && copy.shapes.isEmpty)
         view.undo()
         #expect(view.strokes.map(\.points.count) == [2])
         let commandZ = try #require(NSEvent.keyEvent(
@@ -241,23 +253,50 @@ struct PaylasTests {
         #expect(view.strokes.map(\.points.count) == [3, 2])
 
         tools.select(.laser)
-        try drag([CGPoint(x: 100, y: 100), CGPoint(x: 200, y: 100)], in: window)
-        #expect(view.strokes.count == 2)
+        try drag([inSection(100, 100), inSection(200, 100)], in: window)
+        #expect(view.strokes.count == 2 && copy.strokes.count == 2)
 
         // Drawings outlive the toolbar, but not the section.
         controller.isDrawing = false
-        #expect(tools.tool == nil && view.strokes.count == 2)
-        view.reset()
-        view.undo()
-        #expect(view.strokes.isEmpty)
+        #expect(tools.tool == nil && copy.strokes.count == 2)
+        _ = DrawingView(tools: tools, streamCopy: copy)
+        #expect(copy.strokes.isEmpty)
     }
 
-    @MainActor @Test func toolbarSitsBelowAboveOrOnTheStreamWindow() {
-        let area = CGRect(x: 0, y: 70, width: 900, height: 500), size = CGSize(width: 300, height: 48)
-        func frame(_ window: CGRect) -> CGRect { DrawingToolbarPanel.frame(size: size, beside: window, in: area) }
-        #expect(frame(CGRect(x: 200, y: 200, width: 400, height: 200)) == CGRect(x: 250, y: 144, width: 300, height: 48))
-        #expect(frame(CGRect(x: 200, y: 80, width: 400, height: 200)).minY == 288)
-        #expect(frame(CGRect(x: 200, y: 80, width: 400, height: 480)).minY == 88)
-        #expect(frame(CGRect(x: 800, y: 200, width: 400, height: 200)).maxX == 900)
+    private static let area = CGRect(x: 0, y: 30, width: 900, height: 500)
+
+    @MainActor @Test func barsDockAtTheClosestCornerAndEdge() {
+        let section = CGRect(x: 100, y: 100, width: 600, height: 300)
+        func dropped(_ x: CGFloat, _ y: CGFloat) -> BarPlacement { BarPlacement(droppedAt: CGPoint(x: x, y: y), in: section) }
+        #expect(dropped(200, 110) == BarPlacement(corner: .topLeft))
+        #expect(dropped(110, 200) == BarPlacement(corner: .topLeft, isVertical: true))
+        #expect(dropped(690, 300) == BarPlacement(corner: .bottomRight, isVertical: true))
+        #expect(dropped(200, 390).frame(length: 200, in: section, area: Self.area) == CGRect(x: 110, y: 350, width: 200, height: 40))
+        #expect(dropped(690, 300).frame(length: 200, in: section, area: Self.area) == CGRect(x: 650, y: 190, width: 40, height: 200))
+    }
+
+    @MainActor @Test func barsThatDoNotFitDockOutsideButOnTheScreen() {
+        let section = CGRect(x: 100, y: 100, width: 150, height: 100)
+        func frame(_ corner: BarPlacement.Corner, _ isVertical: Bool = false) -> CGRect {
+            BarPlacement(corner: corner, isVertical: isVertical).frame(length: 200, in: section, area: Self.area)
+        }
+        #expect(frame(.topLeft) == CGRect(x: 100, y: 50, width: 200, height: 40))
+        #expect(frame(.bottomRight) == CGRect(x: 50, y: 210, width: 200, height: 40))
+        #expect(frame(.topRight, true) == CGRect(x: 260, y: 100, width: 40, height: 200))
+        let atTheEdge = BarPlacement(corner: .topLeft).frame(length: 200, in: section.offsetBy(dx: -100, dy: -70), area: Self.area)
+        #expect(Self.area.contains(atTheEdge))
+    }
+
+    @MainActor @Test func barsGiveWayClockwise() {
+        let section = CGRect(x: 100, y: 100, width: 700, height: 300)
+        func avoiding(_ bar: BarPlacement, _ other: BarPlacement, in section: CGRect) -> BarPlacement {
+            bar.avoiding(other, length: 136, otherLength: 493, in: section, area: Self.area)
+        }
+        let topLeft = BarPlacement(corner: .topLeft)
+        #expect(avoiding(topLeft, topLeft, in: section) == BarPlacement(corner: .topRight))
+        #expect(avoiding(topLeft, BarPlacement(corner: .topLeft, isVertical: true), in: section).corner == .topRight)
+        // Both fit in the upper row of a wide section, but not of a narrow one.
+        let narrow = CGRect(x: 100, y: 100, width: 520, height: 300)
+        #expect(avoiding(BarPlacement(corner: .topRight), topLeft, in: narrow) == BarPlacement(corner: .bottomRight))
     }
 }

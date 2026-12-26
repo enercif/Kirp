@@ -22,12 +22,14 @@ final class StreamController {
     private var windowController: StreamWindowController?
     private var captureManager: ScreenCaptureManager?
     private var borderWindow: StreamBorderWindow?
+    private var overlayWindow: SectionOverlayWindow?
+    let tools = DrawingTools()
     private var streamDisplayID: CGDirectDisplayID?
     private var lastSections = AppSettings.lastSections {
         didSet { AppSettings.lastSections = lastSections }
     }
     private var startTask: Task<Void, Never>?
-    private let overlay = SectionSelectorOverlay()
+    private let selector = SectionSelectorOverlay()
 
     var isStreaming: Bool { windowController != nil }
 
@@ -37,8 +39,11 @@ final class StreamController {
         didSet { windowController?.streamView.isBlurred = isBlurred }
     }
 
+    /// Opens the toolbar and starts with the pen. The drawings stay when it is closed again.
     var isDrawing = false {
-        didSet { windowController?.isDrawing = isDrawing }
+        didSet {
+            if isDrawing != oldValue { tools.tool = isDrawing ? .pen : nil }
+        }
     }
 
     init() {
@@ -71,11 +76,13 @@ final class StreamController {
     }
 
     private func selectSection(on screen: NSScreen, startingWith section: CGRect?) {
-        // The running stream's border would only distract from the new selection.
+        // The running stream's border and bars would only distract from the new selection.
         borderWindow?.orderOut(nil)
-        overlay.present(on: screen, section: section) { rect in
+        overlayWindow?.orderOut(nil)
+        selector.present(on: screen, section: section) { rect in
             guard let rect else {
                 self.borderWindow?.orderFrontRegardless()
+                self.overlayWindow?.orderFrontRegardless()
                 return
             }
             if let uuid = screen.displayUUID { self.lastSections[uuid] = NSStringFromRect(rect) }
@@ -89,6 +96,8 @@ final class StreamController {
         captureManager = nil
         borderWindow?.close()
         borderWindow = nil
+        overlayWindow?.close()
+        overlayWindow = nil
         isBlurred = false
         isDrawing = false
         // Cleared before closing, because closing re-enters here via windowWillClose.
@@ -128,13 +137,20 @@ final class StreamController {
                 try Task.checkCancellation()
                 // Only now, so a reused window doesn't show the old section in the new ratio.
                 windowController.fit(to: rect.size, on: screen)
-                windowController.streamView.drawingView.reset()
                 windowController.showWindow(nil)
 
                 self.borderWindow?.close()
-                let borderWindow = StreamBorderWindow(rect: rect, screen: screen)
+                let borderWindow = StreamBorderWindow(rect: rect, screen: screen, controller: self)
                 borderWindow.orderFrontRegardless()
                 self.borderWindow = borderWindow
+
+                // A new one starts without drawings: the old ones belong to the old section.
+                self.overlayWindow?.close()
+                let overlayWindow = SectionOverlayWindow(
+                    rect: rect, screen: screen, controller: self, streamCopy: windowController.streamView.strokesView
+                )
+                overlayWindow.orderFrontRegardless()
+                self.overlayWindow = overlayWindow
             } catch {
                 guard !Task.isCancelled else { return }
                 logger.error("Stream could not be started: \(error.localizedDescription, privacy: .public)")
@@ -146,8 +162,6 @@ final class StreamController {
 
     private func makeWindowController(contentSize: CGSize) -> StreamWindowController {
         let windowController = StreamWindowController(contentSize: contentSize)
-        windowController.streamView.onToggleBlur = { self.isBlurred.toggle() }
-        windowController.streamView.onToggleDrawing = { self.isDrawing.toggle() }
         windowController.onWindowClosed = { self.stopStream() }
         return windowController
     }

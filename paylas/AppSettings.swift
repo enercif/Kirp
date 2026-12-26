@@ -47,11 +47,29 @@ enum AppSettings {
     private static let penSettingsKey = "paylas.penSettings"
 
     static var penSettings: PenSettings {
-        get {
-            UserDefaults.standard.data(forKey: penSettingsKey)
-                .flatMap { try? JSONDecoder().decode(PenSettings.self, from: $0) } ?? PenSettings()
-        }
-        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: penSettingsKey) }
+        get { decoded(penSettingsKey) ?? PenSettings() }
+        set { encode(newValue, penSettingsKey) }
+    }
+
+    private static let islandPlacementKey = "paylas.islandPlacement"
+    private static let toolbarPlacementKey = "paylas.toolbarPlacement"
+
+    static var islandPlacement: BarPlacement {
+        get { decoded(islandPlacementKey) ?? BarPlacement(corner: .topLeft) }
+        set { encode(newValue, islandPlacementKey) }
+    }
+
+    static var toolbarPlacement: BarPlacement {
+        get { decoded(toolbarPlacementKey) ?? BarPlacement(corner: .bottomLeft) }
+        set { encode(newValue, toolbarPlacementKey) }
+    }
+
+    private static func decoded<Value: Decodable>(_ key: String) -> Value? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(Value.self, from: $0) }
+    }
+
+    private static func encode(_ value: some Encodable, _ key: String) {
+        UserDefaults.standard.set(try? JSONEncoder().encode(value), forKey: key)
     }
 
     static func ids(from rawValue: String) -> Set<String> {

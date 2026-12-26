@@ -2,8 +2,8 @@
 //  DrawingView.swift
 //  paylas
 //
-//  Pen, eraser and laser pointer on top of the mirrored section. Part of the
-//  stream window, so viewers see the drawings.
+//  Pen, eraser and laser pointer on top of the captured section. Paylas' own
+//  windows are never captured, so the stream window shows a copy of the strokes.
 //
 
 import AppKit
@@ -49,54 +49,123 @@ final class DrawingTools {
     }
 }
 
-final class DrawingView: NSView {
-    /// Points and width are fractions of the view's width, so drawings scale with the window.
-    struct Stroke {
-        var points: [CGPoint]
-        let width: CGFloat
-        let layer = CAShapeLayer()
+/// Points and width are fractions of the view's width, so drawings scale with the view.
+struct Stroke: Identifiable, Equatable {
+    let id = UUID()
+    var points: [CGPoint]
+    let width: CGFloat
+    let color: NSColor
+    var glows = false
 
-        /// Runs through the midpoints with the points as control points, which rounds off the corners.
-        func path(scale: CGFloat) -> CGPath {
-            let points = points.map { CGPoint(x: $0.x * scale, y: $0.y * scale) }
-            let path = CGMutablePath()
-            path.move(to: points[0])
-            for (point, next) in zip(points.dropFirst(), points.dropFirst(2)) {
-                path.addQuadCurve(to: CGPoint(x: (point.x + next.x) / 2, y: (point.y + next.y) / 2), control: point)
-            }
-            // The offset makes a single click a dot: an empty line would not be drawn.
-            path.addLine(to: CGPoint(x: points[points.count - 1].x + 0.01, y: points[points.count - 1].y))
-            return path
+    /// Runs through the midpoints with the points as control points, which rounds off the corners.
+    func path(scale: CGFloat) -> CGPath {
+        let points = points.map { CGPoint(x: $0.x * scale, y: $0.y * scale) }
+        let path = CGMutablePath()
+        path.move(to: points[0])
+        for (point, next) in zip(points.dropFirst(), points.dropFirst(2)) {
+            path.addQuadCurve(to: CGPoint(x: (point.x + next.x) / 2, y: (point.y + next.y) / 2), control: point)
         }
+        // The offset makes a single click a dot: an empty line would not be drawn.
+        path.addLine(to: CGPoint(x: points[points.count - 1].x + 0.01, y: points[points.count - 1].y))
+        return path
+    }
+}
 
-        func updateLayer(scale: CGFloat) {
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            layer.path = path(scale: scale)
-            layer.lineWidth = width * scale
-            CATransaction.commit()
+/// Only shows strokes, once over the section and once in the stream window.
+final class StrokesView: NSView {
+    private static let fadeDuration: CFTimeInterval = 1
+
+    private(set) var shapes: [Stroke.ID: CAShapeLayer] = [:]
+
+    var strokes: [Stroke] = [] {
+        didSet {
+            let old = Dictionary(uniqueKeysWithValues: oldValue.map { ($0.id, $0) })
+            Self.withoutAnimation {
+                for id in Set(old.keys).subtracting(strokes.map(\.id)) { shapes.removeValue(forKey: id)?.removeFromSuperlayer() }
+                for stroke in strokes where old[stroke.id] != stroke { update(stroke) }
+            }
         }
     }
 
+    init() {
+        super.init(frame: .zero)
+        wantsLayer = true
+        layerUsesCoreImageFilters = true
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    override func layout() {
+        super.layout()
+        Self.withoutAnimation { strokes.forEach(update) }
+    }
+
+    private func update(_ stroke: Stroke) {
+        let shape = shapes[stroke.id] ?? makeShape(for: stroke)
+        shape.path = stroke.path(scale: bounds.width)
+        shape.lineWidth = stroke.width * bounds.width
+    }
+
+    private func makeShape(for stroke: Stroke) -> CAShapeLayer {
+        let shape = CAShapeLayer()
+        shape.fillColor = nil
+        shape.strokeColor = stroke.color.cgColor
+        shape.lineCap = .round
+        shape.lineJoin = .round
+        shape.contentsScale = window?.backingScaleFactor ?? 2
+        if stroke.glows {
+            shape.shadowColor = stroke.color.cgColor
+            shape.shadowOpacity = 1
+            shape.shadowRadius = 5
+            shape.shadowOffset = .zero
+        }
+        layer?.addSublayer(shape)
+        shapes[stroke.id] = shape
+        return shape
+    }
+
+    /// Lets go of the shape, so that it outlives its stroke until it has faded out.
+    func fadeOut(_ stroke: Stroke) {
+        guard let shape = shapes.removeValue(forKey: stroke.id) else { return }
+        CATransaction.begin()
+        CATransaction.setCompletionBlock { shape.removeFromSuperlayer() }
+        let fade = CABasicAnimation(keyPath: "opacity")
+        fade.fromValue = 1
+        fade.toValue = 0
+        fade.duration = Self.fadeDuration
+        // Stays invisible until the completion block has removed it.
+        fade.fillMode = .forwards
+        fade.isRemovedOnCompletion = false
+        shape.add(fade, forKey: "fade")
+        CATransaction.commit()
+    }
+
+    private static func withoutAnimation(_ change: () -> Void) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        change()
+        CATransaction.commit()
+    }
+}
+
+final class DrawingView: NSView {
     private static let eraserRadius: CGFloat = 6
     /// In millimetres, like the pen.
     private static let laserLineWidth: CGFloat = 1.5
     private static let laserDotWidth: CGFloat = 4
-    private static let laserFade: CFTimeInterval = 1
 
     let tools: DrawingTools
     /// Called with true when the mouse goes down to draw and with false when it is released.
     var onDrawing: ((Bool) -> Void)?
 
-    private let strokesLayer = CALayer()
-    private(set) var strokes: [Stroke] = [] {
-        didSet {
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            strokesLayer.sublayers = strokes.map(\.layer)
-            CATransaction.commit()
-        }
-    }
+    /// Its own and the one in the stream window.
+    private let copies: [StrokesView]
+    private(set) var strokes: [Stroke] = [] { didSet { updateCopies() } }
+    private var laser: Stroke? { didSet { updateCopies() } }
     /// The strokes before each step.
     private var history: [[Stroke]] = []
 
@@ -104,18 +173,23 @@ final class DrawingView: NSView {
     private var dragTool: DrawingTool?
     private var dragPoint = CGPoint.zero
     private var hasErased = false
-    private var laser: Stroke?
 
-    init(tools: DrawingTools) {
+    init(tools: DrawingTools, streamCopy: StrokesView) {
         self.tools = tools
+        let own = StrokesView()
+        copies = [own, streamCopy]
         super.init(frame: .zero)
-        wantsLayer = true
-        layerUsesCoreImageFilters = true
-        layer?.addSublayer(strokesLayer)
+        own.autoresizingMask = [.width, .height]
+        addSubview(own)
+        streamCopy.strokes = []
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    private func updateCopies() {
+        for copy in copies { copy.strokes = strokes + (laser.map { [$0] } ?? []) }
     }
 
     // MARK: Editing
@@ -123,8 +197,6 @@ final class DrawingView: NSView {
     func undo() {
         guard dragTool == nil, let last = history.popLast() else { return }
         strokes = last
-        // The window may have been resized since these were last shown.
-        needsLayout = true
     }
 
     func deleteAll() {
@@ -133,25 +205,14 @@ final class DrawingView: NSView {
         strokes = []
     }
 
-    /// Starts over for a new section, without a way back.
-    func reset() {
-        strokes = []
-        history = []
-    }
-
-    override func layout() {
-        super.layout()
-        for stroke in strokes { stroke.updateLayer(scale: bounds.width) }
-    }
-
     // MARK: Mouse
 
-    // Without a tool the view is only looked at, and dragging moves the window.
+    // Without a tool the view is only looked at.
     override func hitTest(_ point: NSPoint) -> NSView? {
         tools.tool == nil ? nil : super.hitTest(point)
     }
 
-    override var mouseDownCanMoveWindow: Bool { tools.tool == nil }
+    override var mouseDownCanMoveWindow: Bool { false }
     override var acceptsFirstResponder: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
@@ -173,13 +234,9 @@ final class DrawingView: NSView {
         case .eraser:
             erase(to: dragPoint)
         case .laser:
-            let stroke = stroke(at: dragPoint, width: tools.pen.laserDrawsLine ? Self.laserLineWidth : Self.laserDotWidth, color: .systemRed)
-            stroke.layer.shadowColor = NSColor.systemRed.cgColor
-            stroke.layer.shadowOpacity = 1
-            stroke.layer.shadowRadius = 5
-            stroke.layer.shadowOffset = .zero
-            layer?.addSublayer(stroke.layer)
-            laser = stroke
+            var dot = stroke(at: dragPoint, width: tools.pen.laserDrawsLine ? Self.laserLineWidth : Self.laserDotWidth, color: .systemRed)
+            dot.glows = true
+            laser = dot
         }
     }
 
@@ -188,12 +245,10 @@ final class DrawingView: NSView {
         switch dragTool {
         case .pen:
             strokes[strokes.count - 1].points.append(normalized(point))
-            strokes[strokes.count - 1].updateLayer(scale: bounds.width)
         case .eraser:
             erase(to: point)
         case .laser:
             if tools.pen.laserDrawsLine { laser?.points.append(normalized(point)) } else { laser?.points = [normalized(point)] }
-            laser?.updateLayer(scale: bounds.width)
         case nil:
             break
         }
@@ -203,9 +258,7 @@ final class DrawingView: NSView {
     override func mouseUp(with event: NSEvent) {
         guard dragTool != nil else { return }
         dragTool = nil
-        if let layer = laser?.layer {
-            if tools.pen.laserDrawsLine { fadeOut(layer) } else { layer.removeFromSuperlayer() }
-        }
+        if let laser, tools.pen.laserDrawsLine { copies.forEach { $0.fadeOut(laser) } }
         laser = nil
         onDrawing?(false)
     }
@@ -216,14 +269,7 @@ final class DrawingView: NSView {
 
     private func stroke(at point: CGPoint, width: CGFloat, color: NSColor) -> Stroke {
         let pointsPerMillimeter = (window?.screen ?? .main)?.pointsPerMillimeter ?? NSScreen.defaultPointsPerMillimeter
-        let stroke = Stroke(points: [normalized(point)], width: width * pointsPerMillimeter / bounds.width)
-        stroke.layer.fillColor = nil
-        stroke.layer.strokeColor = color.cgColor
-        stroke.layer.lineCap = .round
-        stroke.layer.lineJoin = .round
-        stroke.layer.contentsScale = window?.backingScaleFactor ?? 2
-        stroke.updateLayer(scale: bounds.width)
-        return stroke
+        return Stroke(points: [normalized(point)], width: width * pointsPerMillimeter / bounds.width, color: color)
     }
 
     /// Removes every stroke between the last mouse position and this one. One drag is one step to undo.
@@ -242,20 +288,6 @@ final class DrawingView: NSView {
         if !hasErased { history.append(strokes) }
         hasErased = true
         strokes = remaining
-    }
-
-    private func fadeOut(_ layer: CALayer) {
-        CATransaction.begin()
-        CATransaction.setCompletionBlock { layer.removeFromSuperlayer() }
-        let fade = CABasicAnimation(keyPath: "opacity")
-        fade.fromValue = 1
-        fade.toValue = 0
-        fade.duration = Self.laserFade
-        // Stays invisible until the completion block has removed it.
-        fade.fillMode = .forwards
-        fade.isRemovedOnCompletion = false
-        layer.add(fade, forKey: "fade")
-        CATransaction.commit()
     }
 
     // MARK: Keyboard
