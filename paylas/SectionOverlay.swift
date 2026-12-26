@@ -187,13 +187,16 @@ final class SectionOverlayWindow: NSPanel {
         CGPoint(x: (point.x - model.section.minX) / model.section.width, y: (model.section.maxY - point.y) / model.section.height)
     }
 
-    /// While the zoom keys are held, neither the pen nor the app below gets clicks and scrolling.
+    /// While the zoom keys are held, the app below gets neither clicks nor scrolling.
     override func sendEvent(_ event: NSEvent) {
         let mouse = CGPoint(x: event.locationInWindow.x, y: frame.height - event.locationInWindow.y)
-        let isHeld = event.modifierFlags.intersection([.control, .option, .shift, .command]) == [.control, .option]
-        guard controller.isZooming, isHeld, model.section.contains(mouse), !model.isBar(at: mouse) else { return super.sendEvent(event) }
+        guard controller.isZooming, model.section.contains(mouse), !model.isBar(at: mouse) else { return super.sendEvent(event) }
         switch event.type {
+        case .magnify:
+            // A trackpad, or a mouse tool like LinearMouse that turns scrolling with ⌃ into this and drops the keys.
+            controller.zoom.scale(by: 1 + event.magnification, around: fraction(mouse))
         case .scrollWheel:
+            guard event.modifierFlags.intersection([.control, .option, .shift, .command]) == [.control, .option] else { return }
             // Stops with the fingers instead of rolling out.
             guard event.momentumPhase.isEmpty else { return }
             // Up zooms in, no matter which way content scrolls.
