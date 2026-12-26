@@ -115,12 +115,15 @@ final class StreamController {
                 let captureManager = self.captureManager ?? makeCaptureManager(displayLayer: windowController.displayLayer)
                 self.captureManager = captureManager
                 try await captureManager.start(
+                    displayID: screen.displayID,
                     filter: filter,
                     updatedFilter: currentFilter,
                     cropRect: rect.flipped(inContainerHeight: screen.frame.height),
                     scale: screen.backingScaleFactor,
                     showsCursor: UserDefaults.standard.object(forKey: AppSettings.showsCursorKey) as? Bool ?? AppSettings.showsCursorDefault
                 )
+                // A newer selection or a stop came in while the running stream was updated.
+                try Task.checkCancellation()
                 // Only now, so a reused window doesn't show the old section in the new ratio.
                 windowController.fit(to: rect.size, on: screen)
                 windowController.streamView.drawingView.reset()

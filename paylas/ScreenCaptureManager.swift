@@ -25,14 +25,15 @@ enum ScreenCaptureError: LocalizedError {
     }
 }
 
-/// One manager per stream window: `start` replaces a running stream, so the
-/// display layer stays attached to a single synchronizer.
+/// One manager per stream window: `start` moves a running stream to the new section, or replaces
+/// it on another display, so the display layer stays attached to a single synchronizer.
 final class ScreenCaptureManager: NSObject {
     private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "paylas").capture")
     private let synchronizer: AVSampleBufferRenderSynchronizer
     /// Only used on captureQueue after init.
     private nonisolated(unsafe) let receiver: AVSampleBufferVideoRenderer.Receiver
     private var stream: SCStream?
+    private var displayID: CGDirectDisplayID?
     private var filterUpdates: Task<Void, Never>?
     /// Called on the main actor when the stream dies on its own (permission revoked, display gone).
     var onUnexpectedStop: ((Error) -> Void)?
@@ -67,11 +68,9 @@ final class ScreenCaptureManager: NSObject {
     ///   - cropRect: The capture region in points, in the display's own top-left-origin
     ///     coordinate space (not the global desktop space).
     func start(
-        filter: SCContentFilter, updatedFilter: @escaping () async throws -> SCContentFilter,
+        displayID: CGDirectDisplayID?, filter: SCContentFilter, updatedFilter: @escaping () async throws -> SCContentFilter,
         cropRect: CGRect, scale: CGFloat, showsCursor: Bool
     ) async throws {
-        stop()
-
         let configuration = SCStreamConfiguration()
         configuration.sourceRect = cropRect
         configuration.width = max(2, Int(cropRect.width * scale))
@@ -80,6 +79,18 @@ final class ScreenCaptureManager: NSObject {
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
         configuration.queueDepth = 5
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: 60)
+
+        // The filter only depends on the display and keeps itself up to date.
+        if let stream, displayID == self.displayID {
+            do {
+                try await stream.updateConfiguration(configuration)
+                return
+            } catch {
+                logger.error("Section could not be updated, restarting: \(error.localizedDescription, privacy: .public)")
+                try Task.checkCancellation()
+            }
+        }
+        stop()
 
         let stream = SCStream(filter: filter, configuration: configuration, delegate: self)
         try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: captureQueue)
@@ -91,6 +102,7 @@ final class ScreenCaptureManager: NSObject {
             throw CancellationError()
         }
         self.stream = stream
+        self.displayID = displayID
         filterUpdates = Task {
             var shown = Self.shownProcesses(filter)
             while !Task.isCancelled {
