@@ -42,13 +42,21 @@
 
 kirp needs macOS 27 or later.
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask enercif/tap/kirp
+```
+
+kirp is not notarized by Apple yet, so the cask removes the quarantine flag that would make macOS block the first launch.
+
+Or by hand:
+
 1. Download the latest version from [Releases](https://github.com/enercif/kirp/releases/latest), unzip it and move `kirp.app` to your **Applications** folder.
 
-2. Open kirp. The app is not notarized by Apple yet, so macOS blocks the first launch. Go to
-   _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
+2. Open kirp. macOS blocks the first launch. Go to _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
 
-3. On the first launch, a window helps you grant the **Screen Recording** permission, the only one kirp needs. If you
-   declined it before, turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp.
+On the first launch, a window helps you grant the **Screen Recording** permission, the only one kirp needs. If you declined it before, turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp. Until kirp is notarized, macOS may ask for it again after an update.
 
 ### Usage
 
@@ -102,7 +110,7 @@ You need Xcode 27.
 
 ## Roadmap
 
-- [ ] **Notarized builds**, maybe with a Homebrew cask
+- [ ] **Notarized builds**
 
 ## Acknowledgements
 
