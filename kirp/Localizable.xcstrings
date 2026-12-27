@@ -33,6 +33,12 @@
             "value" : "%@, klik om te wijzigen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, kliknij, aby zmienić"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -77,6 +83,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, klik met de rechtermuisknop om te wijzigen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, kliknij prawym przyciskiem, aby zmienić"
           }
         },
         "pt-BR" : {
@@ -125,6 +137,12 @@
             "value" : "Gebied aanpassen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostosuj obszar"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schermopname toestaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na nagrywanie ekranu"
           }
         },
         "pt-BR" : {
@@ -217,6 +241,12 @@
             "value" : "Sta toe…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -261,6 +291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream vervagen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmyj transmisję"
           }
         },
         "pt-BR" : {
@@ -309,6 +345,12 @@
             "value" : "Rand"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -353,6 +395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kleur van de rand"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolor ramki"
           }
         },
         "pt-BR" : {
@@ -401,6 +449,12 @@
             "value" : "Opname"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przechwytywanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,6 +499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wijzig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmień"
           }
         },
         "pt-BR" : {
@@ -493,6 +553,12 @@
             "value" : "Kies een eigen kleur"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz własny kolor"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klik rechtsboven op dit symbool en dan op ‘Gebied selecteren’, of druk op %@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknij tę ikonę w prawym górnym rogu, a następnie „Wybierz obszar”, lub naciśnij %@."
           }
         },
         "pt-BR" : {
@@ -585,6 +657,12 @@
             "value" : "Klik rechtsboven op dit symbool en dan op ‘Gebied selecteren’."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknij tę ikonę w prawym górnym rogu, a następnie „Wybierz obszar”."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kleur %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolor %lld"
           }
         },
         "pt-BR" : {
@@ -677,6 +761,12 @@
             "value" : "Bevestig"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potwierdź"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -721,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Huidig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bieżące"
           }
         },
         "pt-BR" : {
@@ -769,6 +865,12 @@
             "value" : "Eigen kleur"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Własny kolor"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -813,6 +915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijder"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń"
           }
         },
         "pt-BR" : {
@@ -861,6 +969,12 @@
             "value" : "Verwijder alles"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń wszystko"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -905,6 +1019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep om te verplaatsen, houd ⇧ ingedrukt om vrij te plaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeciągnij, aby przesunąć; przytrzymaj ⇧, aby umieścić dowolnie"
           }
         },
         "pt-BR" : {
@@ -953,6 +1073,12 @@
             "value" : "Tekenen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rysowanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -997,6 +1123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gum"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gumka"
           }
         },
         "pt-BR" : {
@@ -1045,6 +1177,12 @@
             "value" : "Volgt de muis"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podąża za myszą"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1089,6 +1227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volgt de muis alleen terwijl je ⌃⌥ ingedrukt houdt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podąża za myszą tylko przy przytrzymanych ⌃⌥"
           }
         },
         "pt-BR" : {
@@ -1137,6 +1281,12 @@
             "value" : "Vrij"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dowolne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Algemeen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogólne"
           }
         },
         "pt-BR" : {
@@ -1232,6 +1388,12 @@
             "value" : "Zonder deze toestemming kan Kirp het gebied niet zien. Kirp zelf bewaart of verstuurt niets. Daarna moet Kirp opnieuw worden gestart, macOS biedt dat aan."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tego uprawnienia Kirp nie widzi obszaru. Kirp niczego nie zapisuje ani nie wysyła. Potem trzeba ponownie uruchomić Kirp, macOS to zaproponuje."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1276,6 +1438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp zelf bewaart of verstuurt niets."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp niczego nie zapisuje ani nie wysyła."
           }
         },
         "pt-BR" : {
@@ -1324,6 +1492,12 @@
             "value" : "Kirp staat in de menubalk"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp działa na pasku menu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1368,6 +1542,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp toont een gebied van je scherm live in een venster. Dat venster kies je als je je scherm deelt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp odtwarza na żywo obszar ekranu w oknie. Wybierz to okno podczas udostępniania ekranu."
           }
         },
         "pt-BR" : {
@@ -1416,6 +1596,12 @@
             "value" : "Laserpointer: punt"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wskaźnik laserowy: punkt"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1460,6 +1646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laserpointer: lijn"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wskaźnik laserowy: linia"
           }
         },
         "pt-BR" : {
@@ -1508,6 +1700,12 @@
             "value" : "Grootte van het vergrootglas"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmiar lupy"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1552,6 +1750,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergrootglas bij de muis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupa przy myszy"
           }
         },
         "pt-BR" : {
@@ -1600,6 +1804,12 @@
             "value" : "Vergrootglas"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupa"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1644,6 +1854,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hele stream vergroten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiększ całą transmisję"
           }
         },
         "pt-BR" : {
@@ -1692,6 +1908,12 @@
             "value" : "Verplaats balk"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń pasek"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1736,6 +1958,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nieuwe streams starten dan met het venster op de voorgrond. Gebruik voor de huidige stream de pin in de balk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe transmisje będą zaczynać się z oknem na wierzchu. Dla bieżącej transmisji użyj pinezki na pasku."
           }
         },
         "pt-BR" : {
@@ -1784,6 +2012,12 @@
             "value" : "Geen apps gevonden"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono aplikacji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1828,6 +2062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meldingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiadomienia"
           }
         },
         "pt-BR" : {
@@ -1876,6 +2116,12 @@
             "value" : "Pen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pióro"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1920,6 +2166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Streamvenster vastzetten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypnij okno transmisji"
           }
         },
         "pt-BR" : {
@@ -1968,6 +2220,12 @@
             "value" : "Stop"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakończ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2012,6 +2270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zet terug op 1×. Houd ⌃⌥ ingedrukt en scrol om te zoomen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć 1×. Przytrzymaj ⌃⌥ i przewijaj, aby powiększać"
           }
         },
         "pt-BR" : {
@@ -2060,6 +2324,12 @@
             "value" : "Klik met de rechtermuisknop om te wijzigen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknij prawym przyciskiem, aby zmienić"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2104,6 +2374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scherm delen mislukt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się udostępnić ekranu"
           }
         },
         "pt-BR" : {
@@ -2152,6 +2428,12 @@
             "value" : "Schermopname is toegestaan"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagrywanie ekranu jest dozwolone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2196,6 +2478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoek apps"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szukaj aplikacji"
           }
         },
         "pt-BR" : {
@@ -2244,6 +2532,12 @@
             "value" : "Eerste gebied selecteren"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz pierwszy obszar"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2288,6 +2582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gebied selecteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz obszar"
           }
         },
         "pt-BR" : {
@@ -2336,6 +2636,12 @@
             "value" : "Instellingen…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2380,6 +2686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deel alleen een deel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij tylko fragment"
           }
         },
         "pt-BR" : {
@@ -2428,6 +2740,12 @@
             "value" : "Toetscombinaties"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skróty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2472,6 +2790,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon een stippellijn rond het gebied"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuj przerywaną ramkę wokół obszaru"
           }
         },
         "pt-BR" : {
@@ -2520,6 +2844,12 @@
             "value" : "Toon in stream"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuj w transmisji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2564,6 +2894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon muisaanwijzer in de stream"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuj wskaźnik myszy w transmisji"
           }
         },
         "pt-BR" : {
@@ -2612,6 +2948,12 @@
             "value" : "Stop met tekenen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakończ rysowanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2656,6 +2998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergrootglas uitschakelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłącz lupę"
           }
         },
         "pt-BR" : {
@@ -2704,6 +3052,12 @@
             "value" : "Stop stream"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakończ transmisję"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2748,6 +3102,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Streamvenster"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okno transmisji"
           }
         },
         "pt-BR" : {
@@ -2796,6 +3156,12 @@
             "value" : "Het geselecteerde scherm is niet gevonden voor de opname."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono wybranego ekranu do nagrywania."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2840,6 +3206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dikte"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grubość"
           }
         },
         "pt-BR" : {
@@ -2888,6 +3260,12 @@
             "value" : "Stream weer scherp maken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłącz rozmycie transmisji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2932,6 +3310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herstel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofnij"
           }
         },
         "pt-BR" : {
@@ -2980,6 +3364,12 @@
             "value" : "Streamvenster losmaken"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odepnij okno transmisji"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3024,6 +3414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laatste gebied gebruiken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj ostatniego obszaru"
           }
         },
         "pt-BR" : {
@@ -3072,6 +3468,12 @@
             "value" : "Laatste gebied gebruiken of aanpassen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj ostatniego obszaru lub go dostosuj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3116,6 +3518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Welkom bij Kirp"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Witaj w Kirp"
           }
         },
         "pt-BR" : {
@@ -3164,6 +3572,12 @@
             "value" : "Als dit uitstaat, zie alleen jij meldingen en zijn ze niet zichtbaar in de stream."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po wyłączeniu powiadomienia widzisz tylko ty, nie pojawiają się w transmisji."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3210,6 +3624,12 @@
             "value" : "Houd ⌃⌥ ingedrukt terwijl het vergrootglas actief is: scrollen wijzigt de vergroting, de muis bewegen verschuift het zichtbare deel."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przy włączonej lupie przytrzymaj ⌃⌥: przewijanie zmienia powiększenie, a ruch myszy przesuwa widoczny fragment."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3254,6 +3674,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vensters van uitgeschakelde apps zijn niet zichtbaar in de stream. Net geopende apps verschijnen daar na een korte vertraging."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okna wyłączonych aplikacji nie są widoczne w transmisji. Nowo otwarte aplikacje pojawiają się w niej z krótkim opóźnieniem."
           }
         },
         "pt-BR" : {
