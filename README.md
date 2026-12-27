@@ -54,7 +54,7 @@ No trial, no account, no "Upgrade to Pro to unlock the color red". Every feature
 
 ### Installation
 
-kirp needs macOS 27 or later.
+kirp needs macOS 26 or later.
 
 With [Homebrew](https://brew.sh):
 

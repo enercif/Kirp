@@ -40,7 +40,7 @@ final class ScreenCaptureManager: NSObject {
     private let captureQueue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier ?? "kirp").capture")
     private let synchronizer: AVSampleBufferRenderSynchronizer
     /// Only used on captureQueue after init.
-    private nonisolated(unsafe) let receivers: [AVSampleBufferVideoRenderer.Receiver]
+    private nonisolated(unsafe) let renderers: [AVSampleBufferVideoRenderer]
     private var stream: SCStream?
     private var displayID: CGDirectDisplayID?
     private var filterUpdates: Task<Void, Never>?
@@ -53,7 +53,8 @@ final class ScreenCaptureManager: NSObject {
         synchronizer.delaysRateChangeUntilHasSufficientMediaData = false
         synchronizer.setRate(1, time: CMClock.hostTimeClock.time)
         self.synchronizer = synchronizer
-        receivers = displayLayers.map { synchronizer.sampleBufferReceiver(adding: $0.sampleBufferRenderer) }
+        renderers = displayLayers.map(\.sampleBufferRenderer)
+        renderers.forEach(synchronizer.addRenderer)
         super.init()
     }
 
@@ -156,12 +157,9 @@ nonisolated extension ScreenCaptureManager: SCStreamOutput {
         // Idle frames (nothing changed on screen) carry no image.
         guard type == .screen, sampleBuffer.isValid, sampleBuffer.imageBuffer != nil else { return }
 
-        // ScreenCaptureKit hands the buffer over and never touches it again.
-        nonisolated(unsafe) let sampleBuffer = sampleBuffer
-        for receiver in receivers {
-            if case .cancelledDueToFlushRequiredToResume = receiver.enqueueImmediately(CMReadySampleBuffer(unsafeBuffer: sampleBuffer)) {
-                receiver.flush()
-            }
+        for renderer in renderers {
+            if renderer.requiresFlushToResumeDecoding { renderer.flush() }
+            renderer.enqueue(sampleBuffer)
         }
     }
 }

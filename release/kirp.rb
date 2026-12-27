@@ -7,7 +7,7 @@ cask "kirp" do
   desc "Share just a region of the screen in any call"
   homepage "https://github.com/enercif/kirp"
 
-  depends_on macos: :golden_gate
+  depends_on macos: :tahoe
 
   app "kirp.app"
 
