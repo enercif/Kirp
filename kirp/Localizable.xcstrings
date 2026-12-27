@@ -15,6 +15,12 @@
             "value" : "%@, haz clic para cambiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, cliquer pour modifier"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35,6 +41,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, haz clic derecho para cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, clic droit pour modifier"
           }
         },
         "tr" : {
@@ -59,6 +71,12 @@
             "value" : "Ajustar área"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuster la zone"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -79,6 +97,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir la grabación de pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser l’enregistrement de l’écran"
           }
         },
         "tr" : {
@@ -103,6 +127,12 @@
             "value" : "Permitir…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Difuminar transmisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flouter le flux"
           }
         },
         "tr" : {
@@ -147,6 +183,12 @@
             "value" : "Borde"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bordure"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -167,6 +209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Color del borde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur de la bordure"
           }
         },
         "tr" : {
@@ -191,6 +239,12 @@
             "value" : "Captura"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capture"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,6 +265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
           }
         },
         "tr" : {
@@ -235,6 +295,12 @@
             "value" : "Elegir un color personalizado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une couleur personnalisée"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -255,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Haz clic en este icono arriba a la derecha y luego en “Seleccionar área”, o pulsa %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur cette icône en haut à droite, puis sur « Sélectionner une zone », ou appuyez sur %@."
           }
         },
         "tr" : {
@@ -279,6 +351,12 @@
             "value" : "Haz clic en este icono arriba a la derecha y luego en “Seleccionar área”."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur cette icône en haut à droite, puis sur « Sélectionner une zone »."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -299,6 +377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Color %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur %lld"
           }
         },
         "tr" : {
@@ -323,6 +407,12 @@
             "value" : "Confirmar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmer"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -343,6 +433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actuel"
           }
         },
         "tr" : {
@@ -367,6 +463,12 @@
             "value" : "Color personalizado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur personnalisée"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -387,6 +489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
           }
         },
         "tr" : {
@@ -411,6 +519,12 @@
             "value" : "Eliminar todo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout supprimer"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -431,6 +545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrastra para mover, mantén pulsada ⇧ para colocar libremente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire glisser pour déplacer, maintenir ⇧ pour placer librement"
           }
         },
         "tr" : {
@@ -455,6 +575,12 @@
             "value" : "Dibujar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessiner"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -475,6 +601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borrador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gomme"
           }
         },
         "tr" : {
@@ -499,6 +631,12 @@
             "value" : "Sigue al ratón"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suit la souris"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -521,6 +659,12 @@
             "value" : "Sigue al ratón solo al mantener pulsadas ⌃⌥"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suit la souris uniquement en maintenant ⌃⌥"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -538,6 +682,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libre"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libre"
@@ -565,6 +715,12 @@
             "value" : "General"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Général"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -590,6 +746,12 @@
             "value" : "Sin este permiso, Kirp no puede ver el área. Kirp no guarda ni envía nada. Después hay que reiniciar Kirp; macOS te lo ofrecerá."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans cette autorisation, Kirp ne peut pas voir la zone. Kirp n’enregistre et n’envoie rien. Kirp doit ensuite redémarrer, macOS vous le proposera."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -610,6 +772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp no guarda ni envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp n’enregistre et n’envoie rien."
           }
         },
         "tr" : {
@@ -634,6 +802,12 @@
             "value" : "Kirp está en la barra de menús"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp se trouve dans la barre des menus"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -654,6 +828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp refleja en directo un área de tu pantalla en una ventana. Elige esa ventana al compartir la pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp reproduit en direct une zone de votre écran dans une fenêtre. Choisissez cette fenêtre lorsque vous partagez votre écran."
           }
         },
         "tr" : {
@@ -678,6 +858,12 @@
             "value" : "Puntero láser: punto"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointeur laser : point"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -698,6 +884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puntero láser: línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointeur laser : trait"
           }
         },
         "tr" : {
@@ -722,6 +914,12 @@
             "value" : "Tamaño de la lupa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille de la loupe"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -742,6 +940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lupa en el ratón"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe sur la souris"
           }
         },
         "tr" : {
@@ -766,6 +970,12 @@
             "value" : "Lupa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -786,6 +996,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ampliar toda la transmisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir tout le flux"
           }
         },
         "tr" : {
@@ -810,6 +1026,12 @@
             "value" : "Mover barra"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer la barre"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -830,6 +1052,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las nuevas transmisiones empiezan con la ventana en primer plano. Para la transmisión actual, usa el pin de la barra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux flux démarrent alors avec la fenêtre au premier plan. Pour le flux en cours, utilisez l’épingle de la barre."
           }
         },
         "tr" : {
@@ -854,6 +1082,12 @@
             "value" : "No se ha encontrado ninguna app"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune app trouvée"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -874,6 +1108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
           }
         },
         "tr" : {
@@ -898,6 +1138,12 @@
             "value" : "Lápiz"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stylo"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -918,6 +1164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fijar ventana de transmisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épingler la fenêtre du flux"
           }
         },
         "tr" : {
@@ -942,6 +1194,12 @@
             "value" : "Salir"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -962,6 +1220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restablecer a 1×. Mantén pulsadas ⌃⌥ y desplázate para ampliar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser à 1×. Maintenir ⌃⌥ et faire défiler pour zoomer"
           }
         },
         "tr" : {
@@ -986,6 +1250,12 @@
             "value" : "Haz clic derecho para cambiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clic droit pour modifier"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1006,6 +1276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error al compartir la pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec du partage d’écran"
           }
         },
         "tr" : {
@@ -1030,6 +1306,12 @@
             "value" : "La grabación de pantalla está permitida"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’enregistrement de l’écran est autorisé"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1050,6 +1332,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des apps"
           }
         },
         "tr" : {
@@ -1074,6 +1362,12 @@
             "value" : "Seleccionar la primera área"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner une première zone"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1094,6 +1388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleccionar área"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner une zone"
           }
         },
         "tr" : {
@@ -1118,6 +1418,12 @@
             "value" : "Ajustes…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1138,6 +1444,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparte solo una parte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partagez seulement une partie"
           }
         },
         "tr" : {
@@ -1162,6 +1474,12 @@
             "value" : "Atajos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1182,6 +1500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar un borde discontinuo alrededor del área"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher une bordure en pointillés autour de la zone"
           }
         },
         "tr" : {
@@ -1206,6 +1530,12 @@
             "value" : "Mostrar en la transmisión"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le flux"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1226,6 +1556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar el puntero en la transmisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le pointeur dans le flux"
           }
         },
         "tr" : {
@@ -1250,6 +1586,12 @@
             "value" : "Dejar de dibujar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter de dessiner"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1270,6 +1612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivar lupa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver la loupe"
           }
         },
         "tr" : {
@@ -1294,6 +1642,12 @@
             "value" : "Detener transmisión"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter le flux"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1314,6 +1668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventana de transmisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenêtre du flux"
           }
         },
         "tr" : {
@@ -1338,6 +1698,12 @@
             "value" : "No se ha encontrado la pantalla seleccionada para la grabación."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’écran sélectionné est introuvable pour l’enregistrement."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1358,6 +1724,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grosor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épaisseur"
           }
         },
         "tr" : {
@@ -1382,6 +1754,12 @@
             "value" : "Quitar difuminado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne plus flouter le flux"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1402,6 +1780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deshacer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
           }
         },
         "tr" : {
@@ -1426,6 +1810,12 @@
             "value" : "Desfijar ventana de transmisión"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désépingler la fenêtre du flux"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1446,6 +1836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar la última área"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser la dernière zone"
           }
         },
         "tr" : {
@@ -1470,6 +1866,12 @@
             "value" : "Usar o ajustar la última área"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser ou ajuster la dernière zone"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1490,6 +1892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te damos la bienvenida a Kirp"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans Kirp"
           }
         },
         "tr" : {
@@ -1514,6 +1922,12 @@
             "value" : "Si se desactiva, solo tú ves las notificaciones; no aparecen en la transmisión."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cette option est désactivée, vous seul voyez les notifications, elles n’apparaissent pas dans le flux."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1536,6 +1950,12 @@
             "value" : "Con la lupa activa, mantén pulsadas ⌃⌥: desplazarte cambia la ampliación y mover el ratón desplaza la parte visible."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque la loupe est active, maintenez ⌃⌥ : le défilement modifie l’agrandissement, le mouvement de la souris déplace la partie visible."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1556,6 +1976,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las ventanas de las apps desactivadas no se ven en la transmisión. Las apps recién abiertas aparecen con un breve retraso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fenêtres des apps désactivées ne sont pas visibles dans le flux. Les apps qui viennent d’être ouvertes y apparaissent après un court délai."
           }
         },
         "tr" : {
