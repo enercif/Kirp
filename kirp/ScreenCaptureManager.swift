@@ -28,10 +28,14 @@ enum ScreenCaptureError: LocalizedError {
 /// A filter along with what went into it, because SCContentFilter doesn't tell its exceptions.
 struct CaptureContent {
     let filter: SCContentFilter
+    /// Whether `apps` are the hidden ones instead of the shown ones.
+    let isExcluding: Bool
     let apps: Set<pid_t>
     let widgets: Set<CGWindowID>
 
-    func shows(sameAs other: CaptureContent) -> Bool { apps == other.apps && widgets == other.widgets }
+    func shows(sameAs other: CaptureContent) -> Bool {
+        isExcluding == other.isExcluding && apps == other.apps && widgets == other.widgets
+    }
 }
 
 /// One manager per stream window: `start` moves a running stream to the new section, or replaces
@@ -62,9 +66,11 @@ final class ScreenCaptureManager: NSObject {
     private static let notificationCenterID = "com.apple.notificationcenterui"
 
     /// Builds a filter for the display matching the given NSScreen (by CGDirectDisplayID).
-    /// Lists the apps to show, not the ones to hide: macOS only knows apps that have opened a
-    /// window, so a hidden app opened later would otherwise show up. Kirp itself (stream
-    /// window, border, overlay) is always hidden.
+    /// Kirp itself (stream window, border, overlay) is always hidden.
+    ///
+    /// With apps hidden by the user, it lists the apps to show, not the ones to hide: macOS only knows
+    /// apps that have opened a window, so a hidden app opened later would otherwise show up. That keeps
+    /// macOS busy with a whole CPU core though, so without such apps it lists the ones to hide.
     static func content(
         for screen: NSScreen, hidingAppIDs appIDs: Set<String>, showsNotifications: Bool
     ) async throws -> CaptureContent {
@@ -73,16 +79,23 @@ final class ScreenCaptureManager: NSObject {
             throw ScreenCaptureError.displayNotFound
         }
         let hiddenIDs = showsNotifications ? appIDs : appIDs.union([notificationCenterID])
-        let shownApps = content.applications.filter {
-            !hiddenIDs.contains($0.bundleIdentifier) && $0.processID != ProcessInfo.processInfo.processIdentifier
-        }
+        let ownID = ProcessInfo.processInfo.processIdentifier
+        let hiddenApps = content.applications.filter { hiddenIDs.contains($0.bundleIdentifier) || $0.processID == ownID }
+        // What macOS doesn't know yet can't be excluded.
+        let isExcluding = appIDs.isEmpty && hiddenApps.contains { $0.processID == ownID }
+            && (showsNotifications || hiddenApps.contains { $0.bundleIdentifier == notificationCenterID })
+        let hiddenProcesses = Set(hiddenApps.map(\.processID))
+        let apps = isExcluding ? hiddenApps : content.applications.filter { !hiddenProcesses.contains($0.processID) }
         // Exceptions of a hidden app are shown. Widgets lie on the desktop, so below the normal level.
         let widgets = showsNotifications ? [] : content.windows.filter {
             $0.owningApplication?.bundleIdentifier == notificationCenterID && $0.windowLayer < 0
         }
         return CaptureContent(
-            filter: SCContentFilter(display: display, including: shownApps, exceptingWindows: widgets),
-            apps: Set(shownApps.map(\.processID)),
+            filter: isExcluding
+                ? SCContentFilter(display: display, excludingApplications: apps, exceptingWindows: widgets)
+                : SCContentFilter(display: display, including: apps, exceptingWindows: widgets),
+            isExcluding: isExcluding,
+            apps: Set(apps.map(\.processID)),
             widgets: Set(widgets.map(\.windowID))
         )
     }
