@@ -80,18 +80,15 @@ jobs:
             build/kirp-*.dmg
             build/kirp.rb
 
-  # The oldest supported macOS, on both kinds of processors.
+  # The oldest supported macOS, on both kinds of processors. Its Xcode can't open the project for the tests.
   oldest-macos:
     needs: build
     strategy:
       matrix:
         runner: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
       - uses: actions/download-artifact@v8.0.2
         with:
           name: kirp
@@ -103,11 +100,6 @@ jobs:
           "$RUNNER_TEMP/kirp/kirp.app/Contents/MacOS/kirp" &
           sleep 15
           kill $!
-      - name: Test
-        run: |
-          xcodebuild test -project kirp.xcodeproj -scheme kirp -only-testing:kirpTests \
-            -destination "platform=macOS,arch=$(uname -m)" -derivedDataPath build/test \
-            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
 
   release:
     needs: [check, oldest-macos]
