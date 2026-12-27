@@ -52,7 +52,7 @@ kirp needs macOS 27 or later.
 
 ### Usage
 
-1. Click the kirp icon in the menu bar and choose **Select Region**, or press `⌃⌥⇧2`.
+1. Click the kirp icon in the menu bar and choose **Select Region**, or press `⌃⌥S`.
 2. Drag out the region you want to share. `Esc` cancels.
 3. A window mirroring that region appears. Move it wherever you like (another monitor, behind other windows - it keeps streaming).
 4. In your call app, share **that window** instead of your screen.
@@ -61,12 +61,12 @@ Move the mouse into the region to reveal the buttons for closing, blurring, pinn
 
 | Shortcut | Action                                 |
 | -------- | -------------------------------------- |
-| `⌃⌥⇧2`   | Select a region                        |
-| `⌃⌥⇧3`   | Adjust the region, or use the last one |
-| `⌃⌥⇧4`   | Draw                                   |
-| `⌃⌥⇧5`   | Magnify                                |
-| `⌃⌥⇧B`   | Blur                                   |
-| `⌃⌥⇧P`   | Pin the stream window                  |
+| `⌃⌥S`    | Select a region                        |
+| `⌃⌥⇧S`   | Adjust the region, or use the last one |
+| `⌃⌥D`    | Draw                                   |
+| `⌃⌥M`    | Magnify                                |
+| `⌃⌥B`    | Blur                                   |
+| `⌃⌥P`    | Pin the stream window                  |
 
 While magnifying, hold `⌃⌥` and scroll to change the level, or move the mouse to move the visible part (if it doesn't follow the mouse by itself). Selecting or adjusting a region reuses the same stream window.
 

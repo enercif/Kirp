@@ -121,10 +121,10 @@ extension Color: @retroactive RawRepresentable {
 }
 
 extension KeyboardShortcuts.Name {
-    static let sectionSelector = Self("sectionSelector", initial: .init(.two, modifiers: [.control, .option, .shift]))
-    static let lastSection = Self("lastSection", initial: .init(.three, modifiers: [.control, .option, .shift]))
-    static let toggleDrawing = Self("toggleDrawing", initial: .init(.four, modifiers: [.control, .option, .shift]))
-    static let toggleZoom = Self("toggleZoom", initial: .init(.five, modifiers: [.control, .option, .shift]))
-    static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option, .shift]))
-    static let togglePin = Self("togglePin", initial: .init(.p, modifiers: [.control, .option, .shift]))
+    static let sectionSelector = Self("sectionSelector", initial: .init(.s, modifiers: [.control, .option]))
+    static let lastSection = Self("lastSection", initial: .init(.s, modifiers: [.control, .option, .shift]))
+    static let toggleDrawing = Self("toggleDrawing", initial: .init(.d, modifiers: [.control, .option]))
+    static let toggleZoom = Self("toggleZoom", initial: .init(.m, modifiers: [.control, .option]))
+    static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option]))
+    static let togglePin = Self("togglePin", initial: .init(.p, modifiers: [.control, .option]))
 }
