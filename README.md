@@ -1,30 +1,40 @@
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.png">
+    <img src="docs/media/logo.png" width="128" alt="kirp logo">
+  </picture>
   <h1>kirp</h1>
   <p>[kɯɾp] <b>verb, turk.</b></p>
   <p>to crop - share just the part of your screen that matters.</p>
+  <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="880" alt="Demo: select a region, share its window in a call, draw on it, magnify it and blur it"></a>
 </div>
-
----
 
 ## What is kirp?
 
-**kirp** is a tiny macOS menu bar app for sharing a section of your screen instead of the whole thing. Drag out a rectangle, and kirp mirrors it live into a regular window, which you can then pick in Discord, Teams, Zoom or any other screen share dialog. Perfect for ultrawide monitors, where sharing the full display leaves everyone squinting.
+**kirp** is a tiny menu bar app for your Mac. Drag out a region, and kirp turns it into its own window that you can share in Discord, Teams, Zoom or any other call. Perfect for ultrawide monitors, where sharing the full screen leaves everyone squinting.
 
-- Select any region like with `⌘⇧4` and get a live 60 fps mirror of it
-- Stream window is a normal window, so every screen share picker can find it
-- Dashed border marks the shared region on your screen (color configurable)
-- Adjust the region while streaming, without interrupting the share
-- Regions snap to app windows and screen edges, or click a window to take it whole (hold `⇧` to place freely)
-- Buttons and tools sit right on the region, only visible to you; drag them to any corner
-- Draw on the region with pen, eraser and laser pointer
-- Magnify the whole stream or just a lens around the mouse
-- Pin the stream window so other windows don't cover it
-- One-click or hotkey blur to hide the stream when something private pops up
-- Hide specific apps from the stream entirely (e.g. your password manager or messenger)
-- Notifications stay out of the stream unless you allow them
-- Global keyboard shortcuts, customizable in the settings
-- Lives in the menu bar, no Dock icon
-- Available in 20 languages
+## Features
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/select.png" alt="Selecting a region of the screen"></td>
+    <td width="50%"><img src="docs/media/draw.png" alt="Drawing on the shared region"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/magnify.png" alt="Magnifying a detail with the lens"></td>
+    <td><img src="docs/media/blur.png" alt="Blurring the stream while a private message is open"></td>
+  </tr>
+</table>
+
+- ✂️ **Select** - drag out any region, or click a window to take it whole
+- 🔄 **Adjust** - move or resize the region while you're sharing
+- ✏️ **Draw** - pen, eraser and laser pointer
+- 🔍 **Magnify** - the whole stream, or a lens at your mouse
+- 🫣 **Blur** - hide everything with one click or shortcut
+- 🔒 **Stay private** - keep notifications and chosen apps out of the stream
+- 📌 **Pin** - keep the stream window in front of other windows
+- ⌨️ **Shortcuts** - for everything, and you can change them all
+- 🌍 **20 languages** - kirp follows the language of your Mac
 
 ## Getting Started
 
