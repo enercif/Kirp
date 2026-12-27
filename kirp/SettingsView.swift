@@ -51,7 +51,11 @@ private struct GeneralPane: View {
             }
         }
         // The settings window floats at level 19, above the color panel's own level.
-        .onAppear { NSColorPanel.shared.level = .mainMenu }
+        // Set once the panel shows up: the color picker resets it on opening, and asking for it earlier would already load it.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didUpdateNotification)) {
+            guard let panel = $0.object as? NSColorPanel, panel.level != .mainMenu else { return }
+            panel.level = .mainMenu
+        }
     }
 }
 
