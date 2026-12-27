@@ -36,6 +36,20 @@
 - ⌨️ **Shortcuts** - for everything, and you can change them all
 - 🌍 **20 languages** - kirp follows the language of your Mac
 
+## Pricing
+
+|                     | kirp Free | kirp Pro | kirp Ultra Max Enterprise |
+| ------------------- | :-------: | :------: | :-----------------------: |
+| Share a region      |    ✅     |    ✅    |            ✅             |
+| Draw, magnify, blur |    ✅     |    ✅    |            ✅             |
+| Hide private stuff  |    ✅     |    ✅    |            ✅             |
+| Price per month     |  **€0**   |  **€0**  |          **€0**           |
+| Price per year      |  **€0**   |  **€0**  |     **€0** (save 0%!)     |
+
+Other apps would like a subscription for drawing a rectangle on your screen. I looked into it, and it turns out rectangles are a free ressource.
+
+No trial, no account, no "Upgrade to Pro to unlock the color red". Every feature is free and stays free.
+
 ## Getting Started
 
 ### Installation
@@ -81,11 +95,11 @@ While magnifying, hold `⌃⌥` and scroll to change the level, or move the mous
 
 ### Settings
 
-| Pane                     | What you can change                                          |
-| ------------------------ | ------------------------------------------------------------ |
-| **General**              | Mouse cursor, pinning of new streams, border and its color   |
-| **Show in Stream**       | Notifications and apps that appear in the stream, searchable |
-| **Shortcuts**            | All global shortcuts                                         |
+| Pane               | What you can change                                          |
+| ------------------ | ------------------------------------------------------------ |
+| **General**        | Mouse cursor, pinning of new streams, border and its color   |
+| **Show in Stream** | Notifications and apps that appear in the stream, searchable |
+| **Shortcuts**      | All global shortcuts                                         |
 
 ### Languages
 
