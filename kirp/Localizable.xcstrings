@@ -56,6 +56,12 @@
             "state" : "translated",
             "value" : "%@, değiştirmek için tıkla"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, клацніть, щоб змінити"
+          }
         }
       }
     },
@@ -113,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, değiştirmek için sağ tıkla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, клацніть правою кнопкою, щоб змінити"
           }
         }
       }
@@ -172,6 +184,12 @@
             "state" : "translated",
             "value" : "Alanı Ayarla"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштувати ділянку"
+          }
         }
       }
     },
@@ -229,6 +247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran kaydına izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте запис екрана"
           }
         }
       }
@@ -288,6 +312,12 @@
             "state" : "translated",
             "value" : "İzin Ver…"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити…"
+          }
         }
       }
     },
@@ -345,6 +375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yayını Bulanıklaştır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розмити трансляцію"
           }
         }
       }
@@ -404,6 +440,12 @@
             "state" : "translated",
             "value" : "Çerçeve"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рамка"
+          }
         }
       }
     },
@@ -461,6 +503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çerçeve rengi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір рамки"
           }
         }
       }
@@ -520,6 +568,12 @@
             "state" : "translated",
             "value" : "Kayıt"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Захоплення"
+          }
         }
       }
     },
@@ -577,6 +631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değiştir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінити"
           }
         }
       }
@@ -636,6 +696,12 @@
             "state" : "translated",
             "value" : "Özel bir renk seç"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати власний колір"
+          }
         }
       }
     },
@@ -693,6 +759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sağ üstteki bu simgeye, ardından “Alan Seç”e tıkla veya %@ tuşlarına bas."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клацніть цю іконку вгорі праворуч, а потім «Вибрати ділянку», або натисніть %@."
           }
         }
       }
@@ -752,6 +824,12 @@
             "state" : "translated",
             "value" : "Sağ üstteki bu simgeye, ardından “Alan Seç”e tıkla."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клацніть цю іконку вгорі праворуч, а потім «Вибрати ділянку»."
+          }
         }
       }
     },
@@ -809,6 +887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renk %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір %lld"
           }
         }
       }
@@ -868,6 +952,12 @@
             "state" : "translated",
             "value" : "Onayla"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтвердити"
+          }
         }
       }
     },
@@ -925,6 +1015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mevcut"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поточне"
           }
         }
       }
@@ -984,6 +1080,12 @@
             "state" : "translated",
             "value" : "Özel Renk"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Власний колір"
+          }
         }
       }
     },
@@ -1041,6 +1143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити"
           }
         }
       }
@@ -1100,6 +1208,12 @@
             "state" : "translated",
             "value" : "Tümünü Sil"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити все"
+          }
         }
       }
     },
@@ -1157,6 +1271,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taşımak için sürükle, serbestçe yerleştirmek için ⇧ tuşunu basılı tut"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетягніть, щоб перемістити; утримуйте ⇧, щоб розмістити вільно"
           }
         }
       }
@@ -1216,6 +1336,12 @@
             "state" : "translated",
             "value" : "Çizim"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Малювання"
+          }
         }
       }
     },
@@ -1273,6 +1399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Silgi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гумка"
           }
         }
       }
@@ -1332,6 +1464,12 @@
             "state" : "translated",
             "value" : "Fareyi izler"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рухається за мишею"
+          }
         }
       }
     },
@@ -1389,6 +1527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fareyi yalnızca ⌃⌥ basılıyken izler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рухається за мишею лише з утриманням ⌃⌥"
           }
         }
       }
@@ -1448,6 +1592,12 @@
             "state" : "translated",
             "value" : "Serbest"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Довільне"
+          }
         }
       }
     },
@@ -1505,6 +1655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Genel"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загальні"
           }
         }
       }
@@ -1567,6 +1723,12 @@
             "state" : "translated",
             "value" : "Bu izin olmadan Kirp alanı göremez. Kirp hiçbir şeyi saklamaz veya göndermez. Ardından Kirp’in yeniden başlatılması gerekir, macOS bunu sana önerir."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без цього дозволу Kirp не бачить ділянку. Kirp нічого не зберігає й не надсилає. Після цього Kirp потрібно перезапустити, macOS це запропонує."
+          }
         }
       }
     },
@@ -1624,6 +1786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp hiçbir şeyi saklamaz veya göndermez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp нічого не зберігає й не надсилає."
           }
         }
       }
@@ -1683,6 +1851,12 @@
             "state" : "translated",
             "value" : "Kirp menü çubuğunda durur"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp розташовано в смузі меню"
+          }
         }
       }
     },
@@ -1740,6 +1914,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp, ekranının bir alanını canlı olarak bir pencereye yansıtır. Ekranını paylaşırken bu pencereyi seçersin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp наживо відтворює ділянку вашого екрана у вікні. Виберіть це вікно, коли ділитеся екраном."
           }
         }
       }
@@ -1799,6 +1979,12 @@
             "state" : "translated",
             "value" : "Lazer İşaretçi: Nokta"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лазерна указка: точка"
+          }
         }
       }
     },
@@ -1856,6 +2042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lazer İşaretçi: Çizgi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лазерна указка: лінія"
           }
         }
       }
@@ -1915,6 +2107,12 @@
             "state" : "translated",
             "value" : "Büyüteç Boyutu"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розмір лупи"
+          }
         }
       }
     },
@@ -1972,6 +2170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farede Büyüteç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лупа біля миші"
           }
         }
       }
@@ -2031,6 +2235,12 @@
             "state" : "translated",
             "value" : "Büyüteç"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лупа"
+          }
         }
       }
     },
@@ -2088,6 +2298,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tüm Yayını Büyüt"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Збільшити всю трансляцію"
           }
         }
       }
@@ -2147,6 +2363,12 @@
             "state" : "translated",
             "value" : "Çubuğu Taşı"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити панель"
+          }
         }
       }
     },
@@ -2204,6 +2426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni yayınlar pencere önde olacak şekilde başlar. Süren yayın için çubuktaki iğneyi kullan."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові трансляції починатимуться з вікном на передньому плані. Для поточної трансляції скористайтеся шпилькою на панелі."
           }
         }
       }
@@ -2263,6 +2491,12 @@
             "state" : "translated",
             "value" : "Uygulama bulunamadı"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Програм не знайдено"
+          }
         }
       }
     },
@@ -2320,6 +2554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bildirimler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення"
           }
         }
       }
@@ -2379,6 +2619,12 @@
             "state" : "translated",
             "value" : "Kalem"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ручка"
+          }
         }
       }
     },
@@ -2436,6 +2682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yayın Penceresini İğnele"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закріпити вікно трансляції"
           }
         }
       }
@@ -2495,6 +2747,12 @@
             "state" : "translated",
             "value" : "Çık"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершити"
+          }
         }
       }
     },
@@ -2552,6 +2810,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1× değerine sıfırla. Yakınlaştırmak için ⌃⌥ tuşlarını basılı tutup kaydır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скинути до 1×. Утримуйте ⌃⌥ і прокручуйте, щоб масштабувати"
           }
         }
       }
@@ -2611,6 +2875,12 @@
             "state" : "translated",
             "value" : "Değiştirmek için sağ tıkla"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клацніть правою кнопкою, щоб змінити"
+          }
         }
       }
     },
@@ -2668,6 +2938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran Paylaşılamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося поділитися екраном"
           }
         }
       }
@@ -2727,6 +3003,12 @@
             "state" : "translated",
             "value" : "Ekran kaydına izin verildi"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запис екрана дозволено"
+          }
         }
       }
     },
@@ -2784,6 +3066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulama ara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пошук програм"
           }
         }
       }
@@ -2843,6 +3131,12 @@
             "state" : "translated",
             "value" : "İlk Alanı Seç"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати першу ділянку"
+          }
         }
       }
     },
@@ -2900,6 +3194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alan Seç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати ділянку"
           }
         }
       }
@@ -2959,6 +3259,12 @@
             "state" : "translated",
             "value" : "Ayarlar…"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметри…"
+          }
         }
       }
     },
@@ -3016,6 +3322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yalnızca bir bölümü paylaş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показуйте лише частину"
           }
         }
       }
@@ -3075,6 +3387,12 @@
             "state" : "translated",
             "value" : "Kestirmeler"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клавіатурні скорочення"
+          }
         }
       }
     },
@@ -3132,6 +3450,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alanın çevresinde kesik çizgili çerçeve göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати пунктирну рамку навколо ділянки"
           }
         }
       }
@@ -3191,6 +3515,12 @@
             "state" : "translated",
             "value" : "Yayında Göster"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати в трансляції"
+          }
         }
       }
     },
@@ -3248,6 +3578,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fare imlecini yayında göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати курсор миші в трансляції"
           }
         }
       }
@@ -3307,6 +3643,12 @@
             "state" : "translated",
             "value" : "Çizimi Bitir"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершити малювання"
+          }
         }
       }
     },
@@ -3364,6 +3706,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Büyüteci Kapat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкнути лупу"
           }
         }
       }
@@ -3423,6 +3771,12 @@
             "state" : "translated",
             "value" : "Yayını Bitir"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинити трансляцію"
+          }
         }
       }
     },
@@ -3480,6 +3834,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yayın Penceresi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вікно трансляції"
           }
         }
       }
@@ -3539,6 +3899,12 @@
             "state" : "translated",
             "value" : "Seçilen ekran kayıt için bulunamadı."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося знайти вибраний екран для запису."
+          }
         }
       }
     },
@@ -3596,6 +3962,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalınlık"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Товщина"
           }
         }
       }
@@ -3655,6 +4027,12 @@
             "state" : "translated",
             "value" : "Yayını Netleştir"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибрати розмиття"
+          }
         }
       }
     },
@@ -3712,6 +4090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geri Al"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
           }
         }
       }
@@ -3771,6 +4155,12 @@
             "state" : "translated",
             "value" : "Yayın Penceresinin İğnesini Kaldır"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкріпити вікно трансляції"
+          }
         }
       }
     },
@@ -3828,6 +4218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son Alanı Kullan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використати останню ділянку"
           }
         }
       }
@@ -3887,6 +4283,12 @@
             "state" : "translated",
             "value" : "Son Alanı Kullan veya Ayarla"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використати або налаштувати останню ділянку"
+          }
         }
       }
     },
@@ -3944,6 +4346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp’e Hoş Geldin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вітаємо в Kirp"
           }
         }
       }
@@ -4003,6 +4411,12 @@
             "state" : "translated",
             "value" : "Kapalıyken bildirimleri yalnızca sen görürsün, yayında görünmezler."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо вимкнено, сповіщення бачите лише ви, у трансляції їх немає."
+          }
         }
       }
     },
@@ -4061,6 +4475,12 @@
             "state" : "translated",
             "value" : "Büyüteç açıkken ⌃⌥ tuşlarını basılı tut: Kaydırmak büyütmeyi değiştirir, fareyi hareket ettirmek görünen bölümü kaydırır."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли лупа ввімкнена, утримуйте ⌃⌥: прокручування змінює збільшення, а рух миші зсуває видиму частину."
+          }
         }
       }
     },
@@ -4118,6 +4538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapatılan uygulamaların pencereleri yayında görünmez. Yeni açılan uygulamalar kısa bir gecikmeyle görünür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вікна вимкнених програм не видно в трансляції. Щойно відкриті програми з’являються там із невеликою затримкою."
           }
         }
       }
