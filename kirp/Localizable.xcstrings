@@ -45,6 +45,12 @@
             "value" : "%@, clique para alterar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, нажмите, чтобы изменить"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -107,6 +113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, clique com o botão direito para alterar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, нажмите правой кнопкой, чтобы изменить"
           }
         },
         "sv" : {
@@ -173,6 +185,12 @@
             "value" : "Ajustar Área"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настроить область"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -235,6 +253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir a gravação da tela"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите запись экрана"
           }
         },
         "sv" : {
@@ -301,6 +325,12 @@
             "value" : "Permitir…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить…"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -363,6 +393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar Transmissão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размыть трансляцию"
           }
         },
         "sv" : {
@@ -429,6 +465,12 @@
             "value" : "Borda"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рамка"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -491,6 +533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cor da borda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цвет рамки"
           }
         },
         "sv" : {
@@ -557,6 +605,12 @@
             "value" : "Captura"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Захват"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -619,6 +673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alterar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить"
           }
         },
         "sv" : {
@@ -685,6 +745,12 @@
             "value" : "Escolher uma cor personalizada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать свой цвет"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -747,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clique neste ícone no canto superior direito e depois em “Selecionar Área”, ou pressione %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите этот значок справа вверху, затем «Выбрать область», или нажмите %@."
           }
         },
         "sv" : {
@@ -813,6 +885,12 @@
             "value" : "Clique neste ícone no canto superior direito e depois em “Selecionar Área”."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите этот значок справа вверху, затем «Выбрать область»."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cor %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цвет %lld"
           }
         },
         "sv" : {
@@ -941,6 +1025,12 @@
             "value" : "Confirmar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1003,6 +1093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atual"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущее"
           }
         },
         "sv" : {
@@ -1069,6 +1165,12 @@
             "value" : "Cor Personalizada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свой цвет"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1131,6 +1233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
           }
         },
         "sv" : {
@@ -1197,6 +1305,12 @@
             "value" : "Apagar Tudo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1259,6 +1373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste para mover, mantenha ⇧ pressionada para posicionar livremente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетяните, чтобы переместить; удерживайте ⇧, чтобы разместить свободно"
           }
         },
         "sv" : {
@@ -1325,6 +1445,12 @@
             "value" : "Desenhar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рисование"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1387,6 +1513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borracha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ластик"
           }
         },
         "sv" : {
@@ -1453,6 +1585,12 @@
             "value" : "Segue o mouse"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следует за мышью"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1515,6 +1653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segue o mouse somente com ⌃⌥ pressionadas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следует за мышью только при удержании ⌃⌥"
           }
         },
         "sv" : {
@@ -1581,6 +1725,12 @@
             "value" : "Livre"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свободно"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1643,6 +1793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geral"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основные"
           }
         },
         "sv" : {
@@ -1712,6 +1868,12 @@
             "value" : "Sem essa permissão, o Kirp não consegue ver a área. O Kirp não armazena nem envia nada. Depois é preciso reiniciar o Kirp; o macOS oferecerá essa opção."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без этого разрешения Kirp не видит область. Kirp ничего не сохраняет и не отправляет. После этого Kirp нужно перезапустить, macOS предложит это сделать."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1774,6 +1936,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Kirp não armazena nem envia nada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp ничего не сохраняет и не отправляет."
           }
         },
         "sv" : {
@@ -1840,6 +2008,12 @@
             "value" : "O Kirp fica na barra de menus"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp находится в строке меню"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1902,6 +2076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Kirp espelha ao vivo uma área da sua tela em uma janela. Escolha essa janela ao compartilhar a tela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp в реальном времени показывает область экрана в отдельном окне. Выберите это окно при демонстрации экрана."
           }
         },
         "sv" : {
@@ -1968,6 +2148,12 @@
             "value" : "Laser: Ponto"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лазерная указка: точка"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2030,6 +2216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laser: Linha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лазерная указка: линия"
           }
         },
         "sv" : {
@@ -2096,6 +2288,12 @@
             "value" : "Tamanho da Lupa"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер лупы"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2158,6 +2356,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lupa no Mouse"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лупа у мыши"
           }
         },
         "sv" : {
@@ -2224,6 +2428,12 @@
             "value" : "Lupa"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лупа"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2286,6 +2496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ampliar Toda a Transmissão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увеличить всю трансляцию"
           }
         },
         "sv" : {
@@ -2352,6 +2568,12 @@
             "value" : "Mover Barra"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить панель"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2414,6 +2636,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As novas transmissões começam com a janela na frente. Para a transmissão atual, use o alfinete na barra."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые трансляции будут начинаться с окном на переднем плане. Для текущей трансляции используйте булавку на панели."
           }
         },
         "sv" : {
@@ -2480,6 +2708,12 @@
             "value" : "Nenhum app encontrado"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения не найдены"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2542,6 +2776,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления"
           }
         },
         "sv" : {
@@ -2608,6 +2848,12 @@
             "value" : "Caneta"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ручка"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2670,6 +2916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fixar Janela da Transmissão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрепить окно трансляции"
           }
         },
         "sv" : {
@@ -2736,6 +2988,12 @@
             "value" : "Encerrar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2798,6 +3056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir para 1×. Mantenha ⌃⌥ pressionadas e role para ampliar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить до 1×. Удерживайте ⌃⌥ и прокручивайте, чтобы изменить масштаб"
           }
         },
         "sv" : {
@@ -2864,6 +3128,12 @@
             "value" : "Clique com o botão direito para alterar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите правой кнопкой, чтобы изменить"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2926,6 +3196,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falha ao Compartilhar a Tela"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось поделиться экраном"
           }
         },
         "sv" : {
@@ -2992,6 +3268,12 @@
             "value" : "A gravação da tela está permitida"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись экрана разрешена"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3054,6 +3336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar apps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск приложений"
           }
         },
         "sv" : {
@@ -3120,6 +3408,12 @@
             "value" : "Selecionar Primeira Área"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать первую область"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3182,6 +3476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecionar Área"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать область"
           }
         },
         "sv" : {
@@ -3248,6 +3548,12 @@
             "value" : "Ajustes…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки…"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3310,6 +3616,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartilhe só uma parte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывайте только часть"
           }
         },
         "sv" : {
@@ -3376,6 +3688,12 @@
             "value" : "Atalhos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетания клавиш"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3438,6 +3756,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar borda tracejada ao redor da área"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать пунктирную рамку вокруг области"
           }
         },
         "sv" : {
@@ -3504,6 +3828,12 @@
             "value" : "Mostrar na Transmissão"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать в трансляции"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3566,6 +3896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar o cursor do mouse na transmissão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать курсор мыши в трансляции"
           }
         },
         "sv" : {
@@ -3632,6 +3968,12 @@
             "value" : "Parar de Desenhar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закончить рисование"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3694,6 +4036,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar Lupa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить лупу"
           }
         },
         "sv" : {
@@ -3760,6 +4108,12 @@
             "value" : "Encerrar Transmissão"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить трансляцию"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3822,6 +4176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Janela da Transmissão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окно трансляции"
           }
         },
         "sv" : {
@@ -3888,6 +4248,12 @@
             "value" : "Não foi possível encontrar a tela selecionada para a gravação."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось найти выбранный экран для записи."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3950,6 +4316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espessura"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толщина"
           }
         },
         "sv" : {
@@ -4016,6 +4388,12 @@
             "value" : "Remover Desfoque"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать размытие"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4078,6 +4456,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfazer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
           }
         },
         "sv" : {
@@ -4144,6 +4528,12 @@
             "value" : "Desafixar Janela da Transmissão"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открепить окно трансляции"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4206,6 +4596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar Última Área"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать последнюю область"
           }
         },
         "sv" : {
@@ -4272,6 +4668,12 @@
             "value" : "Usar ou Ajustar Última Área"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать или настроить последнюю область"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4334,6 +4736,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boas-vindas ao Kirp"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добро пожаловать в Kirp"
           }
         },
         "sv" : {
@@ -4400,6 +4808,12 @@
             "value" : "Quando desativado, só você vê as notificações; elas não aparecem na transmissão."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если выключено, уведомления видите только вы, в трансляции их нет."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4464,6 +4878,12 @@
             "value" : "Com a lupa ativa, mantenha ⌃⌥ pressionadas: rolar altera a ampliação e mover o mouse desloca a parte visível."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При включенной лупе удерживайте ⌃⌥: прокрутка меняет увеличение, а движение мыши сдвигает видимую часть."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4526,6 +4946,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As janelas de apps desativados não ficam visíveis na transmissão. Apps recém-abertos aparecem após um breve atraso."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окна выключенных приложений не видны в трансляции. Только что открытые приложения появляются там с небольшой задержкой."
           }
         },
         "sv" : {
