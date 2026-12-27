@@ -29,32 +29,32 @@ private struct MenuContent: View {
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
-        Button("Bereich auswählen") {
+        Button("Select Region") {
             streamController.startSectionSelector()
         }
 
-        Button(streamController.isStreaming ? "Bereich anpassen" : "Letzten Bereich verwenden") {
+        Button(streamController.isStreaming ? "Adjust Region" : "Use Last Region") {
             streamController.editLastSection()
         }
         .disabled(!streamController.hasLastSection)
 
         if streamController.isStreaming {
-            Toggle("Zeichnen", isOn: $streamController.isDrawing)
+            Toggle("Draw", isOn: $streamController.isDrawing)
 
-            Toggle("Lupe", isOn: $streamController.isZooming)
+            Toggle("Magnify", isOn: $streamController.isZooming)
 
-            Toggle("Stream unscharf", isOn: $streamController.isBlurred)
+            Toggle("Blur Stream", isOn: $streamController.isBlurred)
 
-            Toggle("Stream-Fenster anpinnen", isOn: $streamController.isPinned)
+            Toggle("Pin Stream Window", isOn: $streamController.isPinned)
 
-            Button("Stream beenden") {
+            Button("Stop Stream") {
                 streamController.stopStream()
             }
         }
 
         Divider()
 
-        Button("Einstellungen…") {
+        Button("Settings…") {
             // Menu bar apps are not active by default, so the window would open behind others.
             NSApp.activate()
             openSettings()
@@ -63,7 +63,7 @@ private struct MenuContent: View {
 
         Divider()
 
-        Button("Beenden") {
+        Button("Quit") {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")

@@ -36,7 +36,7 @@ final class Onboarding: NSObject, NSWindowDelegate {
             self.onSelectSection?()
         }
         let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-        window.title = "Willkommen bei Kirp"
+        window.title = String(localized: "Welcome to Kirp")
         window.styleMask = [.titled, .closable, .fullSizeContentView]
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
@@ -65,37 +65,37 @@ struct OnboardingView: View {
                     .resizable()
                     .frame(width: 88, height: 88)
                     .accessibilityHidden(true)
-                Text("Willkommen bei Kirp")
+                Text("Welcome to Kirp")
                     .font(.largeTitle.bold())
             }
 
             VStack(alignment: .leading, spacing: 22) {
                 row(
-                    Image(systemName: "rectangle.dashed"), "Teile nur einen Ausschnitt",
-                    "Kirp spiegelt einen Bereich deines Bildschirms live in ein Fenster. Dieses Fenster wählst du in der Bildschirmfreigabe aus."
+                    Image(systemName: "rectangle.dashed"), "Share just a part",
+                    "Kirp mirrors a region of your screen live into a window. You pick that window when sharing your screen."
                 )
                 VStack(alignment: .leading, spacing: 10) {
                     row(
                         Image(systemName: hasAccess ? "checkmark.circle.fill" : "record.circle"),
-                        hasAccess ? "Bildschirmaufnahme ist erlaubt" : "Bildschirmaufnahme erlauben",
+                        hasAccess ? "Screen recording is allowed" : "Allow screen recording",
                         hasAccess
-                            ? "Kirp selbst speichert und verschickt nichts."
-                            : "Ohne sie kann Kirp den Bereich nicht sehen. Kirp selbst speichert und verschickt nichts. Danach muss Kirp neu starten, macOS bietet dir das an.",
+                            ? "Kirp itself doesn’t store or send anything."
+                            : "Kirp can’t see the region without it. Kirp itself doesn’t store or send anything. Kirp has to restart afterwards, macOS offers to do that.",
                         tint: hasAccess ? .green : .accentColor
                     )
                     if !hasAccess {
-                        Button("Erlauben…", action: requestAccess)
+                        Button("Allow…", action: requestAccess)
                             .padding(.leading, Self.iconWidth + Self.iconGap)
                     }
                 }
                 row(
-                    Image("MenuBarIconOff"), "Kirp sitzt in der Menüleiste",
-                    "Klick oben rechts auf dieses Symbol und dann auf „Bereich auswählen“\(shortcut)."
+                    Image("MenuBarIconOff"), "Kirp lives in the menu bar",
+                    menuBarHint
                 )
             }
 
             Button(action: onSelectSection) {
-                Text(AppSettings.finishedOnboarding ? "Bereich auswählen" : "Ersten Bereich auswählen")
+                Text(AppSettings.finishedOnboarding ? "Select Region" : "Select First Region")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -118,11 +118,14 @@ struct OnboardingView: View {
     private static let iconWidth: CGFloat = 32
     private static let iconGap: CGFloat = 14
 
-    private var shortcut: String {
-        KeyboardShortcuts.getShortcut(for: .sectionSelector).map { ", oder drück \($0)" } ?? ""
+    private var menuBarHint: LocalizedStringKey {
+        guard let shortcut = KeyboardShortcuts.getShortcut(for: .sectionSelector) else {
+            return "Click this icon at the top right, then “Select Region”."
+        }
+        return "Click this icon at the top right, then “Select Region”, or press \(shortcut.description)."
     }
 
-    private func row(_ icon: Image, _ title: String, _ text: String, tint: Color = .accentColor) -> some View {
+    private func row(_ icon: Image, _ title: LocalizedStringKey, _ text: LocalizedStringKey, tint: Color = .accentColor) -> some View {
         HStack(alignment: .top, spacing: Self.iconGap) {
             icon
                 .font(.system(size: 24))

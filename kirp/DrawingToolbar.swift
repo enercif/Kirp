@@ -53,25 +53,25 @@ struct DrawingToolbar: View {
     let onDeleteAll: () -> Void
 
     var body: some View {
-        tool("pencil.tip", label: "Stift", .pen)
-        tool("eraser", label: "Radiergummi", .eraser)
+        tool("pencil.tip", label: "Pen", .pen)
+        tool("eraser", label: "Eraser", .eraser)
         tool(
             tools.pen.laserDrawsLine ? "scribble.variable" : "smallcircle.filled.circle",
-            label: tools.pen.laserDrawsLine ? "Laserpointer: Strich" : "Laserpointer: Punkt", .laser
+            label: tools.pen.laserDrawsLine ? "Laser Pointer: Line" : "Laser Pointer: Dot", .laser
         )
         BarSeparator(isVertical: isVertical)
         ForEach(tools.pen.colors.indices, id: \.self, content: color)
         BarSeparator(isVertical: isVertical)
         BarSizes(
-            name: "Dicke", sizes: $tools.pen.widths, selection: $tools.pen.widthIndex, isEditing: $isEditingSize,
+            name: String(localized: "Thickness"), sizes: $tools.pen.widths, selection: $tools.pen.widthIndex, isEditing: $isEditingSize,
             range: PenSettings.widthRange, text: Self.formatted, diameter: { 3 + 1.5 * $0 }, isVertical: isVertical
         )
         BarSeparator(isVertical: isVertical)
-        BarButton("arrow.uturn.backward", label: "Rückgängig", isVertical: isVertical, action: onUndo)
-        BarButton("trash", label: "Alles löschen", isVertical: isVertical, action: onDeleteAll)
+        BarButton("arrow.uturn.backward", label: "Undo", isVertical: isVertical, action: onUndo)
+        BarButton("trash", label: "Delete All", isVertical: isVertical, action: onDeleteAll)
     }
 
-    private func tool(_ symbol: String, label: String, _ tool: DrawingTool) -> some View {
+    private func tool(_ symbol: String, label: LocalizedStringKey, _ tool: DrawingTool) -> some View {
         BarButton(symbol, label: label, isVertical: isVertical, active: tools.tool == tool) { tools.select(tool) }
     }
 
@@ -83,8 +83,8 @@ struct DrawingToolbar: View {
         }
         return BarOption(
             isVertical: isVertical,
-            label: isFree ? "Freie Farbe" : "Farbe \(index + 1)",
-            help: isFree ? "Freie Farbe wählen" : "Rechtsklick zum Ändern",
+            label: isFree ? "Custom Color" : "Color \(index + 1)",
+            help: isFree ? "Choose a custom color" : "Right-click to change",
             selected: tools.pen.colorIndex == index,
             select: { if isFree { edit() } else { tools.pen.colorIndex = index } },
             edit: edit

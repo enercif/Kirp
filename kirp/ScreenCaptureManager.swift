@@ -20,7 +20,7 @@ enum ScreenCaptureError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .displayNotFound:
-            return "Der ausgewählte Bildschirm konnte nicht für die Aufnahme gefunden werden."
+            return String(localized: "The selected screen could not be found for recording.")
         }
     }
 }

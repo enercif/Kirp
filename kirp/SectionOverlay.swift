@@ -313,6 +313,8 @@ struct BarsView: View {
                 }
             }
         }
+        // Bars are placed and dragged in screen coordinates, also in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
         .coordinateSpace(.named(Self.space))
         .ignoresSafeArea()
         .onChange(of: controller.mode) { model.isEditingSize = false }
@@ -357,23 +359,23 @@ struct IslandButtons: View {
     let isVertical: Bool
 
     var body: some View {
-        BarButton("xmark", label: "Stream beenden", isVertical: isVertical) { controller.stopStream() }
+        BarButton("xmark", label: "Stop Stream", isVertical: isVertical) { controller.stopStream() }
         BarButton(
             controller.isBlurred ? "eye.slash.fill" : "eye.slash",
-            label: controller.isBlurred ? "Stream scharf schalten" : "Stream unscharf schalten",
+            label: controller.isBlurred ? "Unblur Stream" : "Blur Stream",
             isVertical: isVertical, active: controller.isBlurred, tint: .orange
         ) { controller.isBlurred.toggle() }
         BarButton(
             controller.isPinned ? "pin.fill" : "pin",
-            label: controller.isPinned ? "Stream-Fenster lösen" : "Stream-Fenster anpinnen",
+            label: controller.isPinned ? "Unpin Stream Window" : "Pin Stream Window",
             isVertical: isVertical, active: controller.isPinned
         ) { controller.isPinned.toggle() }
         BarButton(
-            "pencil.tip.crop.circle", label: controller.isDrawing ? "Zeichnen beenden" : "Zeichnen",
+            "pencil.tip.crop.circle", label: controller.isDrawing ? "Stop Drawing" : "Draw",
             isVertical: isVertical, active: controller.isDrawing
         ) { controller.toggle(.drawing) }
         BarButton(
-            "plus.magnifyingglass", label: controller.isZooming ? "Lupe ausschalten" : "Lupe",
+            "plus.magnifyingglass", label: controller.isZooming ? "Stop Magnifying" : "Magnify",
             isVertical: isVertical, active: controller.isZooming
         ) { controller.toggle(.zoom) }
     }

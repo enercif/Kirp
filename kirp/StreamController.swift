@@ -224,7 +224,7 @@ final class StreamController {
         // Menu bar apps are not active by default, so the alert would open behind others.
         NSApp.activate()
         let alert = NSAlert()
-        alert.messageText = "Bildschirmfreigabe fehlgeschlagen"
+        alert.messageText = String(localized: "Screen Sharing Failed")
         alert.informativeText = error.localizedDescription
         alert.alertStyle = .warning
         alert.runModal()

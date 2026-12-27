@@ -19,29 +19,29 @@ struct ZoomToolbar: View {
     let isVertical: Bool
 
     var body: some View {
-        mode("rectangle.inset.filled", label: "Ganzen Stream vergrößern", .screen)
-        mode("circle.circle", label: "Lupe an der Maus", .lens)
+        mode("rectangle.inset.filled", label: "Magnify Whole Stream", .screen)
+        mode("circle.circle", label: "Lens at the Mouse", .lens)
         BarSeparator(isVertical: isVertical)
         if zoom.settings.mode == .screen {
             BarButton(
                 "cursorarrow.motionlines",
-                label: zoom.settings.followsMouse ? "Folgt der Maus" : "Folgt der Maus nur mit gehaltenem ⌃⌥",
+                label: zoom.settings.followsMouse ? "Follows the mouse" : "Follows the mouse only while holding ⌃⌥",
                 isVertical: isVertical, active: zoom.settings.followsMouse
             ) { zoom.settings.followsMouse.toggle() }
         } else {
             BarSizes(
-                name: "Lupengröße", sizes: $zoom.settings.lensSizes, selection: $zoom.settings.lensIndex, isEditing: $isEditingSize,
+                name: String(localized: "Lens Size"), sizes: $zoom.settings.lensSizes, selection: $zoom.settings.lensIndex, isEditing: $isEditingSize,
                 range: ZoomSettings.lensRange, text: { "\(Int($0)) pt" }, diameter: { 4 + $0 / 40 }, isVertical: isVertical
             )
         }
         BarSeparator(isVertical: isVertical)
         BarLabel(
             "\(Double(zoom.level).formatted(.number.precision(.fractionLength(1))))×",
-            help: "Auf 1× zurücksetzen. ⌃⌥ halten und scrollen zum Zoomen", isVertical: isVertical
+            help: "Reset to 1×. Hold ⌃⌥ and scroll to zoom", isVertical: isVertical
         ) { zoom.resetLevel() }
     }
 
-    private func mode(_ symbol: String, label: String, _ mode: ZoomSettings.Mode) -> some View {
+    private func mode(_ symbol: String, label: LocalizedStringKey, _ mode: ZoomSettings.Mode) -> some View {
         BarButton(symbol, label: label, isVertical: isVertical, active: zoom.settings.mode == mode) { zoom.settings.mode = mode }
     }
 }

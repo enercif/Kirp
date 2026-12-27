@@ -60,8 +60,8 @@ struct Bar<Content: View>: View {
         .contentShape(.rect)
         .pointerStyle(.grabIdle)
         .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .named(BarsView.space)).onChanged(onDrag).onEnded(onDrop))
-        .help("Ziehen zum Verschieben, mit ⇧ ohne Einrasten")
-        .accessibilityLabel("Leiste verschieben")
+        .help("Drag to move, hold ⇧ to place freely")
+        .accessibilityLabel("Move Bar")
     }
 }
 
@@ -77,9 +77,9 @@ struct BarSeparator: View {
 }
 
 struct BarButton: View {
-    let symbol: String, label: String, isVertical: Bool, active: Bool, tint: Color, action: () -> Void
+    let symbol: String, label: LocalizedStringKey, isVertical: Bool, active: Bool, tint: Color, action: () -> Void
 
-    init(_ symbol: String, label: String, isVertical: Bool, active: Bool = false, tint: Color = .accentColor, action: @escaping () -> Void) {
+    init(_ symbol: String, label: LocalizedStringKey, isVertical: Bool, active: Bool = false, tint: Color = .accentColor, action: @escaping () -> Void) {
         self.symbol = symbol
         self.label = label
         self.isVertical = isVertical
@@ -107,7 +107,7 @@ struct BarButton: View {
 /// One of several choices, which a right click lets the user change.
 struct BarOption<Content: View>: View {
     let isVertical: Bool
-    let label: String, help: String
+    let label: LocalizedStringKey, help: LocalizedStringKey
     let selected: Bool
     let select: () -> Void, edit: () -> Void
     @ViewBuilder let content: Content
@@ -124,7 +124,7 @@ struct BarOption<Content: View>: View {
         .help(help)
         .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityAction(named: "Ändern", edit)
+        .accessibilityAction(named: "Change", edit)
     }
 }
 
@@ -155,8 +155,8 @@ struct BarSizes: View {
                 }
                 BarOption(
                     isVertical: isVertical,
-                    label: "\(name) \(text(sizes[index]))",
-                    help: "\(text(sizes[index])), " + (selection == index ? "Klick zum Ändern" : "Rechtsklick zum Ändern"),
+                    label: LocalizedStringKey("\(name) \(text(sizes[index]))" as String),
+                    help: selection == index ? "\(text(sizes[index])), click to change" : "\(text(sizes[index])), right-click to change",
                     selected: selection == index,
                     select: { if selection == index { edit() } else { selection = index } },
                     edit: edit
@@ -232,9 +232,9 @@ struct BarSlider: View {
 
 /// A button that shows a changing value.
 struct BarLabel: View {
-    let text: String, help: String, isVertical: Bool, action: () -> Void
+    let text: String, help: LocalizedStringKey, isVertical: Bool, action: () -> Void
 
-    init(_ text: String, help: String, isVertical: Bool, action: @escaping () -> Void) {
+    init(_ text: String, help: LocalizedStringKey, isVertical: Bool, action: @escaping () -> Void) {
         self.text = text
         self.help = help
         self.isVertical = isVertical

@@ -190,7 +190,7 @@ final class SectionSelectorView: NSView {
         selection = transform(rect).shrunk(into: area)
     }
 
-    /// A ratio locked via "Aktuell" belongs to that one section; presets outlive it.
+    /// A ratio locked via "Current" belongs to that one section; presets outlive it.
     private func releaseCustomRatio() {
         if let ratio = lockedRatio, !SelectionControls.isPreset(ratio) { lockedRatio = nil }
     }
@@ -557,8 +557,8 @@ private struct SelectionControls: View {
             ZStack(alignment: .bottom) {
                 ratios
                 ZStack {
-                    action("xmark", label: "Löschen", tint: .red, side: -1, action: onDelete)
-                    action("checkmark", label: "Bestätigen", tint: .blue, side: 1, action: onConfirm)
+                    action("xmark", label: "Delete", tint: .red, side: -1, action: onDelete)
+                    action("checkmark", label: "Confirm", tint: .blue, side: 1, action: onConfirm)
                     bar
                 }
             }
@@ -573,6 +573,8 @@ private struct SelectionControls: View {
                 .contentShape(.rect)
                 .onTapGesture {}
         }
+        // Delete and confirm keep their sides in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
         .animation(.bouncy(duration: 0.45), value: hasSelection)
         .animation(.bouncy(duration: 0.45), value: showsRatios)
     }
@@ -588,14 +590,14 @@ private struct SelectionControls: View {
 
     private var ratios: some View {
         HStack(spacing: 4) {
-            chip("Frei", selected: lockedRatio == nil) { onRatio(nil) }
+            chip("Free", selected: lockedRatio == nil) { onRatio(nil) }
             ForEach(Self.presets, id: \.0) { title, ratio in
                 let selected = lockedRatio.map { Self.matches($0, ratio) } ?? false
-                chip(title, selected: selected) { onRatio(selected ? nil : ratio) }
+                chip(LocalizedStringKey(title), selected: selected) { onRatio(selected ? nil : ratio) }
             }
             let custom = lockedRatio.map { !Self.isPreset($0) } ?? false
             // Read on click: the bar isn't rebuilt while the section is being resized.
-            chip("Aktuell", selected: custom) { onRatio(custom ? nil : currentRatio()) }
+            chip("Current", selected: custom) { onRatio(custom ? nil : currentRatio()) }
                 .disabled(!hasSelection)
                 .opacity(hasSelection ? 1 : 0.35)
         }
@@ -613,7 +615,7 @@ private struct SelectionControls: View {
     }
 
     /// Prominent coloured glass: the two decisions, delete and confirm.
-    private func action(_ symbol: String, label: String, tint: Color, side: CGFloat, action: @escaping () -> Void) -> some View {
+    private func action(_ symbol: String, label: LocalizedStringKey, tint: Color, side: CGFloat, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 15, weight: .bold))
@@ -647,7 +649,7 @@ private struct SelectionControls: View {
         .opacity(enabled ? 1 : 0.35)
     }
 
-    private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    private func chip(_ title: LocalizedStringKey, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .buttonStyle(.plain)
             .font(.system(size: 12, weight: .medium))

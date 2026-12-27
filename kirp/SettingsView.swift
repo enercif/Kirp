@@ -9,9 +9,9 @@ import KeyboardShortcuts
 struct SettingsView: View {
     var body: some View {
         TabView {
-            Tab("Allgemein", systemImage: "gearshape") { GeneralPane() }
-            Tab("Im Stream anzeigen", systemImage: "eye") { ShownAppsPane() }
-            Tab("Tastenkürzel", systemImage: "keyboard") { ShortcutsPane() }
+            Tab("General", systemImage: "gearshape") { GeneralPane() }
+            Tab("Show in Stream", systemImage: "eye") { ShownAppsPane() }
+            Tab("Shortcuts", systemImage: "keyboard") { ShortcutsPane() }
         }
         .formStyle(.grouped)
         .frame(width: 480, height: 420)
@@ -26,22 +26,22 @@ private struct GeneralPane: View {
 
     var body: some View {
         Form {
-            Section("Aufnahme") {
-                Toggle("Mauszeiger im Stream anzeigen", isOn: $showsCursor)
+            Section("Capture") {
+                Toggle("Show mouse pointer in stream", isOn: $showsCursor)
             }
 
             Section {
-                Toggle("Stream-Fenster anpinnen", isOn: $pinsWindow)
+                Toggle("Pin Stream Window", isOn: $pinsWindow)
             } header: {
-                Text("Stream-Fenster")
+                Text("Stream Window")
             } footer: {
-                Text("Neue Streams starten dann mit dem Fenster im Vordergrund. Für den laufenden Stream gilt der Pin in der Leiste.")
+                Text("New streams then start with the window in front. For the current stream, use the pin in the bar.")
                     .foregroundStyle(.secondary)
             }
 
-            Section("Markierung") {
-                Toggle("Stream-Bereich gestrichelt umranden", isOn: $showsBorder)
-                ColorPicker("Farbe der Umrandung", selection: $borderColor, supportsOpacity: false)
+            Section("Border") {
+                Toggle("Show dashed border around the region", isOn: $showsBorder)
+                ColorPicker("Border color", selection: $borderColor, supportsOpacity: false)
                     .disabled(!showsBorder)
             }
         }
@@ -63,9 +63,9 @@ private struct ShownAppsPane: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Mitteilungen", isOn: $showsNotifications)
+                Toggle("Notifications", isOn: $showsNotifications)
             } footer: {
-                Text("Ausgeschaltet sind Mitteilungen nur für dich sichtbar, nicht im Stream.")
+                Text("When off, notifications are only visible to you, not in the stream.")
                     .foregroundStyle(.secondary)
             }
 
@@ -73,12 +73,12 @@ private struct ShownAppsPane: View {
                 HStack {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(.secondary)
-                    TextField("Apps suchen", text: $search, prompt: Text("Apps suchen"))
+                    TextField("Search apps", text: $search, prompt: Text("Search apps"))
                         .labelsHidden()
                         .multilineTextAlignment(.leading)
                 }
                 if foundApps.isEmpty, !installedApps.isEmpty {
-                    Text("Keine App gefunden")
+                    Text("No apps found")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(foundApps) { app in
@@ -91,7 +91,7 @@ private struct ShownAppsPane: View {
                     }
                 }
             } footer: {
-                Text("Fenster ausgeschalteter Apps sind im Stream nicht sichtbar. Neu geöffnete Apps erscheinen dort mit kurzer Verzögerung.")
+                Text("Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -113,26 +113,26 @@ private struct ShortcutsPane: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent("Bereichsauswahl öffnen") {
+                LabeledContent("Select Region") {
                     KeyboardShortcuts.Recorder(for: .sectionSelector)
                 }
-                LabeledContent("Letzten Bereich verwenden / anpassen") {
+                LabeledContent("Use or Adjust Last Region") {
                     KeyboardShortcuts.Recorder(for: .lastSection)
                 }
-                LabeledContent("Zeichnen") {
+                LabeledContent("Draw") {
                     KeyboardShortcuts.Recorder(for: .toggleDrawing)
                 }
-                LabeledContent("Lupe") {
+                LabeledContent("Magnify") {
                     KeyboardShortcuts.Recorder(for: .toggleZoom)
                 }
-                LabeledContent("Stream unscharf schalten") {
+                LabeledContent("Blur Stream") {
                     KeyboardShortcuts.Recorder(for: .toggleBlur)
                 }
-                LabeledContent("Stream-Fenster anpinnen") {
+                LabeledContent("Pin Stream Window") {
                     KeyboardShortcuts.Recorder(for: .togglePin)
                 }
             } footer: {
-                Text("Bei aktiver Lupe ⌃⌥ halten: Scrollen ändert die Vergrößerung, Bewegen der Maus verschiebt den Ausschnitt.")
+                Text("While magnifying, hold ⌃⌥: scrolling changes the magnification, moving the mouse shifts the visible part.")
                     .foregroundStyle(.secondary)
             }
         }
