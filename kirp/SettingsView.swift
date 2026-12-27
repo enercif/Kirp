@@ -70,12 +70,11 @@ private struct ShownAppsPane: View {
     }
 
     var body: some View {
-        Form {
+        // Unlike a form, a list only builds the rows in sight.
+        List {
             Section {
-                Toggle("Notifications", isOn: $showsNotifications)
-            } footer: {
-                Text("When off, notifications are only visible to you, not in the stream.")
-                    .foregroundStyle(.secondary)
+                row(Text("Notifications"), isOn: $showsNotifications) { Text("Notifications") }
+                footnote(Text("When off, notifications are only visible to you, not in the stream."))
             }
 
             Section {
@@ -84,14 +83,14 @@ private struct ShownAppsPane: View {
                         .foregroundStyle(.secondary)
                     TextField("Search apps", text: $search, prompt: Text("Search apps"))
                         .labelsHidden()
-                        .multilineTextAlignment(.leading)
+                        .textFieldStyle(.plain)
                 }
                 if foundApps.isEmpty, !installedApps.isEmpty {
                     Text("No apps found")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(foundApps) { app in
-                    Toggle(isOn: isShown(app)) {
+                    row(Text(verbatim: app.name), isOn: isShown(app)) {
                         Label {
                             Text(app.name)
                         } icon: {
@@ -99,12 +98,34 @@ private struct ShownAppsPane: View {
                         }
                     }
                 }
-            } footer: {
-                Text("Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay.")
-                    .foregroundStyle(.secondary)
+                footnote(Text("Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay."))
             }
         }
+        .listStyle(.inset)
+        .environment(\.defaultMinListRowHeight, 32)
         .task { installedApps = await InstalledApp.all() }
+    }
+
+    /// A row, because a list cuts off its footers after one line.
+    private func footnote(_ text: Text) -> some View {
+        text
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .listRowSeparator(.hidden)
+    }
+
+    /// In a list, a toggle would neither be a switch nor reach the trailing edge by itself.
+    private func row(_ name: Text, isOn: Binding<Bool>, @ViewBuilder label: () -> some View) -> some View {
+        HStack {
+            label()
+                .accessibilityHidden(true)
+            Spacer()
+            Toggle(isOn: isOn) { name }
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+        }
     }
 
     private func isShown(_ app: InstalledApp) -> Binding<Bool> {
