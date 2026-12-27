@@ -201,6 +201,7 @@
 				ko,
 				"zh-Hans",
 				"zh-Hant",
+				id,
 			);
 			mainGroup = 8CBF8CC63059F60300041D71;
 			minimizedProjectReferenceProxies = 1;

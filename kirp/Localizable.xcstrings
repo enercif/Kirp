@@ -21,6 +21,12 @@
             "value" : "%@, cliquer pour modifier"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, klik untuk mengubah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -113,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, clic droit pour modifier"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, klik kanan untuk mengubah"
           }
         },
         "it" : {
@@ -209,6 +221,12 @@
             "value" : "Ajuster la zone"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesuaikan Area"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -301,6 +319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autoriser l’enregistrement de l’écran"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan perekaman layar"
           }
         },
         "it" : {
@@ -397,6 +421,12 @@
             "value" : "Autoriser…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flouter le flux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buramkan Siaran"
           }
         },
         "it" : {
@@ -585,6 +621,12 @@
             "value" : "Bordure"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bingkai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,6 +719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couleur de la bordure"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warna bingkai"
           }
         },
         "it" : {
@@ -773,6 +821,12 @@
             "value" : "Capture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perekaman"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -865,6 +919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubah"
           }
         },
         "it" : {
@@ -961,6 +1021,12 @@
             "value" : "Choisir une couleur personnalisée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih warna khusus"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1053,6 +1119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cliquez sur cette icône en haut à droite, puis sur « Sélectionner une zone », ou appuyez sur %@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik ikon ini di kanan atas, lalu “Pilih Area”, atau tekan %@."
           }
         },
         "it" : {
@@ -1149,6 +1221,12 @@
             "value" : "Cliquez sur cette icône en haut à droite, puis sur « Sélectionner une zone »."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik ikon ini di kanan atas, lalu “Pilih Area”."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1241,6 +1319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couleur %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warna %lld"
           }
         },
         "it" : {
@@ -1337,6 +1421,12 @@
             "value" : "Confirmer"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfirmasi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1429,6 +1519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actuel"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat Ini"
           }
         },
         "it" : {
@@ -1525,6 +1621,12 @@
             "value" : "Couleur personnalisée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warna Khusus"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1617,6 +1719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus"
           }
         },
         "it" : {
@@ -1713,6 +1821,12 @@
             "value" : "Tout supprimer"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus Semua"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1805,6 +1919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faire glisser pour déplacer, maintenir ⇧ pour placer librement"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seret untuk memindahkan, tahan ⇧ untuk menempatkan dengan bebas"
           }
         },
         "it" : {
@@ -1901,6 +2021,12 @@
             "value" : "Dessiner"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gambar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1993,6 +2119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gomme"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penghapus"
           }
         },
         "it" : {
@@ -2089,6 +2221,12 @@
             "value" : "Suit la souris"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengikuti mouse"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2181,6 +2319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suit la souris uniquement en maintenant ⌃⌥"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengikuti mouse hanya saat ⌃⌥ ditahan"
           }
         },
         "it" : {
@@ -2277,6 +2421,12 @@
             "value" : "Libre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bebas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2369,6 +2519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Général"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umum"
           }
         },
         "it" : {
@@ -2468,6 +2624,12 @@
             "value" : "Sans cette autorisation, Kirp ne peut pas voir la zone. Kirp n’enregistre et n’envoie rien. Kirp doit ensuite redémarrer, macOS vous le proposera."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanpa izin ini, Kirp tidak dapat melihat area tersebut. Kirp tidak menyimpan atau mengirim apa pun. Setelah itu Kirp harus dimulai ulang, macOS akan menawarkannya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2560,6 +2722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp n’enregistre et n’envoie rien."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp tidak menyimpan atau mengirim apa pun."
           }
         },
         "it" : {
@@ -2656,6 +2824,12 @@
             "value" : "Kirp se trouve dans la barre des menus"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp ada di bar menu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2748,6 +2922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp reproduit en direct une zone de votre écran dans une fenêtre. Choisissez cette fenêtre lorsque vous partagez votre écran."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp mencerminkan satu area layar Anda secara langsung ke sebuah jendela. Pilih jendela itu saat berbagi layar."
           }
         },
         "it" : {
@@ -2844,6 +3024,12 @@
             "value" : "Pointeur laser : point"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penunjuk Laser: Titik"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2936,6 +3122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pointeur laser : trait"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penunjuk Laser: Garis"
           }
         },
         "it" : {
@@ -3032,6 +3224,12 @@
             "value" : "Taille de la loupe"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran Kaca Pembesar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3124,6 +3322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loupe sur la souris"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaca Pembesar di Mouse"
           }
         },
         "it" : {
@@ -3220,6 +3424,12 @@
             "value" : "Loupe"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaca Pembesar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3312,6 +3522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agrandir tout le flux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perbesar Seluruh Siaran"
           }
         },
         "it" : {
@@ -3408,6 +3624,12 @@
             "value" : "Déplacer la barre"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindahkan Bar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3500,6 +3722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les nouveaux flux démarrent alors avec la fenêtre au premier plan. Pour le flux en cours, utilisez l’épingle de la barre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siaran baru akan dimulai dengan jendela di depan. Untuk siaran saat ini, gunakan pin di bar."
           }
         },
         "it" : {
@@ -3596,6 +3824,12 @@
             "value" : "Aucune app trouvée"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada app yang ditemukan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3688,6 +3922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notifications"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemberitahuan"
           }
         },
         "it" : {
@@ -3784,6 +4024,12 @@
             "value" : "Stylo"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pena"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3876,6 +4122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épingler la fenêtre du flux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sematkan Jendela Siaran"
           }
         },
         "it" : {
@@ -3972,6 +4224,12 @@
             "value" : "Quitter"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4064,6 +4322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser à 1×. Maintenir ⌃⌥ et faire défiler pour zoomer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atur ulang ke 1×. Tahan ⌃⌥ dan gulir untuk zoom"
           }
         },
         "it" : {
@@ -4160,6 +4424,12 @@
             "value" : "Clic droit pour modifier"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik kanan untuk mengubah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4252,6 +4522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec du partage d’écran"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagal Berbagi Layar"
           }
         },
         "it" : {
@@ -4348,6 +4624,12 @@
             "value" : "L’enregistrement de l’écran est autorisé"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perekaman layar diizinkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4440,6 +4722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher des apps"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari app"
           }
         },
         "it" : {
@@ -4536,6 +4824,12 @@
             "value" : "Sélectionner une première zone"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih Area Pertama"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4628,6 +4922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélectionner une zone"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih Area"
           }
         },
         "it" : {
@@ -4724,6 +5024,12 @@
             "value" : "Réglages…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4816,6 +5122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partagez seulement une partie"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagikan sebagian saja"
           }
         },
         "it" : {
@@ -4912,6 +5224,12 @@
             "value" : "Raccourcis"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pintasan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5004,6 +5322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher une bordure en pointillés autour de la zone"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan bingkai putus-putus di sekeliling area"
           }
         },
         "it" : {
@@ -5100,6 +5424,12 @@
             "value" : "Afficher dans le flux"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan di Siaran"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5192,6 +5522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher le pointeur dans le flux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan penunjuk mouse di siaran"
           }
         },
         "it" : {
@@ -5288,6 +5624,12 @@
             "value" : "Arrêter de dessiner"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berhenti Menggambar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5380,6 +5722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Désactiver la loupe"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matikan Kaca Pembesar"
           }
         },
         "it" : {
@@ -5476,6 +5824,12 @@
             "value" : "Arrêter le flux"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hentikan Siaran"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5568,6 +5922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre du flux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jendela Siaran"
           }
         },
         "it" : {
@@ -5664,6 +6024,12 @@
             "value" : "L’écran sélectionné est introuvable pour l’enregistrement."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layar yang dipilih tidak dapat ditemukan untuk perekaman."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5756,6 +6122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épaisseur"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketebalan"
           }
         },
         "it" : {
@@ -5852,6 +6224,12 @@
             "value" : "Ne plus flouter le flux"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus Buram"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5944,6 +6322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuler"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urungkan"
           }
         },
         "it" : {
@@ -6040,6 +6424,12 @@
             "value" : "Désépingler la fenêtre du flux"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lepas Sematan Jendela Siaran"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6132,6 +6522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utiliser la dernière zone"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan Area Terakhir"
           }
         },
         "it" : {
@@ -6228,6 +6624,12 @@
             "value" : "Utiliser ou ajuster la dernière zone"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan atau Sesuaikan Area Terakhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6320,6 +6722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bienvenue dans Kirp"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selamat Datang di Kirp"
           }
         },
         "it" : {
@@ -6416,6 +6824,12 @@
             "value" : "Si cette option est désactivée, vous seul voyez les notifications, elles n’apparaissent pas dans le flux."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika dimatikan, pemberitahuan hanya terlihat oleh Anda, tidak di siaran."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6510,6 +6924,12 @@
             "value" : "Lorsque la loupe est active, maintenez ⌃⌥ : le défilement modifie l’agrandissement, le mouvement de la souris déplace la partie visible."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat kaca pembesar aktif, tahan ⌃⌥: menggulir mengubah perbesaran, menggerakkan mouse menggeser bagian yang terlihat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6602,6 +7022,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les fenêtres des apps désactivées ne sont pas visibles dans le flux. Les apps qui viennent d’être ouvertes y apparaissent après un court délai."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jendela app yang dimatikan tidak terlihat di siaran. App yang baru dibuka muncul di sana setelah jeda singkat."
           }
         },
         "it" : {
