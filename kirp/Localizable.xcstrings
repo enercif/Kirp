@@ -87,6 +87,12 @@
             "value" : "%@, клацніть, щоб змінити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, bấm để thay đổi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -185,6 +191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, клацніть правою кнопкою, щоб змінити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, bấm chuột phải để thay đổi"
           }
         },
         "zh-Hans" : {
@@ -287,6 +299,12 @@
             "value" : "Налаштувати ділянку"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều chỉnh vùng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -385,6 +403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дозвольте запис екрана"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép ghi màn hình"
           }
         },
         "zh-Hans" : {
@@ -487,6 +511,12 @@
             "value" : "Дозволити…"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -585,6 +615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Розмити трансляцію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Làm mờ luồng"
           }
         },
         "zh-Hans" : {
@@ -687,6 +723,12 @@
             "value" : "Рамка"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viền"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -785,6 +827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Колір рамки"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Màu viền"
           }
         },
         "zh-Hans" : {
@@ -887,6 +935,12 @@
             "value" : "Захоплення"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi hình"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -985,6 +1039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Змінити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thay đổi"
           }
         },
         "zh-Hans" : {
@@ -1087,6 +1147,12 @@
             "value" : "Вибрати власний колір"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn màu tùy chỉnh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1185,6 +1251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Клацніть цю іконку вгорі праворуч, а потім «Вибрати ділянку», або натисніть %@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm vào biểu tượng này ở trên cùng bên phải, sau đó bấm “Chọn vùng”, hoặc nhấn %@."
           }
         },
         "zh-Hans" : {
@@ -1287,6 +1359,12 @@
             "value" : "Клацніть цю іконку вгорі праворуч, а потім «Вибрати ділянку»."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm vào biểu tượng này ở trên cùng bên phải, sau đó bấm “Chọn vùng”."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Колір %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Màu %lld"
           }
         },
         "zh-Hans" : {
@@ -1487,6 +1571,12 @@
             "value" : "Підтвердити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác nhận"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1585,6 +1675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поточне"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện tại"
           }
         },
         "zh-Hans" : {
@@ -1687,6 +1783,12 @@
             "value" : "Власний колір"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Màu tùy chỉnh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1785,6 +1887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Видалити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa"
           }
         },
         "zh-Hans" : {
@@ -1887,6 +1995,12 @@
             "value" : "Видалити все"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa tất cả"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1985,6 +2099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перетягніть, щоб перемістити; утримуйте ⇧, щоб розмістити вільно"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kéo để di chuyển, giữ ⇧ để đặt tự do"
           }
         },
         "zh-Hans" : {
@@ -2087,6 +2207,12 @@
             "value" : "Малювання"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vẽ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2185,6 +2311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Гумка"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tẩy"
           }
         },
         "zh-Hans" : {
@@ -2287,6 +2419,12 @@
             "value" : "Рухається за мишею"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đi theo chuột"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2385,6 +2523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Рухається за мишею лише з утриманням ⌃⌥"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ đi theo chuột khi giữ ⌃⌥"
           }
         },
         "zh-Hans" : {
@@ -2487,6 +2631,12 @@
             "value" : "Довільне"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự do"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2585,6 +2735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Загальні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt chung"
           }
         },
         "zh-Hans" : {
@@ -2690,6 +2846,12 @@
             "value" : "Без цього дозволу Kirp не бачить ділянку. Kirp нічого не зберігає й не надсилає. Після цього Kirp потрібно перезапустити, macOS це запропонує."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu không có quyền này, Kirp không thể thấy vùng đã chọn. Kirp không lưu trữ hay gửi bất cứ thứ gì. Sau đó cần khởi động lại Kirp, macOS sẽ đề nghị bạn làm việc này."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2788,6 +2950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp нічого не зберігає й не надсилає."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp không lưu trữ hay gửi bất cứ thứ gì."
           }
         },
         "zh-Hans" : {
@@ -2890,6 +3058,12 @@
             "value" : "Kirp розташовано в смузі меню"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp nằm trên thanh menu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2988,6 +3162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp наживо відтворює ділянку вашого екрана у вікні. Виберіть це вікно, коли ділитеся екраном."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp phản chiếu trực tiếp một vùng màn hình của bạn vào một cửa sổ. Hãy chọn cửa sổ đó khi chia sẻ màn hình."
           }
         },
         "zh-Hans" : {
@@ -3090,6 +3270,12 @@
             "value" : "Лазерна указка: точка"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bút laser: Chấm"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3188,6 +3374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Лазерна указка: лінія"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bút laser: Đường"
           }
         },
         "zh-Hans" : {
@@ -3290,6 +3482,12 @@
             "value" : "Розмір лупи"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cỡ kính lúp"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3388,6 +3586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Лупа біля миші"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kính lúp tại chuột"
           }
         },
         "zh-Hans" : {
@@ -3490,6 +3694,12 @@
             "value" : "Лупа"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kính lúp"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3588,6 +3798,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Збільшити всю трансляцію"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phóng to toàn bộ luồng"
           }
         },
         "zh-Hans" : {
@@ -3690,6 +3906,12 @@
             "value" : "Перемістити панель"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di chuyển thanh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3788,6 +4010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нові трансляції починатимуться з вікном на передньому плані. Для поточної трансляції скористайтеся шпилькою на панелі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các luồng mới sẽ bắt đầu với cửa sổ ở phía trước. Với luồng hiện tại, hãy dùng ghim trên thanh."
           }
         },
         "zh-Hans" : {
@@ -3890,6 +4118,12 @@
             "value" : "Програм не знайдено"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy ứng dụng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3988,6 +4222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сповіщення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông báo"
           }
         },
         "zh-Hans" : {
@@ -4090,6 +4330,12 @@
             "value" : "Ручка"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bút"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4188,6 +4434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Закріпити вікно трансляції"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghim cửa sổ luồng"
           }
         },
         "zh-Hans" : {
@@ -4290,6 +4542,12 @@
             "value" : "Завершити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thoát"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4388,6 +4646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скинути до 1×. Утримуйте ⌃⌥ і прокручуйте, щоб масштабувати"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt lại về 1×. Giữ ⌃⌥ và cuộn để thu phóng"
           }
         },
         "zh-Hans" : {
@@ -4490,6 +4754,12 @@
             "value" : "Клацніть правою кнопкою, щоб змінити"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm chuột phải để thay đổi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4588,6 +4858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не вдалося поділитися екраном"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể chia sẻ màn hình"
           }
         },
         "zh-Hans" : {
@@ -4690,6 +4966,12 @@
             "value" : "Запис екрана дозволено"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã cho phép ghi màn hình"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4788,6 +5070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пошук програм"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm ứng dụng"
           }
         },
         "zh-Hans" : {
@@ -4890,6 +5178,12 @@
             "value" : "Вибрати першу ділянку"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn vùng đầu tiên"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4988,6 +5282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вибрати ділянку"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn vùng"
           }
         },
         "zh-Hans" : {
@@ -5090,6 +5390,12 @@
             "value" : "Параметри…"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5188,6 +5494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показуйте лише частину"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ chia sẻ một phần"
           }
         },
         "zh-Hans" : {
@@ -5290,6 +5602,12 @@
             "value" : "Клавіатурні скорочення"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phím tắt"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5388,6 +5706,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показувати пунктирну рамку навколо ділянки"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị viền nét đứt quanh vùng"
           }
         },
         "zh-Hans" : {
@@ -5490,6 +5814,12 @@
             "value" : "Показувати в трансляції"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị trong luồng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5588,6 +5918,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показувати курсор миші в трансляції"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị con trỏ chuột trong luồng"
           }
         },
         "zh-Hans" : {
@@ -5690,6 +6026,12 @@
             "value" : "Завершити малювання"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng vẽ"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5788,6 +6130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вимкнути лупу"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt kính lúp"
           }
         },
         "zh-Hans" : {
@@ -5890,6 +6238,12 @@
             "value" : "Зупинити трансляцію"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng luồng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5988,6 +6342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вікно трансляції"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cửa sổ luồng"
           }
         },
         "zh-Hans" : {
@@ -6090,6 +6450,12 @@
             "value" : "Не вдалося знайти вибраний екран для запису."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy màn hình đã chọn để ghi."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6188,6 +6554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Товщина"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Độ dày"
           }
         },
         "zh-Hans" : {
@@ -6290,6 +6662,12 @@
             "value" : "Прибрати розмиття"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ làm mờ luồng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6388,6 +6766,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скасувати"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoàn tác"
           }
         },
         "zh-Hans" : {
@@ -6490,6 +6874,12 @@
             "value" : "Відкріпити вікно трансляції"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ ghim cửa sổ luồng"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6588,6 +6978,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Використати останню ділянку"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng vùng gần nhất"
           }
         },
         "zh-Hans" : {
@@ -6690,6 +7086,12 @@
             "value" : "Використати або налаштувати останню ділянку"
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng hoặc điều chỉnh vùng gần nhất"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6788,6 +7190,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вітаємо в Kirp"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chào mừng bạn đến với Kirp"
           }
         },
         "zh-Hans" : {
@@ -6890,6 +7298,12 @@
             "value" : "Якщо вимкнено, сповіщення бачите лише ви, у трансляції їх немає."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi tắt, chỉ bạn thấy thông báo, chúng không xuất hiện trong luồng."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6990,6 +7404,12 @@
             "value" : "Коли лупа ввімкнена, утримуйте ⌃⌥: прокручування змінює збільшення, а рух миші зсуває видиму частину."
           }
         },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi dùng kính lúp, hãy giữ ⌃⌥: cuộn để thay đổi độ phóng đại, di chuyển chuột để dịch chuyển phần hiển thị."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7088,6 +7508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вікна вимкнених програм не видно в трансляції. Щойно відкриті програми з’являються там із невеликою затримкою."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cửa sổ của các ứng dụng đã tắt không hiển thị trong luồng. Ứng dụng mới mở sẽ xuất hiện sau một khoảng trễ ngắn."
           }
         },
         "zh-Hans" : {
