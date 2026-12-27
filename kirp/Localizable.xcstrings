@@ -86,6 +86,12 @@
             "state" : "translated",
             "value" : "%@，点按以更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，按一下以更改"
+          }
         }
       }
     },
@@ -173,6 +179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@，右键点按以更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，按右鍵以更改"
           }
         }
       }
@@ -262,6 +274,12 @@
             "state" : "translated",
             "value" : "调整区域"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "調整區域"
+          }
         }
       }
     },
@@ -349,6 +367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许屏幕录制"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許螢幕錄製"
           }
         }
       }
@@ -438,6 +462,12 @@
             "state" : "translated",
             "value" : "允许…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許⋯"
+          }
         }
       }
     },
@@ -525,6 +555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模糊直播画面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模糊直播畫面"
           }
         }
       }
@@ -614,6 +650,12 @@
             "state" : "translated",
             "value" : "边框"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邊框"
+          }
         }
       }
     },
@@ -701,6 +743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "边框颜色"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邊框顏色"
           }
         }
       }
@@ -790,6 +838,12 @@
             "state" : "translated",
             "value" : "捕捉"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擷取"
+          }
         }
       }
     },
@@ -874,6 +928,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "更改"
@@ -966,6 +1026,12 @@
             "state" : "translated",
             "value" : "选取自定义颜色"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇自訂顏色"
+          }
         }
       }
     },
@@ -1053,6 +1119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按右上角的这个图标，然后点按“选择区域”，或按下 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下右上角的這個圖像，然後按一下「選取區域」，或按下 %@。"
           }
         }
       }
@@ -1142,6 +1214,12 @@
             "state" : "translated",
             "value" : "点按右上角的这个图标，然后点按“选择区域”。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下右上角的這個圖像，然後按一下「選取區域」。"
+          }
         }
       }
     },
@@ -1229,6 +1307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "颜色 %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顏色 %lld"
           }
         }
       }
@@ -1318,6 +1402,12 @@
             "state" : "translated",
             "value" : "确认"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認"
+          }
         }
       }
     },
@@ -1405,6 +1495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前比例"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前比例"
           }
         }
       }
@@ -1494,6 +1590,12 @@
             "state" : "translated",
             "value" : "自定义颜色"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂顏色"
+          }
         }
       }
     },
@@ -1581,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "删除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
           }
         }
       }
@@ -1670,6 +1778,12 @@
             "state" : "translated",
             "value" : "全部删除"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部刪除"
+          }
         }
       }
     },
@@ -1757,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拖移以移动，按住 ⇧ 可自由放置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖移來移動，按住 ⇧ 可自由放置"
           }
         }
       }
@@ -1846,6 +1966,12 @@
             "state" : "translated",
             "value" : "绘图"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繪圖"
+          }
         }
       }
     },
@@ -1930,6 +2056,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橡皮擦"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "橡皮擦"
@@ -2022,6 +2154,12 @@
             "state" : "translated",
             "value" : "跟随鼠标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟隨滑鼠"
+          }
         }
       }
     },
@@ -2110,6 +2248,12 @@
             "state" : "translated",
             "value" : "仅在按住 ⌃⌥ 时跟随鼠标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只在按住 ⌃⌥ 時跟隨滑鼠"
+          }
         }
       }
     },
@@ -2194,6 +2338,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由"
@@ -2286,6 +2436,12 @@
             "state" : "translated",
             "value" : "通用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
         }
       }
     },
@@ -2377,6 +2533,12 @@
             "state" : "translated",
             "value" : "没有此权限，Kirp 无法看到该区域。Kirp 不会存储或发送任何内容。之后需要重新启动 Kirp，macOS 会提示你操作。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有此權限，Kirp 就無法看到該區域。Kirp 不會儲存或傳送任何內容。之後需要重新啟動 Kirp，macOS 會提示你操作。"
+          }
         }
       }
     },
@@ -2464,6 +2626,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp 不会存储或发送任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp 不會儲存或傳送任何內容。"
           }
         }
       }
@@ -2553,6 +2721,12 @@
             "state" : "translated",
             "value" : "Kirp 位于菜单栏中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp 位於選單列中"
+          }
         }
       }
     },
@@ -2640,6 +2814,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp 将屏幕上的一个区域实时镜像到一个窗口中。共享屏幕时选择该窗口即可。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp 會將螢幕上的一個區域即時鏡像到視窗中。分享螢幕時選擇該視窗即可。"
           }
         }
       }
@@ -2729,6 +2909,12 @@
             "state" : "translated",
             "value" : "激光笔：圆点"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雷射筆：圓點"
+          }
         }
       }
     },
@@ -2816,6 +3002,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "激光笔：线条"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雷射筆：線條"
           }
         }
       }
@@ -2905,6 +3097,12 @@
             "state" : "translated",
             "value" : "放大镜大小"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大鏡大小"
+          }
         }
       }
     },
@@ -2992,6 +3190,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鼠标处的放大镜"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑鼠位置的放大鏡"
           }
         }
       }
@@ -3081,6 +3285,12 @@
             "state" : "translated",
             "value" : "放大镜"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大鏡"
+          }
         }
       }
     },
@@ -3168,6 +3378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "放大整个直播画面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大整個直播畫面"
           }
         }
       }
@@ -3257,6 +3473,12 @@
             "state" : "translated",
             "value" : "移动工具条"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動工具列"
+          }
         }
       }
     },
@@ -3344,6 +3566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新的直播开始时，窗口会显示在最前面。对于当前直播，请使用工具条中的图钉。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的直播開始時，視窗會顯示在最前面。對於目前的直播，請使用工具列中的圖釘。"
           }
         }
       }
@@ -3433,6 +3661,12 @@
             "state" : "translated",
             "value" : "未找到 App"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到 App"
+          }
         }
       }
     },
@@ -3517,6 +3751,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知"
@@ -3609,6 +3849,12 @@
             "state" : "translated",
             "value" : "画笔"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "畫筆"
+          }
         }
       }
     },
@@ -3696,6 +3942,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "固定直播窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定直播視窗"
           }
         }
       }
@@ -3785,6 +4037,12 @@
             "state" : "translated",
             "value" : "退出"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束"
+          }
         }
       }
     },
@@ -3872,6 +4130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "还原为 1×。按住 ⌃⌥ 并滚动以缩放"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置為 1×。按住 ⌃⌥ 並捲動來縮放"
           }
         }
       }
@@ -3961,6 +4225,12 @@
             "state" : "translated",
             "value" : "右键点按以更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按右鍵以更改"
+          }
         }
       }
     },
@@ -4048,6 +4318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕共享失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕分享失敗"
           }
         }
       }
@@ -4137,6 +4413,12 @@
             "state" : "translated",
             "value" : "已允许屏幕录制"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允許螢幕錄製"
+          }
         }
       }
     },
@@ -4224,6 +4506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋 App"
           }
         }
       }
@@ -4313,6 +4601,12 @@
             "state" : "translated",
             "value" : "选择第一个区域"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取第一個區域"
+          }
         }
       }
     },
@@ -4400,6 +4694,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择区域"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取區域"
           }
         }
       }
@@ -4489,6 +4789,12 @@
             "state" : "translated",
             "value" : "设置…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定⋯"
+          }
         }
       }
     },
@@ -4576,6 +4882,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只共享一部分"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只分享一部分"
           }
         }
       }
@@ -4665,6 +4977,12 @@
             "state" : "translated",
             "value" : "快捷键"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速鍵"
+          }
         }
       }
     },
@@ -4752,6 +5070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在区域周围显示虚线边框"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在區域周圍顯示虛線邊框"
           }
         }
       }
@@ -4841,6 +5165,12 @@
             "state" : "translated",
             "value" : "在直播中显示"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在直播中顯示"
+          }
         }
       }
     },
@@ -4928,6 +5258,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在直播中显示鼠标指针"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在直播中顯示滑鼠指標"
           }
         }
       }
@@ -5017,6 +5353,12 @@
             "state" : "translated",
             "value" : "停止绘图"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止繪圖"
+          }
         }
       }
     },
@@ -5105,6 +5447,12 @@
             "state" : "translated",
             "value" : "关闭放大镜"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉放大鏡"
+          }
         }
       }
     },
@@ -5189,6 +5537,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止直播"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止直播"
@@ -5281,6 +5635,12 @@
             "state" : "translated",
             "value" : "直播窗口"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直播視窗"
+          }
         }
       }
     },
@@ -5368,6 +5728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "找不到要录制的所选屏幕。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到要錄製的所選螢幕。"
           }
         }
       }
@@ -5457,6 +5823,12 @@
             "state" : "translated",
             "value" : "粗细"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粗細"
+          }
         }
       }
     },
@@ -5541,6 +5913,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消模糊"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消模糊"
@@ -5633,6 +6011,12 @@
             "state" : "translated",
             "value" : "撤销"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還原"
+          }
         }
       }
     },
@@ -5720,6 +6104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消固定直播窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消固定直播視窗"
           }
         }
       }
@@ -5809,6 +6199,12 @@
             "state" : "translated",
             "value" : "使用上次的区域"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用上次的區域"
+          }
         }
       }
     },
@@ -5896,6 +6292,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用或调整上次的区域"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用或調整上次的區域"
           }
         }
       }
@@ -5985,6 +6387,12 @@
             "state" : "translated",
             "value" : "欢迎使用 Kirp"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎使用 Kirp"
+          }
         }
       }
     },
@@ -6072,6 +6480,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭后，通知仅你可见，不会出现在直播中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉後，只有你能看到通知，通知不會出現在直播中。"
           }
         }
       }
@@ -6161,6 +6575,12 @@
             "state" : "translated",
             "value" : "使用放大镜时按住 ⌃⌥：滚动可更改放大倍数，移动鼠标可移动可见部分。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用放大鏡時按住 ⌃⌥：捲動可更改放大倍率，移動滑鼠可移動可見部分。"
+          }
         }
       }
     },
@@ -6248,6 +6668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已关闭的 App 的窗口在直播中不可见。新打开的 App 会稍后出现在直播中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已關閉的 App 的視窗不會出現在直播中。新打開的 App 會稍後出現在直播中。"
           }
         }
       }
