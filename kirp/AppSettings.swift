@@ -127,4 +127,5 @@ extension KeyboardShortcuts.Name {
     static let toggleZoom = Self("toggleZoom", initial: .init(.m, modifiers: [.control, .option]))
     static let toggleBlur = Self("toggleBlur", initial: .init(.b, modifiers: [.control, .option]))
     static let togglePin = Self("togglePin", initial: .init(.p, modifiers: [.control, .option]))
+    static let stopStream = Self("stopStream", initial: .init(.x, modifiers: [.control, .option]))
 }

@@ -131,6 +131,9 @@ private struct ShortcutsPane: View {
                 LabeledContent("Pin Stream Window") {
                     KeyboardShortcuts.Recorder(for: .togglePin)
                 }
+                LabeledContent("Stop Stream") {
+                    KeyboardShortcuts.Recorder(for: .stopStream)
+                }
             } footer: {
                 Text("While magnifying, hold ⌃⌥: scrolling changes the magnification, moving the mouse shifts the visible part.")
                     .foregroundStyle(.secondary)

@@ -94,6 +94,9 @@ final class StreamController {
         KeyboardShortcuts.onKeyUp(for: .togglePin) {
             if self.isStreaming { self.isPinned.toggle() }
         }
+        KeyboardShortcuts.onKeyUp(for: .stopStream) {
+            if self.isStreaming { self.stopStream() }
+        }
     }
 
     /// Always starts from scratch.

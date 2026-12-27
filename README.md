@@ -67,6 +67,7 @@ Move the mouse into the region to reveal the buttons for closing, blurring, pinn
 | `⌃⌥M`    | Magnify                                |
 | `⌃⌥B`    | Blur                                   |
 | `⌃⌥P`    | Pin the stream window                  |
+| `⌃⌥X`    | Stop the stream                        |
 
 While magnifying, hold `⌃⌥` and scroll to change the level, or move the mouse to move the visible part (if it doesn't follow the mouse by itself). Selecting or adjusting a region reuses the same stream window.
 
