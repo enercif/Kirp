@@ -1,80 +1,719 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@, click to change" : {},
-    "%@, right-click to change" : {},
-    "Adjust Region" : {},
-    "Allow screen recording" : {},
-    "Allow…" : {},
-    "Blur Stream" : {},
-    "Border" : {},
-    "Border color" : {},
-    "Capture" : {},
-    "Change" : {},
-    "Choose a custom color" : {},
-    "Click this icon at the top right, then “Select Region”, or press %@." : {},
-    "Click this icon at the top right, then “Select Region”." : {},
-    "Color %lld" : {},
-    "Confirm" : {},
-    "Current" : {},
-    "Custom Color" : {},
-    "Delete" : {},
-    "Delete All" : {},
-    "Drag to move, hold ⇧ to place freely" : {},
-    "Draw" : {},
-    "Eraser" : {},
-    "Follows the mouse" : {},
-    "Follows the mouse only while holding ⌃⌥" : {},
-    "Free" : {},
-    "General" : {},
+    "%@, click to change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Klick zum Ändern"
+          }
+        }
+      }
+    },
+    "%@, right-click to change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Rechtsklick zum Ändern"
+          }
+        }
+      }
+    },
+    "Adjust Region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich anpassen"
+          }
+        }
+      }
+    },
+    "Allow screen recording" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmaufnahme erlauben"
+          }
+        }
+      }
+    },
+    "Allow…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben…"
+          }
+        }
+      }
+    },
+    "Blur Stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream unscharf schalten"
+          }
+        }
+      }
+    },
+    "Border" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierung"
+          }
+        }
+      }
+    },
+    "Border color" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbe der Umrandung"
+          }
+        }
+      }
+    },
+    "Capture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahme"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändern"
+          }
+        }
+      }
+    },
+    "Choose a custom color" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freie Farbe wählen"
+          }
+        }
+      }
+    },
+    "Click this icon at the top right, then “Select Region”, or press %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick oben rechts auf dieses Symbol und dann auf „Bereich auswählen“, oder drück %@."
+          }
+        }
+      }
+    },
+    "Click this icon at the top right, then “Select Region”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick oben rechts auf dieses Symbol und dann auf „Bereich auswählen“."
+          }
+        }
+      }
+    },
+    "Color %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbe %lld"
+          }
+        }
+      }
+    },
+    "Confirm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigen"
+          }
+        }
+      }
+    },
+    "Current" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuell"
+          }
+        }
+      }
+    },
+    "Custom Color" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freie Farbe"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Delete All" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles löschen"
+          }
+        }
+      }
+    },
+    "Drag to move, hold ⇧ to place freely" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehen zum Verschieben, mit ⇧ ohne Einrasten"
+          }
+        }
+      }
+    },
+    "Draw" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichnen"
+          }
+        }
+      }
+    },
+    "Eraser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radiergummi"
+          }
+        }
+      }
+    },
+    "Follows the mouse" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt der Maus"
+          }
+        }
+      }
+    },
+    "Follows the mouse only while holding ⌃⌥" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt der Maus nur mit gehaltenem ⌃⌥"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frei"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        }
+      }
+    },
     "Kirp" : {
       "shouldTranslate" : false
     },
-    "Kirp can’t see the region without it. Kirp itself doesn’t store or send anything. Kirp has to restart afterwards, macOS offers to do that." : {},
-    "Kirp itself doesn’t store or send anything." : {},
-    "Kirp lives in the menu bar" : {},
-    "Kirp mirrors a region of your screen live into a window. You pick that window when sharing your screen." : {},
-    "Laser Pointer: Dot" : {},
-    "Laser Pointer: Line" : {},
-    "Lens Size" : {},
-    "Lens at the Mouse" : {},
-    "Magnify" : {},
-    "Magnify Whole Stream" : {},
-    "Move Bar" : {},
-    "New streams then start with the window in front. For the current stream, use the pin in the bar." : {},
-    "No apps found" : {},
-    "Notifications" : {},
-    "Pen" : {},
-    "Pin Stream Window" : {},
-    "Quit" : {},
-    "Reset to 1×. Hold ⌃⌥ and scroll to zoom" : {},
-    "Right-click to change" : {},
-    "Screen Sharing Failed" : {},
-    "Screen recording is allowed" : {},
-    "Search apps" : {},
-    "Select First Region" : {},
-    "Select Region" : {},
-    "Settings…" : {},
-    "Share just a part" : {},
-    "Shortcuts" : {},
-    "Show dashed border around the region" : {},
-    "Show in Stream" : {},
-    "Show mouse pointer in stream" : {},
-    "Stop Drawing" : {},
-    "Stop Magnifying" : {},
-    "Stop Stream" : {},
-    "Stream Window" : {},
-    "The selected screen could not be found for recording." : {},
-    "Thickness" : {},
-    "Unblur Stream" : {},
-    "Undo" : {},
-    "Unpin Stream Window" : {},
-    "Use Last Region" : {},
-    "Use or Adjust Last Region" : {},
-    "Welcome to Kirp" : {},
-    "When off, notifications are only visible to you, not in the stream." : {},
-    "While magnifying, hold ⌃⌥: scrolling changes the magnification, moving the mouse shifts the visible part." : {},
-    "Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay." : {}
+    "Kirp can’t see the region without it. Kirp itself doesn’t store or send anything. Kirp has to restart afterwards, macOS offers to do that." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne sie kann Kirp den Bereich nicht sehen. Kirp selbst speichert und verschickt nichts. Danach muss Kirp neu starten, macOS bietet dir das an."
+          }
+        }
+      }
+    },
+    "Kirp itself doesn’t store or send anything." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp selbst speichert und verschickt nichts."
+          }
+        }
+      }
+    },
+    "Kirp lives in the menu bar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp sitzt in der Menüleiste"
+          }
+        }
+      }
+    },
+    "Kirp mirrors a region of your screen live into a window. You pick that window when sharing your screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp spiegelt einen Bereich deines Bildschirms live in ein Fenster. Dieses Fenster wählst du in der Bildschirmfreigabe aus."
+          }
+        }
+      }
+    },
+    "Laser Pointer: Dot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laserpointer: Punkt"
+          }
+        }
+      }
+    },
+    "Laser Pointer: Line" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laserpointer: Strich"
+          }
+        }
+      }
+    },
+    "Lens Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupengröße"
+          }
+        }
+      }
+    },
+    "Lens at the Mouse" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupe an der Maus"
+          }
+        }
+      }
+    },
+    "Magnify" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupe"
+          }
+        }
+      }
+    },
+    "Magnify Whole Stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganzen Stream vergrößern"
+          }
+        }
+      }
+    },
+    "Move Bar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leiste verschieben"
+          }
+        }
+      }
+    },
+    "New streams then start with the window in front. For the current stream, use the pin in the bar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Streams starten dann mit dem Fenster im Vordergrund. Für den laufenden Stream gilt der Pin in der Leiste."
+          }
+        }
+      }
+    },
+    "No apps found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine App gefunden"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        }
+      }
+    },
+    "Pen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stift"
+          }
+        }
+      }
+    },
+    "Pin Stream Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream-Fenster anpinnen"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden"
+          }
+        }
+      }
+    },
+    "Reset to 1×. Hold ⌃⌥ and scroll to zoom" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf 1× zurücksetzen. ⌃⌥ halten und scrollen zum Zoomen"
+          }
+        }
+      }
+    },
+    "Right-click to change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsklick zum Ändern"
+          }
+        }
+      }
+    },
+    "Screen Sharing Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmfreigabe fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Screen recording is allowed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmaufnahme ist erlaubt"
+          }
+        }
+      }
+    },
+    "Search apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps suchen"
+          }
+        }
+      }
+    },
+    "Select First Region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersten Bereich auswählen"
+          }
+        }
+      }
+    },
+    "Select Region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich auswählen"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen…"
+          }
+        }
+      }
+    },
+    "Share just a part" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile nur einen Ausschnitt"
+          }
+        }
+      }
+    },
+    "Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastenkürzel"
+          }
+        }
+      }
+    },
+    "Show dashed border around the region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream-Bereich gestrichelt umranden"
+          }
+        }
+      }
+    },
+    "Show in Stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Stream anzeigen"
+          }
+        }
+      }
+    },
+    "Show mouse pointer in stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mauszeiger im Stream anzeigen"
+          }
+        }
+      }
+    },
+    "Stop Drawing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichnen beenden"
+          }
+        }
+      }
+    },
+    "Stop Magnifying" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupe ausschalten"
+          }
+        }
+      }
+    },
+    "Stop Stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream beenden"
+          }
+        }
+      }
+    },
+    "Stream Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream-Fenster"
+          }
+        }
+      }
+    },
+    "The selected screen could not be found for recording." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der ausgewählte Bildschirm konnte nicht für die Aufnahme gefunden werden."
+          }
+        }
+      }
+    },
+    "Thickness" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicke"
+          }
+        }
+      }
+    },
+    "Unblur Stream" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream scharf schalten"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückgängig"
+          }
+        }
+      }
+    },
+    "Unpin Stream Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream-Fenster lösen"
+          }
+        }
+      }
+    },
+    "Use Last Region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzten Bereich verwenden"
+          }
+        }
+      }
+    },
+    "Use or Adjust Last Region" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzten Bereich verwenden / anpassen"
+          }
+        }
+      }
+    },
+    "Welcome to Kirp" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei Kirp"
+          }
+        }
+      }
+    },
+    "When off, notifications are only visible to you, not in the stream." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeschaltet sind Mitteilungen nur für dich sichtbar, nicht im Stream."
+          }
+        }
+      }
+    },
+    "While magnifying, hold ⌃⌥: scrolling changes the magnification, moving the mouse shifts the visible part." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei aktiver Lupe ⌃⌥ halten: Scrollen ändert die Vergrößerung, Bewegen der Maus verschiebt den Ausschnitt."
+          }
+        }
+      }
+    },
+    "Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster ausgeschalteter Apps sind im Stream nicht sichtbar. Neu geöffnete Apps erscheinen dort mit kurzer Verzögerung."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }
