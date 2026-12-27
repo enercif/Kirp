@@ -24,12 +24,13 @@
 - Notifications stay out of the stream unless you allow them
 - Global keyboard shortcuts, customizable in the settings
 - Lives in the menu bar, no Dock icon
+- Available in 20 languages
 
 ## Getting Started
 
 ### Installation
 
-kirp needs macOS 27 or later. Its interface is currently in German.
+kirp needs macOS 27 or later.
 
 1. Download the latest version from [Releases](https://github.com/enercif/kirp/releases/latest), unzip it and move `kirp.app` to your **Applications** folder.
 
@@ -41,7 +42,7 @@ kirp needs macOS 27 or later. Its interface is currently in German.
 
 ### Usage
 
-1. Click the kirp icon in the menu bar and choose **Bereich auswählen**, or press `⌃⌥⇧2`.
+1. Click the kirp icon in the menu bar and choose **Select Region**, or press `⌃⌥⇧2`.
 2. Drag out the region you want to share. `Esc` cancels.
 3. A window mirroring that region appears. Move it wherever you like (another monitor, behind other windows - it keeps streaming).
 4. In your call app, share **that window** instead of your screen.
@@ -63,9 +64,17 @@ While magnifying, hold `⌃⌥` and scroll to change the level, or move the mous
 
 | Pane                     | What you can change                                          |
 | ------------------------ | ------------------------------------------------------------ |
-| **Allgemein**            | Mouse cursor, pinning of new streams, border and its color   |
-| **Im Stream anzeigen**   | Notifications and apps that appear in the stream, searchable |
-| **Tastenkürzel**         | All global shortcuts                                         |
+| **General**              | Mouse cursor, pinning of new streams, border and its color   |
+| **Show in Stream**       | Notifications and apps that appear in the stream, searchable |
+| **Shortcuts**            | All global shortcuts                                         |
+
+### Languages
+
+kirp follows the language of your Mac. To pick another one just for kirp, go to _System Settings → General → Language & Region → Applications_.
+
+Arabic, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese
+
+Found a wrong or odd translation? Please [open an issue](https://github.com/enercif/kirp/issues).
 
 ## Building from Source
 
@@ -83,7 +92,6 @@ You need Xcode 27.
 ## Roadmap
 
 - [ ] **Notarized builds**, maybe with a Homebrew cask
-- [ ] **English interface** next to the current German one
 
 ## Acknowledgements
 
