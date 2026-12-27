@@ -191,6 +191,7 @@
 				es,
 				fr,
 				it,
+				"pt-BR",
 			);
 			mainGroup = 8CBF8CC63059F60300041D71;
 			minimizedProjectReferenceProxies = 1;
