@@ -45,6 +45,12 @@
             "value" : "%@, clique para alterar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, klicka för att ändra"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -95,6 +101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, clique com o botão direito para alterar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, högerklicka för att ändra"
           }
         },
         "tr" : {
@@ -149,6 +161,12 @@
             "value" : "Ajustar Área"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justera område"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -199,6 +217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir a gravação da tela"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt skärminspelning"
           }
         },
         "tr" : {
@@ -253,6 +277,12 @@
             "value" : "Permitir…"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -303,6 +333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar Transmissão"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gör strömmen suddig"
           }
         },
         "tr" : {
@@ -357,6 +393,12 @@
             "value" : "Borda"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ram"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cor da borda"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramens färg"
           }
         },
         "tr" : {
@@ -461,6 +509,12 @@
             "value" : "Captura"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspelning"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -511,6 +565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alterar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändra"
           }
         },
         "tr" : {
@@ -565,6 +625,12 @@
             "value" : "Escolher uma cor personalizada"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en egen färg"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -615,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clique neste ícone no canto superior direito e depois em “Selecionar Área”, ou pressione %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicka på den här symbolen uppe till höger och sedan på ”Välj område”, eller tryck på %@."
           }
         },
         "tr" : {
@@ -669,6 +741,12 @@
             "value" : "Clique neste ícone no canto superior direito e depois em “Selecionar Área”."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicka på den här symbolen uppe till höger och sedan på ”Välj område”."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -719,6 +797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cor %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Färg %lld"
           }
         },
         "tr" : {
@@ -773,6 +857,12 @@
             "value" : "Confirmar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekräfta"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -823,6 +913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atual"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuellt"
           }
         },
         "tr" : {
@@ -877,6 +973,12 @@
             "value" : "Cor Personalizada"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egen färg"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -927,6 +1029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apagar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera"
           }
         },
         "tr" : {
@@ -981,6 +1089,12 @@
             "value" : "Apagar Tudo"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera allt"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1031,6 +1145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste para mover, mantenha ⇧ pressionada para posicionar livremente"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dra för att flytta, håll ned ⇧ för att placera fritt"
           }
         },
         "tr" : {
@@ -1085,6 +1205,12 @@
             "value" : "Desenhar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rita"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1135,6 +1261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borracha"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suddgummi"
           }
         },
         "tr" : {
@@ -1189,6 +1321,12 @@
             "value" : "Segue o mouse"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Följer musen"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1239,6 +1377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segue o mouse somente com ⌃⌥ pressionadas"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Följer musen bara när ⌃⌥ hålls ned"
           }
         },
         "tr" : {
@@ -1293,6 +1437,12 @@
             "value" : "Livre"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fritt"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1343,6 +1493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geral"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allmänt"
           }
         },
         "tr" : {
@@ -1400,6 +1556,12 @@
             "value" : "Sem essa permissão, o Kirp não consegue ver a área. O Kirp não armazena nem envia nada. Depois é preciso reiniciar o Kirp; o macOS oferecerá essa opção."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utan behörigheten kan Kirp inte se området. Kirp varken sparar eller skickar något. Kirp måste startas om efteråt, macOS erbjuder det."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1450,6 +1612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Kirp não armazena nem envia nada."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp varken sparar eller skickar något."
           }
         },
         "tr" : {
@@ -1504,6 +1672,12 @@
             "value" : "O Kirp fica na barra de menus"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp finns i menyraden"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1554,6 +1728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Kirp espelha ao vivo uma área da sua tela em uma janela. Escolha essa janela ao compartilhar a tela."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp speglar ett område av skärmen live i ett fönster. Det fönstret väljer du när du delar skärmen."
           }
         },
         "tr" : {
@@ -1608,6 +1788,12 @@
             "value" : "Laser: Ponto"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laserpekare: punkt"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1658,6 +1844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laser: Linha"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laserpekare: linje"
           }
         },
         "tr" : {
@@ -1712,6 +1904,12 @@
             "value" : "Tamanho da Lupa"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luppens storlek"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1762,6 +1960,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lupa no Mouse"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupp vid musen"
           }
         },
         "tr" : {
@@ -1816,6 +2020,12 @@
             "value" : "Lupa"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupp"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1866,6 +2076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ampliar Toda a Transmissão"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förstora hela strömmen"
           }
         },
         "tr" : {
@@ -1920,6 +2136,12 @@
             "value" : "Mover Barra"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta fältet"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1970,6 +2192,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As novas transmissões começam com a janela na frente. Para a transmissão atual, use o alfinete na barra."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya strömmar startar då med fönstret längst fram. För den pågående strömmen använder du nålen i fältet."
           }
         },
         "tr" : {
@@ -2024,6 +2252,12 @@
             "value" : "Nenhum app encontrado"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga appar hittades"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2074,6 +2308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificações"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiser"
           }
         },
         "tr" : {
@@ -2128,6 +2368,12 @@
             "value" : "Caneta"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penna"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2178,6 +2424,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fixar Janela da Transmissão"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fäst strömfönstret"
           }
         },
         "tr" : {
@@ -2232,6 +2484,12 @@
             "value" : "Encerrar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2282,6 +2540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir para 1×. Mantenha ⌃⌥ pressionadas e role para ampliar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återställ till 1×. Håll ned ⌃⌥ och rulla för att zooma"
           }
         },
         "tr" : {
@@ -2336,6 +2600,12 @@
             "value" : "Clique com o botão direito para alterar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Högerklicka för att ändra"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2386,6 +2656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falha ao Compartilhar a Tela"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skärmdelningen misslyckades"
           }
         },
         "tr" : {
@@ -2440,6 +2716,12 @@
             "value" : "A gravação da tela está permitida"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skärminspelning är tillåten"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2490,6 +2772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar apps"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sök appar"
           }
         },
         "tr" : {
@@ -2544,6 +2832,12 @@
             "value" : "Selecionar Primeira Área"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj ditt första område"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2594,6 +2888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecionar Área"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj område"
           }
         },
         "tr" : {
@@ -2648,6 +2948,12 @@
             "value" : "Ajustes…"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningar…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2698,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartilhe só uma parte"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela bara en del"
           }
         },
         "tr" : {
@@ -2752,6 +3064,12 @@
             "value" : "Atalhos"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kortkommandon"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2802,6 +3120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar borda tracejada ao redor da área"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa en streckad ram runt området"
           }
         },
         "tr" : {
@@ -2856,6 +3180,12 @@
             "value" : "Mostrar na Transmissão"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa i strömmen"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2906,6 +3236,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar o cursor do mouse na transmissão"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa muspekaren i strömmen"
           }
         },
         "tr" : {
@@ -2960,6 +3296,12 @@
             "value" : "Parar de Desenhar"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluta rita"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3010,6 +3352,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar Lupa"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng av luppen"
           }
         },
         "tr" : {
@@ -3064,6 +3412,12 @@
             "value" : "Encerrar Transmissão"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsluta strömmen"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3114,6 +3468,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Janela da Transmissão"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strömfönster"
           }
         },
         "tr" : {
@@ -3168,6 +3528,12 @@
             "value" : "Não foi possível encontrar a tela selecionada para a gravação."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den valda skärmen kunde inte hittas för inspelning."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3218,6 +3584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espessura"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjocklek"
           }
         },
         "tr" : {
@@ -3272,6 +3644,12 @@
             "value" : "Remover Desfoque"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gör strömmen skarp"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3322,6 +3700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfazer"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ångra"
           }
         },
         "tr" : {
@@ -3376,6 +3760,12 @@
             "value" : "Desafixar Janela da Transmissão"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lossa strömfönstret"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3426,6 +3816,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar Última Área"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd senaste området"
           }
         },
         "tr" : {
@@ -3480,6 +3876,12 @@
             "value" : "Usar ou Ajustar Última Área"
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd eller justera senaste området"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3530,6 +3932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boas-vindas ao Kirp"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välkommen till Kirp"
           }
         },
         "tr" : {
@@ -3584,6 +3992,12 @@
             "value" : "Quando desativado, só você vê as notificações; elas não aparecem na transmissão."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När det är avstängt ser bara du notiserna, de syns inte i strömmen."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3636,6 +4050,12 @@
             "value" : "Com a lupa ativa, mantenha ⌃⌥ pressionadas: rolar altera a ampliação e mover o mouse desloca a parte visível."
           }
         },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Håll ned ⌃⌥ när luppen är på: rullning ändrar förstoringen och musrörelser flyttar den synliga delen."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3686,6 +4106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As janelas de apps desativados não ficam visíveis na transmissão. Apps recém-abertos aparecem após um breve atraso."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fönster från avstängda appar syns inte i strömmen. Nyöppnade appar visas där efter en kort stund."
           }
         },
         "tr" : {
