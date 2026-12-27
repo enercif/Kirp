@@ -27,6 +27,12 @@
             "value" : "%@, fai clic per modificare"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、クリックして変更"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -95,6 +101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, fai clic destro per modificare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、右クリックして変更"
           }
         },
         "nl" : {
@@ -167,6 +179,12 @@
             "value" : "Regola area"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲を調整"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -235,6 +253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Consenti la registrazione dello schermo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面収録を許可"
           }
         },
         "nl" : {
@@ -307,6 +331,12 @@
             "value" : "Consenti…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可…"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -375,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sfoca streaming"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信をぼかす"
           }
         },
         "nl" : {
@@ -447,6 +483,12 @@
             "value" : "Bordo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "枠線"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -515,6 +557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colore del bordo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "枠線の色"
           }
         },
         "nl" : {
@@ -587,6 +635,12 @@
             "value" : "Acquisizione"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャプチャ"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -655,6 +709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更"
           }
         },
         "nl" : {
@@ -727,6 +787,12 @@
             "value" : "Scegli un colore personalizzato"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタムカラーを選択"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -795,6 +861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fai clic su questa icona in alto a destra e poi su “Seleziona area”, oppure premi %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右上にあるこのアイコンをクリックして“範囲を選択”を選ぶか、%@を押します。"
           }
         },
         "nl" : {
@@ -867,6 +939,12 @@
             "value" : "Fai clic su questa icona in alto a destra e poi su “Seleziona area”."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右上にあるこのアイコンをクリックして“範囲を選択”を選びます。"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -935,6 +1013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colore %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カラー%lld"
           }
         },
         "nl" : {
@@ -1007,6 +1091,12 @@
             "value" : "Conferma"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1075,6 +1165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attuale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の比率"
           }
         },
         "nl" : {
@@ -1147,6 +1243,12 @@
             "value" : "Colore personalizzato"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタムカラー"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1215,6 +1317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elimina"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
           }
         },
         "nl" : {
@@ -1287,6 +1395,12 @@
             "value" : "Elimina tutto"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて削除"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1355,6 +1469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trascina per spostare, tieni premuto ⇧ per posizionare liberamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドラッグして移動、⇧を押したままで自由に配置"
           }
         },
         "nl" : {
@@ -1427,6 +1547,12 @@
             "value" : "Disegna"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "描画"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1495,6 +1621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gomma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消しゴム"
           }
         },
         "nl" : {
@@ -1567,6 +1699,12 @@
             "value" : "Segue il mouse"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マウスに追従"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,6 +1773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segue il mouse solo tenendo premuto ⌃⌥"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌃⌥を押している間だけマウスに追従"
           }
         },
         "nl" : {
@@ -1707,6 +1851,12 @@
             "value" : "Libero"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1775,6 +1925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Generali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
           }
         },
         "nl" : {
@@ -1850,6 +2006,12 @@
             "value" : "Senza questo permesso Kirp non può vedere l’area. Kirp non salva e non invia nulla. Dopo Kirp deve essere riavviato, macOS ti proporrà di farlo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可がないと、Kirpは範囲を表示できません。Kirpが何かを保存したり送信したりすることはありません。許可後はKirpの再起動が必要です。macOSが再起動を提案します。"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1918,6 +2080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp non salva e non invia nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirpが何かを保存したり送信したりすることはありません。"
           }
         },
         "nl" : {
@@ -1990,6 +2158,12 @@
             "value" : "Kirp si trova nella barra dei menu"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirpはメニューバーにあります"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2058,6 +2232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp riproduce dal vivo un’area dello schermo in una finestra. Scegli quella finestra quando condividi lo schermo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirpは画面の一部の範囲をリアルタイムでウインドウに映します。画面を共有するときに、そのウインドウを選択します。"
           }
         },
         "nl" : {
@@ -2130,6 +2310,12 @@
             "value" : "Puntatore laser: punto"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レーザーポインタ: 点"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2198,6 +2384,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puntatore laser: linea"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レーザーポインタ: 線"
           }
         },
         "nl" : {
@@ -2270,6 +2462,12 @@
             "value" : "Dimensione della lente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大鏡のサイズ"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2338,6 +2536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lente sul mouse"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マウスの位置に拡大鏡"
           }
         },
         "nl" : {
@@ -2410,6 +2614,12 @@
             "value" : "Lente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大鏡"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2478,6 +2688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingrandisci tutto lo streaming"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信全体を拡大"
           }
         },
         "nl" : {
@@ -2550,6 +2766,12 @@
             "value" : "Sposta barra"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーを移動"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2618,6 +2840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I nuovi streaming iniziano con la finestra in primo piano. Per lo streaming in corso usa la puntina nella barra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい配信は、ウインドウが手前に表示された状態で始まります。現在の配信には、バーのピンを使用してください。"
           }
         },
         "nl" : {
@@ -2690,6 +2918,12 @@
             "value" : "Nessuna app trovata"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appが見つかりません"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2758,6 +2992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notifiche"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
           }
         },
         "nl" : {
@@ -2830,6 +3070,12 @@
             "value" : "Penna"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペン"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2898,6 +3144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fissa finestra dello streaming"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信ウインドウをピンで固定"
           }
         },
         "nl" : {
@@ -2970,6 +3222,12 @@
             "value" : "Esci"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3038,6 +3296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ripristina a 1×. Tieni premuto ⌃⌥ e scorri per ingrandire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1×にリセット。⌃⌥を押したままスクロールしてズーム"
           }
         },
         "nl" : {
@@ -3110,6 +3374,12 @@
             "value" : "Fai clic destro per modificare"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右クリックして変更"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3178,6 +3448,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Condivisione dello schermo non riuscita"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面を共有できませんでした"
           }
         },
         "nl" : {
@@ -3250,6 +3526,12 @@
             "value" : "La registrazione dello schermo è consentita"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面収録は許可されています"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3318,6 +3600,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerca app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appを検索"
           }
         },
         "nl" : {
@@ -3390,6 +3678,12 @@
             "value" : "Seleziona la prima area"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の範囲を選択"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3458,6 +3752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleziona area"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲を選択"
           }
         },
         "nl" : {
@@ -3530,6 +3830,12 @@
             "value" : "Impostazioni…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3598,6 +3904,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Condividi solo una parte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部だけを共有"
           }
         },
         "nl" : {
@@ -3670,6 +3982,12 @@
             "value" : "Abbreviazioni"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカット"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3738,6 +4056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra un bordo tratteggiato intorno all’area"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲の周囲に破線の枠を表示"
           }
         },
         "nl" : {
@@ -3810,6 +4134,12 @@
             "value" : "Mostra nello streaming"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信に表示"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3878,6 +4208,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra il puntatore nello streaming"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マウスポインタを配信に表示"
           }
         },
         "nl" : {
@@ -3950,6 +4286,12 @@
             "value" : "Termina disegno"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "描画を終了"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4018,6 +4360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disattiva lente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大鏡をオフにする"
           }
         },
         "nl" : {
@@ -4090,6 +4438,12 @@
             "value" : "Interrompi streaming"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信を停止"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4158,6 +4512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finestra dello streaming"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信ウインドウ"
           }
         },
         "nl" : {
@@ -4230,6 +4590,12 @@
             "value" : "Impossibile trovare lo schermo selezionato per la registrazione."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "収録するために選択した画面が見つかりませんでした。"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4298,6 +4664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spessore"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太さ"
           }
         },
         "nl" : {
@@ -4370,6 +4742,12 @@
             "value" : "Rimuovi sfocatura"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信のぼかしを解除"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4438,6 +4816,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annulla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消す"
           }
         },
         "nl" : {
@@ -4510,6 +4894,12 @@
             "value" : "Sblocca finestra dello streaming"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配信ウインドウの固定を解除"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4578,6 +4968,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa l’ultima area"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の範囲を使用"
           }
         },
         "nl" : {
@@ -4650,6 +5046,12 @@
             "value" : "Usa o regola l’ultima area"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の範囲を使用または調整"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4718,6 +5120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ti diamo il benvenuto in Kirp"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirpへようこそ"
           }
         },
         "nl" : {
@@ -4790,6 +5198,12 @@
             "value" : "Se l’opzione è disattivata, le notifiche sono visibili solo a te e non nello streaming."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフにすると、通知は自分にだけ表示され、配信には表示されません。"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4860,6 +5274,12 @@
             "value" : "Con la lente attiva, tieni premuto ⌃⌥: lo scorrimento cambia l’ingrandimento, il movimento del mouse sposta la parte visibile."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大鏡の使用中に⌃⌥を押したままにすると、スクロールで倍率が変わり、マウスの移動で表示部分が動きます。"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4928,6 +5348,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le finestre delle app disattivate non sono visibili nello streaming. Le app appena aperte compaiono dopo un breve ritardo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフにしたAppのウインドウは配信に表示されません。新しく開いたAppは少し遅れて表示されます。"
           }
         },
         "nl" : {
