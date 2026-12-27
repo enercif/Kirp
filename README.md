@@ -52,7 +52,7 @@ kirp is not notarized by Apple yet, so the cask removes the quarantine flag that
 
 Or by hand:
 
-1. Download the latest version from [Releases](https://github.com/enercif/kirp/releases/latest), unzip it and move `kirp.app` to your **Applications** folder.
+1. Download the latest `.dmg` from [Releases](https://github.com/enercif/kirp/releases/latest), open it and drag kirp into **Applications**.
 
 2. Open kirp. macOS blocks the first launch. Go to _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
 
