@@ -8,6 +8,12 @@
             "state" : "translated",
             "value" : "%@, Klick zum Ändern"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, değiştirmek için tıkla"
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Rechtsklick zum Ändern"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, değiştirmek için sağ tıkla"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state" : "translated",
             "value" : "Bereich anpassen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alanı Ayarla"
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bildschirmaufnahme erlauben"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran kaydına izin ver"
           }
         }
       }
@@ -48,6 +72,12 @@
             "state" : "translated",
             "value" : "Erlauben…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin Ver…"
+          }
         }
       }
     },
@@ -57,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream unscharf schalten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayını Bulanıklaştır"
           }
         }
       }
@@ -68,6 +104,12 @@
             "state" : "translated",
             "value" : "Markierung"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çerçeve"
+          }
         }
       }
     },
@@ -77,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farbe der Umrandung"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çerçeve rengi"
           }
         }
       }
@@ -88,6 +136,12 @@
             "state" : "translated",
             "value" : "Aufnahme"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıt"
+          }
         }
       }
     },
@@ -97,6 +151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändern"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştir"
           }
         }
       }
@@ -108,6 +168,12 @@
             "state" : "translated",
             "value" : "Freie Farbe wählen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel bir renk seç"
+          }
         }
       }
     },
@@ -117,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klick oben rechts auf dieses Symbol und dann auf „Bereich auswählen“, oder drück %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ üstteki bu simgeye, ardından “Alan Seç”e tıkla veya %@ tuşlarına bas."
           }
         }
       }
@@ -128,6 +200,12 @@
             "state" : "translated",
             "value" : "Klick oben rechts auf dieses Symbol und dann auf „Bereich auswählen“."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ üstteki bu simgeye, ardından “Alan Seç”e tıkla."
+          }
         }
       }
     },
@@ -137,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farbe %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renk %lld"
           }
         }
       }
@@ -148,6 +232,12 @@
             "state" : "translated",
             "value" : "Bestätigen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onayla"
+          }
         }
       }
     },
@@ -157,6 +247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuell"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut"
           }
         }
       }
@@ -168,6 +264,12 @@
             "state" : "translated",
             "value" : "Freie Farbe"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel Renk"
+          }
         }
       }
     },
@@ -177,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil"
           }
         }
       }
@@ -188,6 +296,12 @@
             "state" : "translated",
             "value" : "Alles löschen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Sil"
+          }
         }
       }
     },
@@ -197,6 +311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ziehen zum Verschieben, mit ⇧ ohne Einrasten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşımak için sürükle, serbestçe yerleştirmek için ⇧ tuşunu basılı tut"
           }
         }
       }
@@ -208,6 +328,12 @@
             "state" : "translated",
             "value" : "Zeichnen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizim"
+          }
         }
       }
     },
@@ -217,6 +343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Radiergummi"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silgi"
           }
         }
       }
@@ -228,6 +360,12 @@
             "state" : "translated",
             "value" : "Folgt der Maus"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fareyi izler"
+          }
         }
       }
     },
@@ -237,6 +375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Folgt der Maus nur mit gehaltenem ⌃⌥"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fareyi yalnızca ⌃⌥ basılıyken izler"
           }
         }
       }
@@ -248,6 +392,12 @@
             "state" : "translated",
             "value" : "Frei"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serbest"
+          }
         }
       }
     },
@@ -257,6 +407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genel"
           }
         }
       }
@@ -271,6 +427,12 @@
             "state" : "translated",
             "value" : "Ohne sie kann Kirp den Bereich nicht sehen. Kirp selbst speichert und verschickt nichts. Danach muss Kirp neu starten, macOS bietet dir das an."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu izin olmadan Kirp alanı göremez. Kirp hiçbir şeyi saklamaz veya göndermez. Ardından Kirp’in yeniden başlatılması gerekir, macOS bunu sana önerir."
+          }
         }
       }
     },
@@ -280,6 +442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp selbst speichert und verschickt nichts."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp hiçbir şeyi saklamaz veya göndermez."
           }
         }
       }
@@ -291,6 +459,12 @@
             "state" : "translated",
             "value" : "Kirp sitzt in der Menüleiste"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp menü çubuğunda durur"
+          }
         }
       }
     },
@@ -300,6 +474,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirp spiegelt einen Bereich deines Bildschirms live in ein Fenster. Dieses Fenster wählst du in der Bildschirmfreigabe aus."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp, ekranının bir alanını canlı olarak bir pencereye yansıtır. Ekranını paylaşırken bu pencereyi seçersin."
           }
         }
       }
@@ -311,6 +491,12 @@
             "state" : "translated",
             "value" : "Laserpointer: Punkt"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lazer İşaretçi: Nokta"
+          }
         }
       }
     },
@@ -320,6 +506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laserpointer: Strich"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lazer İşaretçi: Çizgi"
           }
         }
       }
@@ -331,6 +523,12 @@
             "state" : "translated",
             "value" : "Lupengröße"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüteç Boyutu"
+          }
         }
       }
     },
@@ -340,6 +538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lupe an der Maus"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farede Büyüteç"
           }
         }
       }
@@ -351,6 +555,12 @@
             "state" : "translated",
             "value" : "Lupe"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüteç"
+          }
         }
       }
     },
@@ -360,6 +570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ganzen Stream vergrößern"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Yayını Büyüt"
           }
         }
       }
@@ -371,6 +587,12 @@
             "state" : "translated",
             "value" : "Leiste verschieben"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çubuğu Taşı"
+          }
         }
       }
     },
@@ -380,6 +602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Streams starten dann mit dem Fenster im Vordergrund. Für den laufenden Stream gilt der Pin in der Leiste."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni yayınlar pencere önde olacak şekilde başlar. Süren yayın için çubuktaki iğneyi kullan."
           }
         }
       }
@@ -391,6 +619,12 @@
             "state" : "translated",
             "value" : "Keine App gefunden"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama bulunamadı"
+          }
         }
       }
     },
@@ -400,6 +634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mitteilungen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimler"
           }
         }
       }
@@ -411,6 +651,12 @@
             "state" : "translated",
             "value" : "Stift"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalem"
+          }
         }
       }
     },
@@ -420,6 +666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream-Fenster anpinnen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayın Penceresini İğnele"
           }
         }
       }
@@ -431,6 +683,12 @@
             "state" : "translated",
             "value" : "Beenden"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çık"
+          }
         }
       }
     },
@@ -440,6 +698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auf 1× zurücksetzen. ⌃⌥ halten und scrollen zum Zoomen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1× değerine sıfırla. Yakınlaştırmak için ⌃⌥ tuşlarını basılı tutup kaydır"
           }
         }
       }
@@ -451,6 +715,12 @@
             "state" : "translated",
             "value" : "Rechtsklick zum Ändern"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmek için sağ tıkla"
+          }
         }
       }
     },
@@ -460,6 +730,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bildschirmfreigabe fehlgeschlagen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran Paylaşılamadı"
           }
         }
       }
@@ -471,6 +747,12 @@
             "state" : "translated",
             "value" : "Bildschirmaufnahme ist erlaubt"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran kaydına izin verildi"
+          }
         }
       }
     },
@@ -480,6 +762,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apps suchen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama ara"
           }
         }
       }
@@ -491,6 +779,12 @@
             "state" : "translated",
             "value" : "Ersten Bereich auswählen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk Alanı Seç"
+          }
         }
       }
     },
@@ -500,6 +794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bereich auswählen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alan Seç"
           }
         }
       }
@@ -511,6 +811,12 @@
             "state" : "translated",
             "value" : "Einstellungen…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar…"
+          }
         }
       }
     },
@@ -520,6 +826,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teile nur einen Ausschnitt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bir bölümü paylaş"
           }
         }
       }
@@ -531,6 +843,12 @@
             "state" : "translated",
             "value" : "Tastenkürzel"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmeler"
+          }
         }
       }
     },
@@ -540,6 +858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream-Bereich gestrichelt umranden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alanın çevresinde kesik çizgili çerçeve göster"
           }
         }
       }
@@ -551,6 +875,12 @@
             "state" : "translated",
             "value" : "Im Stream anzeigen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayında Göster"
+          }
         }
       }
     },
@@ -560,6 +890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mauszeiger im Stream anzeigen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fare imlecini yayında göster"
           }
         }
       }
@@ -571,6 +907,12 @@
             "state" : "translated",
             "value" : "Zeichnen beenden"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizimi Bitir"
+          }
         }
       }
     },
@@ -580,6 +922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lupe ausschalten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüteci Kapat"
           }
         }
       }
@@ -591,6 +939,12 @@
             "state" : "translated",
             "value" : "Stream beenden"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayını Bitir"
+          }
         }
       }
     },
@@ -600,6 +954,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream-Fenster"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayın Penceresi"
           }
         }
       }
@@ -611,6 +971,12 @@
             "state" : "translated",
             "value" : "Der ausgewählte Bildschirm konnte nicht für die Aufnahme gefunden werden."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen ekran kayıt için bulunamadı."
+          }
         }
       }
     },
@@ -620,6 +986,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dicke"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalınlık"
           }
         }
       }
@@ -631,6 +1003,12 @@
             "state" : "translated",
             "value" : "Stream scharf schalten"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayını Netleştir"
+          }
         }
       }
     },
@@ -640,6 +1018,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rückgängig"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri Al"
           }
         }
       }
@@ -651,6 +1035,12 @@
             "state" : "translated",
             "value" : "Stream-Fenster lösen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yayın Penceresinin İğnesini Kaldır"
+          }
         }
       }
     },
@@ -660,6 +1050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Letzten Bereich verwenden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Alanı Kullan"
           }
         }
       }
@@ -671,6 +1067,12 @@
             "state" : "translated",
             "value" : "Letzten Bereich verwenden / anpassen"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Alanı Kullan veya Ayarla"
+          }
         }
       }
     },
@@ -680,6 +1082,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Willkommen bei Kirp"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirp’e Hoş Geldin"
           }
         }
       }
@@ -691,6 +1099,12 @@
             "state" : "translated",
             "value" : "Ausgeschaltet sind Mitteilungen nur für dich sichtbar, nicht im Stream."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalıyken bildirimleri yalnızca sen görürsün, yayında görünmezler."
+          }
         }
       }
     },
@@ -701,6 +1115,12 @@
             "state" : "translated",
             "value" : "Bei aktiver Lupe ⌃⌥ halten: Scrollen ändert die Vergrößerung, Bewegen der Maus verschiebt den Ausschnitt."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüteç açıkken ⌃⌥ tuşlarını basılı tut: Kaydırmak büyütmeyi değiştirir, fareyi hareket ettirmek görünen bölümü kaydırır."
+          }
         }
       }
     },
@@ -710,6 +1130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenster ausgeschalteter Apps sind im Stream nicht sichtbar. Neu geöffnete Apps erscheinen dort mit kurzer Verzögerung."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapatılan uygulamaların pencereleri yayında görünmez. Yeni açılan uygulamalar kısa bir gecikmeyle görünür."
           }
         }
       }
