@@ -204,6 +204,7 @@
 				id,
 				vi,
 				hi,
+				ar,
 			);
 			mainGroup = 8CBF8CC63059F60300041D71;
 			minimizedProjectReferenceProxies = 1;

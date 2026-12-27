@@ -3,6 +3,12 @@
   "strings" : {
     "%@, click to change" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@، انقر للتغيير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115,6 +121,12 @@
     },
     "%@, right-click to change" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@، انقر بالزر الأيمن للتغيير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -227,6 +239,12 @@
     },
     "Adjust Region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل المنطقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -339,6 +357,12 @@
     },
     "Allow screen recording" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بتسجيل الشاشة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -451,6 +475,12 @@
     },
     "Allow…" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سماح…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -563,6 +593,12 @@
     },
     "Blur Stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمويه البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +711,12 @@
     },
     "Border" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإطار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +829,12 @@
     },
     "Border color" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لون الإطار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -899,6 +947,12 @@
     },
     "Capture" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الالتقاط"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1065,12 @@
     },
     "Change" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1123,6 +1183,12 @@
     },
     "Choose a custom color" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار لون مخصص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1235,6 +1301,12 @@
     },
     "Click this icon at the top right, then “Select Region”, or press %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر على هذه الأيقونة في شريط القوائم ثم على \"تحديد منطقة\"، أو اضغط على %@."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1347,6 +1419,12 @@
     },
     "Click this icon at the top right, then “Select Region”." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر على هذه الأيقونة في شريط القوائم ثم على \"تحديد منطقة\"."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1459,6 +1537,12 @@
     },
     "Color %lld" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللون %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1571,6 +1655,12 @@
     },
     "Confirm" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكيد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1683,6 +1773,12 @@
     },
     "Current" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1795,6 +1891,12 @@
     },
     "Custom Color" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لون مخصص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1907,6 +2009,12 @@
     },
     "Delete" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2019,6 +2127,12 @@
     },
     "Delete All" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف الكل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2131,6 +2245,12 @@
     },
     "Drag to move, hold ⇧ to place freely" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسحب للنقل، واضغط مطولًا على ⇧ لوضعه بحرية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2243,6 +2363,12 @@
     },
     "Draw" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2355,6 +2481,12 @@
     },
     "Eraser" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ممحاة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2467,6 +2599,12 @@
     },
     "Follows the mouse" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتبع الماوس"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2579,6 +2717,12 @@
     },
     "Follows the mouse only while holding ⌃⌥" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتبع الماوس فقط أثناء الضغط على ⌃⌥"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2691,6 +2835,12 @@
     },
     "Free" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2803,6 +2953,12 @@
     },
     "General" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2918,6 +3074,12 @@
     },
     "Kirp can’t see the region without it. Kirp itself doesn’t store or send anything. Kirp has to restart afterwards, macOS offers to do that." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون هذا الإذن لا يستطيع Kirp رؤية المنطقة. لا يحفظ Kirp أي شيء ولا يرسله. بعد ذلك يجب إعادة تشغيل Kirp، وسيعرض عليك macOS ذلك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3030,6 +3192,12 @@
     },
     "Kirp itself doesn’t store or send anything." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يحفظ Kirp أي شيء ولا يرسله."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3142,6 +3310,12 @@
     },
     "Kirp lives in the menu bar" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوجد Kirp في شريط القوائم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3254,6 +3428,12 @@
     },
     "Kirp mirrors a region of your screen live into a window. You pick that window when sharing your screen." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض Kirp منطقة من شاشتك مباشرةً في نافذة. اختر هذه النافذة عند مشاركة الشاشة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3366,6 +3546,12 @@
     },
     "Laser Pointer: Dot" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مؤشر الليزر: نقطة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3478,6 +3664,12 @@
     },
     "Laser Pointer: Line" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مؤشر الليزر: خط"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3590,6 +3782,12 @@
     },
     "Lens Size" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم العدسة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3702,6 +3900,12 @@
     },
     "Lens at the Mouse" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدسة عند الماوس"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3814,6 +4018,12 @@
     },
     "Magnify" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكبر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3926,6 +4136,12 @@
     },
     "Magnify Whole Stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تكبير البث بالكامل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4038,6 +4254,12 @@
     },
     "Move Bar" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقل الشريط"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4150,6 +4372,12 @@
     },
     "New streams then start with the window in front. For the current stream, use the pin in the bar." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبدأ عمليات البث الجديدة والنافذة في المقدمة. للبث الحالي، استخدم الدبوس في الشريط."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4262,6 +4490,12 @@
     },
     "No apps found" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على تطبيقات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4374,6 +4608,12 @@
     },
     "Notifications" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشعارات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4486,6 +4726,12 @@
     },
     "Pen" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قلم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4598,6 +4844,12 @@
     },
     "Pin Stream Window" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تثبيت نافذة البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4710,6 +4962,12 @@
     },
     "Quit" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4822,6 +5080,12 @@
     },
     "Reset to 1×. Hold ⌃⌥ and scroll to zoom" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التعيين إلى 1×. اضغط مطولًا على ⌃⌥ ومرّر للتكبير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4934,6 +5198,12 @@
     },
     "Right-click to change" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر بالزر الأيمن للتغيير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5046,6 +5316,12 @@
     },
     "Screen Sharing Failed" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشلت مشاركة الشاشة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5158,6 +5434,12 @@
     },
     "Screen recording is allowed" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الشاشة مسموح به"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5270,6 +5552,12 @@
     },
     "Search apps" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن تطبيقات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5382,6 +5670,12 @@
     },
     "Select First Region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديد أول منطقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5494,6 +5788,12 @@
     },
     "Select Region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديد منطقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5606,6 +5906,12 @@
     },
     "Settings…" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5718,6 +6024,12 @@
     },
     "Share just a part" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شارك جزءًا فقط"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5830,6 +6142,12 @@
     },
     "Shortcuts" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاختصارات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5942,6 +6260,12 @@
     },
     "Show dashed border around the region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار إطار متقطع حول المنطقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6054,6 +6378,12 @@
     },
     "Show in Stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإظهار في البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6166,6 +6496,12 @@
     },
     "Show mouse pointer in stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار مؤشر الماوس في البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6278,6 +6614,12 @@
     },
     "Stop Drawing" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف الرسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6390,6 +6732,12 @@
     },
     "Stop Magnifying" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف المكبر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6502,6 +6850,12 @@
     },
     "Stop Stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6614,6 +6968,12 @@
     },
     "Stream Window" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نافذة البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6726,6 +7086,12 @@
     },
     "The selected screen could not be found for recording." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر العثور على الشاشة المحددة للتسجيل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6838,6 +7204,12 @@
     },
     "Thickness" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السُمك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6950,6 +7322,12 @@
     },
     "Unblur Stream" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء تمويه البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7062,6 +7440,12 @@
     },
     "Undo" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تراجع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7174,6 +7558,12 @@
     },
     "Unpin Stream Window" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء تثبيت نافذة البث"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7286,6 +7676,12 @@
     },
     "Use Last Region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام آخر منطقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7398,6 +7794,12 @@
     },
     "Use or Adjust Last Region" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام آخر منطقة أو تعديلها"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7510,6 +7912,12 @@
     },
     "Welcome to Kirp" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرحبًا بك في Kirp"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7622,6 +8030,12 @@
     },
     "When off, notifications are only visible to you, not in the stream." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند الإيقاف، تظهر الإشعارات لك وحدك ولا تظهر في البث."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7734,6 +8148,12 @@
     },
     "While magnifying, hold ⌃⌥: scrolling changes the magnification, moving the mouse shifts the visible part." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أثناء استخدام المكبر، اضغط مطولًا على ⌃⌥: يغيّر التمرير درجة التكبير، ويحرّك الماوس الجزء المرئي."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7846,6 +8266,12 @@
     },
     "Windows of apps that are turned off are not visible in the stream. Newly opened apps appear there after a short delay." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تظهر نوافذ التطبيقات المتوقفة في البث. تظهر التطبيقات المفتوحة حديثًا فيه بعد تأخير قصير."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
