@@ -7,14 +7,19 @@ import SwiftUI
 import KeyboardShortcuts
 
 struct SettingsView: View {
+    /// macOS keeps the closed window, and with it a row for every installed app. So the panes only exist while it is open.
+    @State private var isOpen = false
+
     var body: some View {
         TabView {
-            Tab("General", systemImage: "gearshape") { GeneralPane() }
-            Tab("Show in Stream", systemImage: "eye") { ShownAppsPane() }
-            Tab("Shortcuts", systemImage: "keyboard") { ShortcutsPane() }
+            Tab("General", systemImage: "gearshape") { if isOpen { GeneralPane() } }
+            Tab("Show in Stream", systemImage: "eye") { if isOpen { ShownAppsPane() } }
+            Tab("Shortcuts", systemImage: "keyboard") { if isOpen { ShortcutsPane() } }
         }
         .formStyle(.grouped)
         .frame(width: 480, height: 420)
+        .onAppear { isOpen = true }
+        .onDisappear { isOpen = false }
     }
 }
 
