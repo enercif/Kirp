@@ -113,6 +113,8 @@ final class SectionOverlayWindow: NSPanel {
         isMovable = false
         ignoresMouseEvents = true
         level = .floating
+        // The bars' white symbols would vanish on the glass of the light mode.
+        appearance = NSAppearance(named: .darkAqua)
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         isReleasedWhenClosed = false
         hidesOnDeactivate = false
