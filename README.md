@@ -6,7 +6,7 @@
   <h1>Kirp</h1>
   <p>[kɯɾp] <b>verb, turk.</b></p>
   <p>to crop - share just the part of your screen that matters.</p>
-  <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="880" alt="Demo: select a region, share its window in a call, draw on it, magnify it and blur it"></a>
+  <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="880" alt="Demo: select a region, share its window in a call, drag another window into it, draw on it, magnify it and blur it"></a>
 </div>
 
 ## What is Kirp?
