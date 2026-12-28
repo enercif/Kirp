@@ -2,10 +2,10 @@ cask "kirp" do
   version "VERSION"
   sha256 "SHA256"
 
-  url "https://github.com/enercif/kirp/releases/download/v#{version}/kirp-#{version}.dmg"
+  url "https://github.com/enercif/Kirp/releases/download/v#{version}/kirp-#{version}.dmg"
   name "Kirp"
   desc "Share just a region of the screen in any call"
-  homepage "https://github.com/enercif/kirp"
+  homepage "https://github.com/enercif/Kirp"
 
   depends_on macos: :tahoe
 

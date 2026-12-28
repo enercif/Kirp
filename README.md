@@ -66,7 +66,7 @@ Kirp is not notarized by Apple yet, so the cask removes the quarantine flag that
 
 Or by hand:
 
-1. Download the latest `.dmg` from [Releases](https://github.com/enercif/kirp/releases/latest), open it and drag Kirp into **Applications**.
+1. Download the latest `.dmg` from [Releases](https://github.com/enercif/Kirp/releases/latest), open it and drag Kirp into **Applications**.
 
 2. Open Kirp. macOS blocks the first launch. Go to _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
 
@@ -107,7 +107,7 @@ Kirp follows the language of your Mac. To pick another one just for Kirp, go to 
 
 Arabic, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese
 
-Found a wrong or odd translation? Please [open an issue](https://github.com/enercif/kirp/issues).
+Found a wrong or odd translation? Please [open an issue](https://github.com/enercif/Kirp/issues).
 
 ## Building from Source
 
@@ -116,8 +116,8 @@ You need Xcode 27.
 1. Clone the repository
 
     ```bash
-    git clone https://github.com/enercif/kirp.git
-    cd kirp
+    git clone https://github.com/enercif/Kirp.git
+    cd Kirp
     ```
 
 2. Open `kirp.xcodeproj` in Xcode, choose your own team under _Signing & Capabilities_, let it resolve the Swift packages, and hit **Run** (`⌘R`).

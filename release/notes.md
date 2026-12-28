@@ -1,4 +1,4 @@
-Share just the part of your screen that matters. This is a beta, so [tell me](https://github.com/enercif/kirp/issues) if something is off.
+Share just the part of your screen that matters. This is a beta, so [tell me](https://github.com/enercif/Kirp/issues) if something is off.
 
 - Select a region and share it as its own window in Discord, Teams, Zoom or any other call
 - Draw on it, magnify it, or blur it in an instant
