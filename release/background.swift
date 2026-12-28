@@ -81,7 +81,7 @@ g.restoreGState()
 if night { for x: CGFloat in [150, 570] { g.addPath(CGPath(roundedRect: CGRect(x: x - 62, y: 249, width: 124, height: 26), cornerWidth: 13, cornerHeight: 13, transform: nil)); g.setFillColor(c(0x8FEFE4)); g.fillPath() } }
 NSGraphicsContext.current = NSGraphicsContext(cgContext: g, flipped: true)
 func text(_ s: String, _ y: CGFloat, _ size: CGFloat, _ w: NSFont.Weight, _ a: CGFloat) { let t = NSAttributedString(string: s, attributes: [.font: NSFont.systemFont(ofSize: size, weight: w), .foregroundColor: (night ? NSColor.white : NSColor(cgColor: c(0x0F2A33))!).withAlphaComponent(a)]); t.draw(at: P((W - t.size().width) / 2, y)) }
-text("Drag kirp into Applications", 36, 22, .semibold, 1)
+text("Drag Kirp into Applications", 36, 22, .semibold, 1)
 text("macOS blocks the first launch? Allow it once in", 316, 12, .regular, 0.8)
 text("System Settings → Privacy & Security → Open Anyway", 334, 12, .semibold, 0.9)
 try! NSBitmapImageRep(cgImage: g.makeImage()!).representation(using: .png, properties: [:])!.write(to: URL(filePath: CommandLine.arguments[3]))
