@@ -3,17 +3,17 @@ cask "kirp" do
   sha256 "SHA256"
 
   url "https://github.com/enercif/kirp/releases/download/v#{version}/kirp-#{version}.dmg"
-  name "kirp"
+  name "Kirp"
   desc "Share just a region of the screen in any call"
   homepage "https://github.com/enercif/kirp"
 
   depends_on macos: :tahoe
 
-  app "kirp.app"
+  app "Kirp.app"
 
   # Not notarized yet, so macOS would block the first launch.
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/kirp.app"], must_succeed: false
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Kirp.app"], must_succeed: false
   end
 
   uninstall quit: "enercif.kirp"

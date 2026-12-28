@@ -97,7 +97,7 @@ jobs:
         run: |
           sw_vers
           hdiutil attach -readonly -noautoopen -mountpoint "$RUNNER_TEMP/kirp" build/kirp-*.dmg
-          "$RUNNER_TEMP/kirp/kirp.app/Contents/MacOS/kirp" &
+          "$RUNNER_TEMP/kirp/Kirp.app/Contents/MacOS/Kirp" &
           sleep 15
           kill $!
 
@@ -125,7 +125,7 @@ jobs:
           # An earlier draft: a published version doesn't get this far.
           gh release delete "v$VERSION" --yes || true
           gh release create "v$VERSION" "build/kirp-$VERSION.dmg" --target "$GITHUB_SHA" \
-            --title "kirp $VERSION (Beta)" --notes-file release/notes.md --generate-notes --draft="$DRAFT"
+            --title "Kirp $VERSION (Beta)" --notes-file release/notes.md --generate-notes --draft="$DRAFT"
       - name: Update Homebrew cask
         if: github.event_name == 'push'
         env:

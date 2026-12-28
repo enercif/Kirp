@@ -39,7 +39,7 @@ final class StreamWindowController: NSWindowController, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "kirp"
+        window.title = "Kirp"
         window.isReleasedWhenClosed = false
         // Normal level on purpose: Discord/Chromium window pickers only list layer-0 windows.
 

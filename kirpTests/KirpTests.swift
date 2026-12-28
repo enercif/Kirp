@@ -8,7 +8,7 @@
 import CoreGraphics
 import SwiftUI
 import Testing
-@testable import kirp
+@testable import Kirp
 
 struct KirpTests {
 

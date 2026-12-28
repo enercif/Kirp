@@ -11,5 +11,5 @@ default_view = 'icon-view'
 show_status_bar = show_tab_view = show_toolbar = show_pathbar = show_sidebar = False
 icon_size = 128
 text_size = 13
-icon_locations = {'kirp.app': (150, 178), 'Applications': (570, 178)}
+icon_locations = {'Kirp.app': (150, 178), 'Applications': (570, 178)}
 format = 'ULMO'

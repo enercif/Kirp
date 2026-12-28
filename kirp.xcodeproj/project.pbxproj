@@ -28,7 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		8CBF8CCF3059F60300041D71 /* kirp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = kirp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CBF8CCF3059F60300041D71 /* Kirp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kirp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8CBF8CDC3059F60600041D71 /* kirpTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kirpTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8CBF8CE63059F60600041D71 /* kirpUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = kirpUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -84,7 +84,7 @@
 		8CBF8CD03059F60300041D71 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8CBF8CCF3059F60300041D71 /* kirp.app */,
+				8CBF8CCF3059F60300041D71 /* Kirp.app */,
 				8CBF8CDC3059F60600041D71 /* kirpTests.xctest */,
 				8CBF8CE63059F60600041D71 /* kirpUITests.xctest */,
 			);
@@ -112,7 +112,7 @@
 				8CDCA4C2305AB136002E87F2 /* KeyboardShortcuts */,
 			);
 			productName = kirp;
-			productReference = 8CBF8CCF3059F60300041D71 /* kirp.app */;
+			productReference = 8CBF8CCF3059F60300041D71 /* Kirp.app */;
 			productType = "com.apple.product-type.application";
 		};
 		8CBF8CDB3059F60600041D71 /* kirpTests */ = {
@@ -415,7 +415,7 @@
 				);
 				MARKETING_VERSION = 0.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Kirp;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -448,7 +448,7 @@
 				);
 				MARKETING_VERSION = 0.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = enercif.kirp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Kirp;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -476,7 +476,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/kirp";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kirp";
 			};
 			name = Debug;
 		};
@@ -497,7 +497,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/kirp";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kirp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kirp";
 			};
 			name = Release;
 		};
