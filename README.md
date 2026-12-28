@@ -1,17 +1,17 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.png">
-    <img src="docs/media/logo.png" width="128" alt="kirp logo">
+    <img src="docs/media/logo.png" width="128" alt="Kirp logo">
   </picture>
-  <h1>kirp</h1>
+  <h1>Kirp</h1>
   <p>[kɯɾp] <b>verb, turk.</b></p>
   <p>to crop - share just the part of your screen that matters.</p>
   <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="880" alt="Demo: select a region, share its window in a call, draw on it, magnify it and blur it"></a>
 </div>
 
-## What is kirp?
+## What is Kirp?
 
-**kirp** is a tiny menu bar app for your Mac. Drag out a region, and kirp turns it into its own window that you can share in Discord, Teams, Zoom or any other call. Perfect for ultrawide monitors, where sharing the full screen leaves everyone squinting.
+**Kirp** is a tiny menu bar app for your Mac. Drag out a region, and Kirp turns it into its own window that you can share in Discord, Teams, Zoom or any other call. Perfect for ultrawide monitors, where sharing the full screen leaves everyone squinting.
 
 ## Features
 
@@ -34,11 +34,11 @@
 - 🔒 **Stay private** - keep notifications and chosen apps out of the stream
 - 📌 **Pin** - keep the stream window in front of other windows
 - ⌨️ **Shortcuts** - for everything, and you can change them all
-- 🌍 **20 languages** - kirp follows the language of your Mac
+- 🌍 **20 languages** - Kirp follows the language of your Mac
 
 ## Pricing
 
-|                     | kirp Free | kirp Pro | kirp Ultra Max Enterprise |
+|                     | Kirp Free | Kirp Pro | Kirp Ultra Max Enterprise |
 | ------------------- | :-------: | :------: | :-----------------------: |
 | Share a region      |    ✅     |    ✅    |            ✅             |
 | Draw, magnify, blur |    ✅     |    ✅    |            ✅             |
@@ -54,7 +54,7 @@ No trial, no account, no "Upgrade to Pro to unlock the color red". Every feature
 
 ### Installation
 
-kirp needs macOS 26 or later.
+Kirp needs macOS 26 or later.
 
 With [Homebrew](https://brew.sh):
 
@@ -62,19 +62,19 @@ With [Homebrew](https://brew.sh):
 brew install --cask enercif/tap/kirp
 ```
 
-kirp is not notarized by Apple yet, so the cask removes the quarantine flag that would make macOS block the first launch.
+Kirp is not notarized by Apple yet, so the cask removes the quarantine flag that would make macOS block the first launch.
 
 Or by hand:
 
-1. Download the latest `.dmg` from [Releases](https://github.com/enercif/kirp/releases/latest), open it and drag kirp into **Applications**.
+1. Download the latest `.dmg` from [Releases](https://github.com/enercif/kirp/releases/latest), open it and drag Kirp into **Applications**.
 
-2. Open kirp. macOS blocks the first launch. Go to _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
+2. Open Kirp. macOS blocks the first launch. Go to _System Settings → Privacy & Security_, scroll down and click **Open Anyway**.
 
-On the first launch, a window helps you grant the **Screen Recording** permission, the only one kirp needs. If you declined it before, turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart kirp. Until kirp is notarized, macOS may ask for it again after an update.
+On the first launch, a window helps you grant the **Screen Recording** permission, the only one Kirp needs. If you declined it before, turn it on under _System Settings → Privacy & Security → Screen & System Audio Recording_ and restart Kirp. Until Kirp is notarized, macOS may ask for it again after an update.
 
 ### Usage
 
-1. Click the kirp icon in the menu bar and choose **Select Region**, or press `⌃⌥S`.
+1. Click the Kirp icon in the menu bar and choose **Select Region**, or press `⌃⌥S`.
 2. Drag out the region you want to share. `Esc` cancels.
 3. A window mirroring that region appears. Move it wherever you like (another monitor, behind other windows - it keeps streaming).
 4. In your call app, share **that window** instead of your screen.
@@ -103,7 +103,7 @@ While magnifying, hold `⌃⌥` and scroll to change the level, or move the mous
 
 ### Languages
 
-kirp follows the language of your Mac. To pick another one just for kirp, go to _System Settings → General → Language & Region → Applications_.
+Kirp follows the language of your Mac. To pick another one just for Kirp, go to _System Settings → General → Language & Region → Applications_.
 
 Arabic, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese
 
@@ -132,7 +132,7 @@ You need Xcode 27.
 
 ## Support
 
-If you find kirp useful, consider buying me a coffee ☕
+If you find Kirp useful, consider buying me a coffee ☕
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/enercif)
 

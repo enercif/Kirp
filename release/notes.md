@@ -12,4 +12,4 @@ Needs macOS 26 or later.
 brew install --cask enercif/tap/kirp
 ```
 
-Or download the `.dmg` below, open it and drag kirp into Applications. kirp is not notarized by Apple yet, so allow the first launch once under _System Settings → Privacy & Security → Open Anyway_.
+Or download the `.dmg` below, open it and drag Kirp into Applications. Kirp is not notarized by Apple yet, so allow the first launch once under _System Settings → Privacy & Security → Open Anyway_.
